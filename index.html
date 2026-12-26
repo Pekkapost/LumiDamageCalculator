@@ -1029,7 +1029,7 @@ const fill=(L,one)=>{shown=L;$('rtw').hidden=$('rdx').hidden=!L.length;$('rtw').
 $('tmb').addEventListener('toggle',e=>opened(e.target),true);
 $('rd').addEventListener('change',()=>$('tmb').querySelectorAll('details').forEach(d=>{d.querySelector('ol').innerHTML='';opened(d)}));
 // rankings worked out ahead of time, one file per boss
-const files={},rankFile=k=>files[k]??=new Promise(r=>{const e=document.createElement('script');e.src=`ranking-${k}.js`;e.onload=()=>r(window.RANKING?.[k]||null);e.onerror=()=>{delete files[k];r(null)};document.head.append(e)});
+const files={},rankFile=k=>files[k]??=new Promise(r=>{const e=document.createElement('script');e.src=`ranking-${k}.js`;e.onload=()=>{const R=window.RANKING?.[k];if(R?.teams)for(const l of ['damage','score'])R[l]=R[l].map(i=>R.teams[i]);r(R||null)};e.onerror=()=>{delete files[k];r(null)};document.head.append(e)});
 // the files are for the highest level, no stars and the Cabinet above. Other settings change each Lumi's damage by one factor. Burn's damage is only known at the highest level
 const rankOf=(R,list,o)=>{const cab={a:n('ca'),d:n('cdf'),h:n('chp'),sa:n('sa'),sd:n('sd'),sh:n('sh'),dm:n('cdm')},F={},b=BOSS[o.b],top=o.l===BLV(o.b),k=s=>F[s]??=(()=>{const x=DB[s][2],at=(c,q,l)=>unit({lv:150,b:x,cab:c}).base*bossF(o.b,l)*starX(o.b,starB(s,q))*(1+c.dm/100);return at(cab,o.stars,o.l)/at(CAB3,0,BLV(o.b))})(),N=i=>R.names[i];
  return list.map(e=>{const mem=e.m.map(N),line=()=>{const now=[...mem],why=Object.fromEntries(e.why||[]);return e.rows.map(([t,m,a,i,d,x],j)=>[t,x==null?now[m]:now[m]=N(x),R.actions[a],R.skills[i],d,x!=null,why[j]])},tot=e.dmg.reduce((q,d,i)=>q+d*k(mem[i]),top?e.fixed:0);
