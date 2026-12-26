@@ -285,12 +285,14 @@ summary::before{transition:background-size .15s ease-out}
 </div></details>
 <div class="tem" id="rxc" hidden></div>
 <p class="note" id="rc" role="status"></p>
+<p class="note" id="rwn" hidden><strong>Scores are too high for now:</strong> Chaos Maker's random debuffs are not counted yet.</p>
 <label class="c" id="rdx" hidden><input id="rd" type="checkbox">Detailed Timeline (every basic attack)</label>
 <div class="scroll box" id="rtw" style="max-height:640px" tabindex="0" role="region" aria-labelledby="rkh" hidden><table class="tmt"><thead><tr><th>#</th><th id="tmn">Team</th><th id="tmh">Score</th><th>Timeline</th></tr></thead><tbody id="tmb"></tbody></table></div>
 <div class="scroll box" id="rsw" style="max-height:640px" tabindex="0" role="region" aria-labelledby="rkh"><table class="rkt"><thead><tr><th>#</th><th>Lumi</th><th>Per SP</th><th>Best Skill</th><th>SP</th><th>Skill Damage</th><th>Basic Attack</th></tr></thead><tbody id="rkb"></tbody></table></div>
 <p class="note" id="rsn">* This skill can do more or cost less SP under a condition that is not counted here. Its card has the details. Card Dealer is counted as if the boss is at full HP, and does less as the boss loses HP.</p>
 <details><summary>How The Ranking Works</summary>
-<p>Damage in the whole fight and the best teams are calculated ahead of time for the highest boss level, without stars. Other levels and stars change those results by each Lumi's own factor, so the best plan and who survives it can then be different.</p>
+<p>Damage in the whole fight and the best teams are calculated ahead of time for the highest boss level.</p>
+<p id="rst" hidden></p>
 <p>Every fight lasts 1 minute on the fight clock, which stops during skill animations. It starts with 3 SP and holds up to 10. A skill of your Lumi makes the boss start its basic attack again, and your Lumi's next basic attack comes half an interval after the skill. A skill of the boss does not interrupt your Lumi. All of this was seen in fights.</p>
 <p>The boss fights back with its basic attacks and its skills. The order of the skills was read in fights. Your Lumis lose HP and can be defeated, by the boss or by a skill that defeats its own user. Exertion Skills cost HP but never defeat their user. Healing, Life Steal and protection count.</p>
 <p>You start with one Flicker Skill and get another for every 30 Flicker energy. A skill gives as much energy as the SP you pay for it, plus any bonus from the skill or trait. Inspire goes on the strongest hits. Exert gives a free exclusive skill for 8% of max HP for each SP, and needs 5 basic attacks by that Lumi since its last Exertion Skill.</p>
@@ -1031,7 +1033,7 @@ $('rd').addEventListener('change',()=>$('tmb').querySelectorAll('details').forEa
 // rankings worked out ahead of time, one file per boss
 const files={},rankFile=k=>files[k]??=new Promise(r=>{const e=document.createElement('script');e.src=`ranking-${k}.js`;e.onload=()=>{const R=window.RANKING?.[k];if(R?.teams)for(const l of ['damage','score'])R[l]=R[l].map(i=>R.teams[i]);r(R||null)};e.onerror=()=>{delete files[k];r(null)};document.head.append(e)});
 // the files are for the highest level, no stars and the Cabinet above. Other settings change each Lumi's damage by one factor. Burn's damage is only known at the highest level
-const rankOf=(R,list,o)=>{const cab={a:n('ca'),d:n('cdf'),h:n('chp'),sa:n('sa'),sd:n('sd'),sh:n('sh'),dm:n('cdm')},F={},b=BOSS[o.b],top=o.l===BLV(o.b),k=s=>F[s]??=(()=>{const x=DB[s][2],at=(c,q,l)=>unit({lv:150,b:x,cab:c}).base*bossF(o.b,l)*starX(o.b,starB(s,q))*(1+c.dm/100);return at(cab,o.stars,o.l)/at(CAB3,0,BLV(o.b))})(),N=i=>R.names[i];
+const rankOf=(R,list,o)=>{const cab={a:n('ca'),d:n('cdf'),h:n('chp'),sa:n('sa'),sd:n('sd'),sh:n('sh'),dm:n('cdm')},F={},b=BOSS[o.b],top=o.l===BLV(o.b),k=s=>F[s]??=(()=>{const x=DB[s][2],at=(c,q,l)=>unit({lv:150,b:x,cab:c}).base*bossF(o.b,l)*starX(o.b,starB(s,q))*(1+c.dm/100);return at(cab,o.stars,o.l)/at(cabOf(R),R.stars||0,BLV(o.b))})(),N=i=>R.names[i];
  return list.map(e=>{const mem=e.m.map(N),line=()=>{const now=[...mem],why=Object.fromEntries(e.why||[]);return e.rows.map(([t,m,a,i,d,x],j)=>[t,x==null?now[m]:now[m]=N(x),R.actions[a],R.skills[i],d,x!=null,why[j]])},tot=e.dmg.reduce((q,d,i)=>q+d*k(mem[i]),top?e.fixed:0);
   return {mem,un:e.untested,full:e.fullHp,open:s=>isOpen(R,s),or:e.or?.map(N),v:tot*(o.sc?1+mem.reduce((q,s)=>q+(b.b.includes(s)?wt(b,s):0),0)/100:1),z:{tot,uses:e.uses},f:e.flicker,get end(){const now=[...this.mem];for(const w of e.rows)if(w[5]!=null)now[w[1]]=N(w[5]);return e.hp?.map((h,i)=>[now[i],h||(e.rows.some(w=>w[1]===i&&R.actions[w[2]]==='down')?0:.5)])},get acts(){const c={sw:-1,sk:0,down:0};for(const w of e.rows){const a=R.actions[w[2]];if(a==='enter'){if(w[5]==null)c.sw++}else if(a==='down')c.down++;else if(w[3]>=0)c.sk++}return c},get line(){return line()},get autos(){return e.auto},get foe(){return e.boss?.map(([t,i,n])=>[t,R.skills[i],n])}}}).sort((p,q)=>q.v-p.v)};
 // takes a Lumi in or out of the teams. The last member can be swapped for any Lumi in "or"
@@ -1048,10 +1050,13 @@ const OMIT=new Set('berripaca boxmole burgercat buzzy-peach cabbychick calico-sh
 const isOpen=(R,s)=>!!R.untested?.some(i=>R.names[i]===s),OPEN=' <span class="tag un">Untested</span>';
 const openNote=L=>L.some(r=>r.un||r.mem.some(r.open))?' Untested: worked out from the in-game text, not seen in a fight yet.':'';
 const madeOn=R=>`Calculated ${new Date(R.made).toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric',timeZone:'America/Los_Angeles'})}.`;
+// what a file was calculated with. A file without its own stats is from before they were stored
+const cabOf=R=>({...CAB3,...R.cab}),
+ ranOn=(R,b)=>{$('rst').hidden=!R;$('rwn').hidden=!(b==='lupilfer'&&R?.key==='716052c3d4');if(!R)return;const c=cabOf(R),f=(...k)=>k.map(i=>fmt(c[i])).join(' / ');$('rst').innerHTML=`The ${E(BOSS[b].n)} lists are calculated with ${R.stars||0} stars, boss Lv. ${BLV(b)}, Cabinet ${f('a','d','h')} (Attack / Defense / HP), Season ${f('sa','sd','sh')}, ${c.dm}% more damage and ${c.rd}% less damage taken. Other stats, stars or levels only scale the damage shown. The best plan and who survives it can then be different.`};
 const noFile='The ranking could not be loaded. Reload the page to try again.';
 const drawTeams=async()=>{const v=i=>$(i).value,me=++run,name=v('ri').trim(),inc=byName[name.toLowerCase()],out=new Set(outs()),b=v('rb');
  $('rxc').innerHTML=[...out].map(s=>`<button type="button" class="tag" data-back="${s}" aria-label="Allow ${E(DB[s][0])} again">${E(DB[s][0])} ✕</button>`).join('');
- $('rtw').style.opacity=.45;const R=await rankFile(b);if(me!==run)return;if(!R){$('rc').textContent=noFile;return fill([])}
+ $('rtw').style.opacity=.45;const R=await rankFile(b);if(me!==run)return;ranOn(R,b);if(!R){$('rc').textContent=noFile;return fill([])}
  const o={b,l:Math.max(1,n('rl')),stars:n('rs'),sc:!!v('rsc')},L=topTeams(rankOf(R,o.sc?R.score:R.damage,o),inc,out),x=DB[inc];
  $('rc').textContent=name&&!inc?`No Lumi is called "${name}", so these are the best teams of all.`:L.length?madeOn(R)+openNote(L):inc&&!x[2].every(q=>q>1)?`${x[0]} cannot be ranked until its stats are recorded.`:inc&&OMIT.has(inc)?`${x[0]} is not ranked, because its trait neither raises damage nor keeps the team alive.`:inc&&!ranked1(R,inc)?`${x[0]} is not calculated yet.`:inc?`No listed team has ${x[0]} without the Lumis you left out.`:'No team left. Allow a Lumi again.';fill(L)};
 // name boxes with a pick list. Nothing is searched until a Lumi is picked
@@ -1079,10 +1084,10 @@ const drawRank=async()=>{const v=i=>$(i).value,by=v('rk'),b=v('rb'),q=v('rq').tr
  const set=[+v('rl')!==BLV(b),v('rs')!=='0',...tm?[]:[v('ry'),v('rt'),v('rbo')]].filter(Boolean).length;$('ran').textContent=set?`: ${set} changed`:'';
  $('rtw').hidden=$('rdx').hidden=!tm&&!one;$('rsw').hidden=$('rsn').hidden=tm||one;$('tmn').textContent=one?'Lumi':'Team';$('tmh').textContent=tm&&v('rsc')?'Score':'Total Damage';
  if(tm)return drawTeams();const me=++run,o={b,l:Math.max(1,n('rl')),stars:n('rs')};
- if(one){const R=await rankFile(b);if(me!==run)return;if(!R){$('rc').textContent=noFile;return fill([],1)}
+ if(one){const R=await rankFile(b);if(me!==run)return;ranOn(R,b);if(!R){$('rc').textContent=noFile;return fill([],1)}
   const all=rankOf(R,R.single,o);all.forEach((r,i)=>r.n=i+1);const L=all.filter(r=>fits1(r.mem[0]));
   $('rc').textContent=!L.length?'No Lumi matches. Try a shorter name or fewer filters.':`${L.length} ${L.length===1?'Lumi':'Lumis'}. ${madeOn(R)} ${later(R)?`${later(R)} more are not calculated yet. `:''}Lumis whose trait neither raises damage nor keeps the team alive are left out.${openNote(L)}`;return fill(L,1)}
- const all=bestUse({...o,by}),left=ids.length-all.length;all.forEach((r,i)=>r.n=i+1);
+ $('rst').hidden=$('rwn').hidden=true;const all=bestUse({...o,by}),left=ids.length-all.length;all.forEach((r,i)=>r.n=i+1);
  const L=all.filter(r=>fits1(r.s));
  $('rc').textContent=(L.length?`${L.length} ${L.length===1?'Lumi':'Lumis'}.`:'No Lumi matches. Try a shorter name or fewer filters.')+(left&&L.length?` ${left} more cannot be ranked until their stats are recorded.`:'');
  $('rsw').hidden=$('rsn').hidden=!L.length;glide($('rkb'),()=>{$('rkb').innerHTML=L.map(r=>`<tr><td>${r.n}</td><td><button type="button" class="lk" data-lumi="${r.s}">${pic(r.s,'sm')}${E(DB[r.s][0])}</button>${bonus(r.s)}</td><td data-l="Per SP"><b>${+r.sp?fmt(r.hit/r.sp):'-'}</b></td><td data-l="Best Skill"><div class="mvn">${skl(r.id,r.name)}${r.more?'*':''}${el(r.type)}</div></td><td data-l="SP">${E(String(r.sp||'?').replace(/ SP$/,''))}</td><td data-l="Skill Damage">${fmt(r.hit)}</td><td data-l="Basic Attack">${fmt(r.auto)}</td></tr>`).join('')})};
