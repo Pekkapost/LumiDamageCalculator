@@ -39,7 +39,7 @@ th,td{text-align:right;padding:8px 6px;border-bottom:1px solid var(--line)}th:fi
 @media(max-width:640px){.cols,.two{grid-template-columns:minmax(0,1fr)}table{font-size:14px}}
 .stats{font-weight:800;margin:0}
 details{border:2px solid var(--line);border-radius:8px;padding:0 12px}summary{min-height:44px;display:flex;align-items:center;font-weight:800;cursor:pointer}summary::before{content:"";flex:none;width:12px;height:12px;margin-right:8px;background:linear-gradient(currentColor 0 0) center/100% 2px no-repeat,linear-gradient(currentColor 0 0) center/2px 100% no-repeat}details[open] summary::before{background-size:100% 2px,2px 0}details .form{padding-bottom:12px}
-.scroll{overflow-x:auto}.fx th,.fx td{text-align:left;vertical-align:top}.fx td:first-child{font-weight:800}.fx td:nth-child(2){font-weight:800;white-space:nowrap}
+.scroll{overflow-x:auto}.fx th,.fx td{text-align:left;vertical-align:top}.fx td:first-child{font-weight:800}.fx td:nth-child(2){font-weight:800;white-space:nowrap}@media(min-width:641px){.fx :is(th,td):nth-child(2){padding-right:24px}}
 @media(min-width:900px){.res{position:sticky;top:20px;align-self:start}}
 button{font:700 16px Nunito,system-ui,sans-serif;color:var(--ink)}
 #reset{min-height:44px;border:2px solid transparent;border-radius:8px;background:var(--bar);cursor:pointer}#reset:hover{border-color:var(--line)}
@@ -53,11 +53,11 @@ td .tag{white-space:nowrap}.tag{display:inline-block;padding:1px 8px;border:1px 
 .about{margin-top:40px;border-top:2px solid var(--line);padding-top:24px}#ab{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:8px clamp(20px,4vw,48px)}#ab h3{font-size:17px;font-weight:900;margin:16px 0 4px}#ab p{margin:4px 0}.abt{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px}.abt>div{flex:1 1 180px}@media(max-width:640px){#ab{grid-template-columns:minmax(0,1fr)}}
 .ic{display:inline-block;flex:none;width:28px;height:28px;margin-right:6px;vertical-align:middle;background:url(skill-icons-2.webp) 0 0/2000% 2000% no-repeat}:is(#card,.card) .head .ic{width:72px;height:72px;margin:0}.pic{display:inline-block;flex:none;background-size:2000% 1800%;background-repeat:no-repeat}.pic img{display:block;width:100%;height:100%}.sm{width:36px;height:36px;margin-right:8px;vertical-align:middle}.lg{display:block;width:160px;height:160px}.nml [role=option]{display:flex;align-items:center;padding:5px 12px}.who{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px 16px;align-items:center;padding:12px;background:var(--soft);border:1px solid var(--line);border-radius:12px}.big-pic{display:block;width:112px;height:112px}.big-pic:not([style]){border:2px dashed var(--line);border-radius:8px}.id{display:grid;gap:6px;justify-items:start}.id h3{margin:0;font-size:24px;line-height:1.15;font-weight:900}.id .el{margin-left:-4px}.id .tag{margin:1px 2px 1px 0}#stats{grid-column:1/-1}#stats .nums{background:var(--bg)}
 dl{display:grid;grid-template-columns:120px minmax(0,1fr);gap:4px 12px;margin:4px 0}dt{font-weight:800}dd{margin:0}.ls{list-style:none;margin:4px 0;padding:0;display:flex;flex-wrap:wrap;gap:4px 18px}
-.rty{display:flex;align-items:center;gap:4px}.db tr.on{font-weight:inherit}.db tr.on>td{--soft:var(--bg)}.db td{vertical-align:top}.db td:nth-child(n+10):not(:last-child),.db th:nth-child(n+10):not(:last-child),.db :is(td,th):is(:nth-child(3),:nth-child(4),:nth-child(5)){text-align:left}.db td:nth-child(11),.db td:nth-child(13){white-space:normal;min-width:340px}.db td:nth-child(12){min-width:200px}.db td,.db th{padding-inline:10px}.sk td:nth-child(2),.sk th:nth-child(2){text-align:left}
+.rty{display:flex;align-items:center;gap:4px}.db tr.on{font-weight:inherit}.db tr.on>td{--soft:var(--bg)}.db td{vertical-align:top}.db td:nth-child(n+9):not(:last-child),.db th:nth-child(n+9):not(:last-child),.db :is(td,th):is(:nth-child(3),:nth-child(4)){text-align:left}.db td:nth-child(10),.db td:nth-child(12){white-space:normal;min-width:340px}.db td:nth-child(11){min-width:200px}.db td,.db th{padding-inline:10px}.sk td:nth-child(2),.sk th:nth-child(2){text-align:left}
 .filt{grid-template-columns:repeat(3,minmax(0,1fr))}
 .band>details{margin-block:12px;background:var(--bg)}.band>details>:last-child{margin-bottom:14px}
 @media(max-width:640px){.filt{grid-template-columns:minmax(0,1fr)}}
-.dbt0{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px;padding-bottom:0}.dbt0+.band{padding-top:24px}#rc:empty{margin:0}.wip{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}.upd{padding:3px 10px;border:1px solid var(--line);border-radius:99px;font-size:13px;font-weight:700;white-space:nowrap}.tabs{display:flex;gap:4px;padding-block:12px 0;border-bottom:2px solid var(--line)}.tabs button{white-space:nowrap}@media(max-width:480px){.tabs [role=tab]{padding:0 12px}}.tabs button{min-height:48px;padding:0 16px;border:0;border-bottom:4px solid transparent;background:none;font-weight:800;cursor:pointer}.tabs button:hover{background:var(--bar)}.tabs [aria-selected=true]{color:var(--accent)}.tabs{position:relative}#tln{position:absolute;left:0;bottom:0;width:100px;height:4px;background:var(--accent);transform-origin:0 0;pointer-events:none}
+.dbt0{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px;padding-bottom:0}.dbt0+.band{padding-top:24px}#rc:empty{margin:0}.wip{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}.upd{padding:3px 10px;border:1px solid var(--line);border-radius:99px;font-size:13px;font-weight:700;white-space:nowrap}.tabs{display:flex;gap:4px;padding-block:12px 0;border-bottom:2px solid var(--line)}.tabs button{white-space:nowrap}@media(max-width:480px){.tabs [role=tab]{padding:0 12px}}.tabs button{min-height:48px;padding:0 16px;border:0;border-bottom:4px solid transparent;background:none;font-weight:800;cursor:pointer}.tabs button:hover{background:var(--bar)}.tabs [aria-selected=true]{color:var(--accent)}.tabs{position:relative}.sub{padding-top:4px}.sub button[role=tab]{min-height:44px;font-size:15px}.tln{position:absolute;left:0;bottom:0;width:100px;height:4px;background:var(--accent);transform-origin:0 0;pointer-events:none}
 #todo h3{font-size:18px;font-weight:900;margin:28px 0 4px}#todo h3 span,#todo h4 span{font-weight:700}#todo h4{font-size:16px;font-weight:900;margin:16px 0 2px}#todo .ls{gap:4px 14px;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}#todo .lk{min-height:44px;display:flex;align-items:center}#todo .pic:not([style]){border:2px dashed var(--line);border-radius:8px}
 :is(#card,.card){position:fixed;inset:auto;margin:0;width:min(380px,calc(100vw - 24px));max-height:min(520px,calc(100dvh - 24px));overflow-y:auto;overscroll-behavior:contain;padding:8px 16px 16px;background:var(--bg);color:var(--ink);border:2px solid var(--line);border-radius:12px;box-shadow:0 10px 32px rgb(0 0 0/.35)}
 :is(#card,.card) .top{position:sticky;top:-8px;display:flex;justify-content:flex-end;margin:-8px -16px 0;padding:4px 8px 0 16px;background:var(--bg);z-index:1}:is(#card,.card) .top button{min-width:44px;min-height:44px;border:0;background:none;font-weight:800;cursor:pointer}:is(#card,.card) .top button:hover{background:var(--bar);border-radius:8px}
@@ -83,25 +83,24 @@ dl{display:grid;grid-template-columns:120px minmax(0,1fr);gap:4px 12px;margin:4p
 .tabs{gap:0;padding-inline:8px;overflow-x:auto;scrollbar-width:none}.tabs button[role=tab]{flex:1 0 auto;padding:0 6px;font-size:15px}
 .filt{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:dense}.filt:not(.rkf):not(.adv .filt)>:first-child,#rscx,label:has(#rb),label:has(#boss),.rkf label:has(#rk){grid-column:1/-1}
 .mvt .mvn{gap:4px}.mvt .mvn input{margin:0}.mvt .ei{width:24px;height:24px}.mvt .el{min-width:28px}
-:is(.fx,.hit,.db,.tmt,.rkt),:is(.fx,.hit,.db,.tmt,.rkt) tbody{display:block;white-space:normal}
-:is(.fx,.hit,.db,.tmt,.rkt) thead{display:none}
-:is(.fx,.hit,.db,.tmt,.rkt) tr{display:grid;gap:8px 12px;padding:14px 12px;border-bottom:1px solid var(--line);position:relative;font-size:15px}
-:is(.fx,.hit) tr{padding:10px 0;gap:2px 12px}
-table:is(.fx,.hit,.db,.tmt,.rkt) tr>td{display:block;padding:0;border:0;text-align:left;min-width:0;white-space:normal}
-:is(.hit,.db,.tmt,.rkt) td[data-l]::before{content:attr(data-l);display:block;font-size:13px;font-weight:700;opacity:.8}
+:is(.fx,.db,.tmt,.rkt),:is(.fx,.db,.tmt,.rkt) tbody{display:block;white-space:normal}
+:is(.fx,.db,.tmt,.rkt) thead{display:none}
+:is(.fx,.db,.tmt,.rkt) tr{display:grid;gap:8px 12px;padding:14px 12px;border-bottom:1px solid var(--line);position:relative;font-size:15px}
+.fx tr{padding:10px 0;gap:2px 12px}
+table:is(.fx,.db,.tmt,.rkt) tr>td{display:block;padding:0;border:0;text-align:left;min-width:0;white-space:normal}
+:is(.db,.tmt,.rkt) td[data-l]::before{content:attr(data-l);display:block;font-size:13px;font-weight:700;opacity:.8}
 .fx tr{grid-template-columns:minmax(0,1fr) auto}.fx td:nth-child(3){grid-column:1/-1}
-.hit tr{grid-template-columns:repeat(3,minmax(0,1fr))}.hit td:first-child{grid-column:1/-1;font-weight:800}
 .tmt tr{grid-template-columns:auto minmax(0,1fr)}.tmt td:nth-child(1),.rkt td:nth-child(1){font-size:20px;font-weight:900}.tmt td:nth-child(1)::before,.rkt td:nth-child(1)::before{content:"#"}
 table.tmt tr>td:nth-child(3){grid-area:1/2;text-align:right}.tmt td:nth-child(3) b{font-size:20px;line-height:1.2}.tmt td:nth-child(n+4),.tmt td:nth-child(2){grid-column:1/-1}
 .tmt .mem .lk{min-width:0;min-height:44px}.tmt ol{min-width:0}.tmt li{grid-template-columns:46px minmax(0,1fr) 138px}.tmt li.all{grid-template-columns:46px minmax(0,1fr)}.tmt .all .foe{display:none}.tmt .foe{font-size:14px}.tmt .foe .ic{width:22px;height:22px;margin-right:4px}.tmt .foe .lk{display:flex;font-size:14px;min-height:28px;overflow-wrap:anywhere}.tmt .mem .lk{white-space:normal}.tmt .mem .un{flex:none}.tmt small.bn{flex:none;order:1;margin-left:auto}
 .rkt tr{grid-template-columns:repeat(3,minmax(0,1fr))}.rkt td:nth-child(1){position:absolute;left:12px;top:20px}
 table.rkt tr>td:nth-child(2){grid-column:1/-1;padding-left:48px}.rkt small.bn{margin:-8px 0 4px}.rkt td:nth-child(2) .lk{min-width:0;min-height:44px}.rkt td:nth-child(3) b{font-size:17px}.rkt td:nth-child(4){grid-column:span 2}.rkt .mvn{min-width:0}.rkt td:nth-child(8){grid-column:1/-1}
 .db tr{grid-template-columns:repeat(4,minmax(0,1fr))}.db td:nth-child(1){position:absolute;left:8px;top:12px}
-table.db tr>td:nth-child(2){grid-column:1/4;padding-left:42px}.db td:nth-child(2) .lk{min-height:40px}table.db tr>td:nth-child(3){grid-column:4;text-align:right;white-space:nowrap;align-self:center}.db td:nth-child(4){white-space:nowrap}
-.db td:nth-child(4){align-self:center}.db td:nth-child(5){grid-column:2/-1}.db td:nth-child(n+6):nth-child(-n+9){font-weight:800;font-size:17px}
-.db td:nth-child(10),table.db tr>td:nth-child(12){grid-column:1/-1;min-width:0}.db .bas{width:auto;max-width:none;margin:4px 0 0}table.db tr>td:nth-child(n+6):nth-child(-n+9){display:flex;flex-direction:column-reverse;align-items:center;background:var(--soft);padding:8px 4px;font-size:22px;line-height:1.1;font-weight:900}table.db tr>td:nth-child(n+7):nth-child(-n+9){margin-left:-12px}table.db tr>td:nth-child(6){border-radius:8px 0 0 8px}table.db tr>td:nth-child(9){border-radius:0 8px 8px 0}.db td:nth-child(n+6):nth-child(-n+9)::before{font-size:14px!important;font-weight:800!important;opacity:1!important}.db td:nth-child(14){grid-column:1/-1}
-table.db tr>td:is(:nth-child(11),:nth-child(13)){display:none}
-.box table:is(.db,.tmt,.rkt) tr>td:is(:first-child,:last-child){padding:0}.db td:nth-child(12) .lk{display:flex;align-items:center;line-height:1.25}
+table.db tr>td:nth-child(2){grid-column:1/-1;padding-left:42px}.db td:nth-child(2) .lk{min-height:40px}.db td:nth-child(3){white-space:nowrap}
+.db td:nth-child(3){align-self:center}.db td:nth-child(4){grid-column:2/-1}.db td:nth-child(n+5):nth-child(-n+8){font-weight:800;font-size:17px}
+.db td:nth-child(9),table.db tr>td:nth-child(11){grid-column:1/-1;min-width:0}.db .bas{width:auto;max-width:none;margin:4px 0 0}table.db tr>td:nth-child(n+5):nth-child(-n+8){display:flex;flex-direction:column-reverse;align-items:center;background:var(--soft);padding:8px 4px;font-size:22px;line-height:1.1;font-weight:900}table.db tr>td:nth-child(n+6):nth-child(-n+8){margin-left:-12px}table.db tr>td:nth-child(5){border-radius:8px 0 0 8px}table.db tr>td:nth-child(8){border-radius:0 8px 8px 0}.db td:nth-child(n+5):nth-child(-n+8)::before{font-size:14px!important;font-weight:800!important;opacity:1!important}.db td:nth-child(13){grid-column:1/-1}
+table.db tr>td:is(:nth-child(10),:nth-child(12)){display:none}table.db tr>td:nth-child(13){display:flex;align-items:baseline;gap:8px;font-size:14px;opacity:.8}.db td:nth-child(13)::before{opacity:1!important}
+.box table:is(.db,.tmt,.rkt) tr>td:is(:first-child,:last-child){padding:0}.db td:nth-child(11) .lk{display:flex;align-items:center;line-height:1.25}
 .scroll:has(:is(.db,.tmt,.rkt,.sk)){max-height:80dvh!important;overflow-x:hidden;overscroll-behavior-x:none}
 .db td .tag{white-space:normal}.db .nums{gap:2px;padding-inline:2px}.sk{table-layout:fixed;width:100%}.sk :is(th,td){padding-inline:4px;overflow-wrap:break-word}.sk :is(th,td):nth-child(2){width:48px}.sk :is(th,td):nth-child(3){width:62px}.sk :is(th,td):nth-child(4){width:58px}.sk td:first-child{white-space:normal}.sk td:first-child .lk{display:inline-flex;align-items:center;line-height:1.25}
 .rkf:has(.tem:not([hidden])) label:has(#rv){grid-column:1/-1}
@@ -129,24 +128,23 @@ p{text-wrap:pretty}h1,h2,h3{text-wrap:balance}.asc{min-height:24px}.mini{gap:12p
 table.db,.db tbody{display:block}.db thead{display:none}
 .db tbody tr{display:grid;gap:12px;padding:16px 12px;border-bottom:1px solid var(--line)}
 .db tbody td:nth-child(n){display:block;min-width:0;padding:0;border:0;text-align:left;white-space:normal}
-.db tbody td:nth-child(-n+5){align-self:center}.db tbody td:nth-child(4){white-space:nowrap}
-.db tbody td:is(:nth-child(6),:nth-child(7),:nth-child(8),:nth-child(9),:nth-child(14)){align-self:center;display:flex;flex-direction:column-reverse;align-items:center;font-size:20px;line-height:1.15;font-weight:900}
+.db tbody tr>td:nth-child(13){font-size:14px;line-height:1.5;font-weight:700;opacity:.8}.db td:nth-child(13)::before{font-size:12px!important;opacity:1!important}.db tbody td:nth-child(-n+4){align-self:center}.db tbody td:nth-child(3){white-space:nowrap}
+.db tbody td:is(:nth-child(5),:nth-child(6),:nth-child(7),:nth-child(8),:nth-child(13)){align-self:center;display:flex;flex-direction:column-reverse;align-items:center;font-size:20px;line-height:1.15;font-weight:900}
 .db td[data-l]::before{content:attr(data-l);display:block;font-size:13px;line-height:1.5;font-weight:700;opacity:.8;white-space:nowrap}.db .bas{min-width:0;width:auto;max-width:300px;margin:4px 0 0}.db td .tag{white-space:normal}.db .bas b{font-size:19px}
-.db tbody td:nth-child(14){order:1}.db tbody td:is(:nth-child(10),:nth-child(12)){order:2}.db tbody td:is(:nth-child(11),:nth-child(13)){order:3}
-.db .sm{margin:0}.lrn{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:4px 16px}:is(.lrn,.db tbody td:nth-child(12)) .lk{display:flex;align-items:center;line-height:1.25}
+.db .sm{margin:0}.lrn{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:4px 16px}:is(.lrn,.db tbody td:nth-child(11)) .lk{display:flex;align-items:center;line-height:1.25}
 }
 @media(min-width:641px) and (max-width:1159px){
-.db tbody tr{grid-template-columns:repeat(10,minmax(0,1fr))}.db tbody td:nth-child(2){grid-column:span 3}.db tbody td:nth-child(n+3):nth-child(-n+9),.db tbody td:nth-child(14){grid-column:span 2}
-.db tbody td:is(:nth-child(10),:nth-child(12)){grid-column:span 5}.db tbody td:is(:nth-child(11),:nth-child(13)){grid-column:1/-1}
+.db tbody tr{grid-template-columns:repeat(10,minmax(0,1fr))}.db tbody td:nth-child(2){grid-column:span 3}.db tbody td:is(:nth-child(3),:nth-child(n+5):nth-child(-n+8),:nth-child(13)){grid-column:span 2}.db tbody td:nth-child(4){grid-column:span 4}
+.db tbody tr{grid-template-rows:repeat(3,auto) 1fr auto}.db tbody td:nth-child(9){grid-area:3/1/4/5}.db tbody td:nth-child(11){grid-area:4/1/5/5}.db tbody td:nth-child(10){grid-area:3/5/5/-1}.db tbody td:nth-child(12){grid-area:5/1/6/-1}
 }
 @media(min-width:1160px){
-.db tbody tr{grid-template-columns:repeat(24,minmax(0,1fr))}.db tbody td:nth-child(2){grid-column:span 5}.db tbody td:is(:nth-child(3),:nth-child(4),:nth-child(n+6):nth-child(-n+9),:nth-child(14)){grid-column:span 2}.db tbody td:nth-child(5){grid-column:span 4}
-.db tbody td:nth-child(10){grid-column:span 6}.db tbody td:nth-child(12){grid-column:span 4}.db tbody td:is(:nth-child(11),:nth-child(13)){grid-column:span 7}.db tbody td:nth-child(11){padding-right:20px}
+.db tbody tr{grid-template-columns:repeat(24,minmax(0,1fr))}.db tbody td:nth-child(2){grid-column:span 5}.db tbody td:is(:nth-child(3),:nth-child(n+5):nth-child(-n+8),:nth-child(13)){grid-column:span 2}.db tbody td:nth-child(4){grid-column:span 6}
+.db tbody tr{grid-template-rows:auto auto 1fr}.db tbody td:nth-child(9){grid-area:2/1/3/9}.db tbody td:nth-child(11){grid-area:3/1/4/9}.db tbody td:nth-child(10){grid-area:2/9/4/17;padding-right:20px}.db tbody td:nth-child(12){grid-area:2/17/4/-1}
 }
 /* small motions. Only opacity and position move, and none run when the device asks for less motion */
 @media(prefers-reduced-motion:no-preference){
 :is(.go,#reset,.mini,.tabs [role=tab],[data-chip],[data-back],:is(#card,.card) .top button){transition:scale .15s ease-out}:is(.go,#reset,.mini,.tabs [role=tab],[data-chip],[data-back],:is(#card,.card) .top button):active{scale:.96}
-#tln{transition:transform .22s cubic-bezier(.2,.8,.2,1)}
+.tln{transition:transform .22s cubic-bezier(.2,.8,.2,1)}
 summary::before{transition:background-size .15s ease-out}
 .card{animation:in .12s ease-out}.nml{animation:drop .12s ease-out}
 }
@@ -154,7 +152,7 @@ summary::before{transition:background-size .15s ease-out}
 </style>
 </head>
 <body>
-<div class="band tabs" role="tablist" aria-label="Pages"><button type="button" role="tab" id="t1" aria-controls="p1" aria-selected="true">Calculator</button><button type="button" role="tab" id="t4" aria-controls="p4" aria-selected="false" tabindex="-1">Ranking</button><button type="button" role="tab" id="t5" aria-controls="p5" aria-selected="false" tabindex="-1">Climbers</button><button type="button" role="tab" id="t6" aria-controls="p6" aria-selected="false" tabindex="-1">Flicker</button><button type="button" role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1">Database</button><button type="button" role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1">Needs Work</button><span id="tln" aria-hidden="true"></span></div>
+<div class="band tabs" role="tablist" aria-label="Pages"><button type="button" role="tab" id="t1" aria-controls="p1" aria-selected="true">Calculator</button><button type="button" role="tab" id="t6" aria-controls="p6" aria-selected="false" tabindex="-1">Flicker</button><button type="button" role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1">Database</button><button type="button" role="tab" id="t7" aria-controls="p7" aria-selected="false" tabindex="-1">Experimental</button><span class="tln" aria-hidden="true"></span></div>
 <div id="p1" role="tabpanel" aria-labelledby="t1">
 <section class="band hero">
 <h1>Lumi Damage Calculator</h1>
@@ -246,20 +244,85 @@ summary::before{transition:background-size .15s ease-out}
 </section>
 
 <section class="band soft">
-<p class="note cabn"></p>
 <details><summary>How The Damage Is Worked Out</summary>
 <p>Every factor is multiplied together. The numbers are for the hit set up above. Skills that hit more often or grow stronger under a condition have a box for it under the move list. The list uses the choice made there, or the lowest one.</p>
 <div class="scroll"><table class="fx"><thead><tr><th>Factor</th><th>Now</th><th>What It Does</th></tr></thead><tbody id="fx"></tbody></table></div>
 </details>
-<details><summary>Checked Against Your Hits</summary>
-<p>Each estimate uses only the Lumi's base stats, level, nature and star bonus. 89 of the 92 match to the exact point. The other 3 are 1 point low, all on Sundoll in the sun with 3 or 4 drops. For Lupilfer - Debuff, its hits were also used to find how much damage it takes.</p>
-<div class="scroll"><table class="hit"><thead><tr><th>Hit</th><th>Estimate</th><th>Actual</th><th>Off By</th></tr></thead><tbody id="hits"></tbody></table></div>
-</details>
-<details><summary>What Is Still A Guess</summary>
-<p>These follow the game's text but have not been checked against a hit: star bonuses above 50% for damage taken, Attack Levels below -4, the boss's Attack Level, your Defense Level other than -1, boss defense boosts, Armor Break, Charge Up, Polish, Nightfall, Rain, every field, and every skill condition whose box does not say it was seen in a fight. Traits are taken to work as their text says. Frostbite adding its power to every hit was seen with Avalanche and Sleigh Bell Echo.</p>
-</details>
 </section>
 </div>
+<div id="p6" role="tabpanel" aria-labelledby="t6" hidden>
+<section class="band">
+<h1>Flicker Stats</h1>
+<p>Enter your Flicker Cabinet once. The Calculator, Ranking and Climbers tabs all use these numbers.</p>
+<h2>Cabinet</h2>
+<div class="form filt rkf cl1">
+<label class="f">Attack<input id="ca" type="number" min="0" value="7153"></label>
+<label class="f">Defense<input id="cdf" type="number" min="0" value="7748"></label>
+<label class="f">HP<input id="chp" type="number" min="0" value="70070"></label>
+<label class="f">Damage Dealt %<input id="cdm" type="number" min="0" step="0.01" value="9.24"></label>
+<label class="f">Less Damage Taken %<input id="crd" type="number" min="0" max="100" step="0.01" value="3.74"></label>
+</div>
+<p class="note">Update these after an upgrade. Every hit so far used the Cabinet values filled in here, so other values are a prediction. Attack made no difference in the Climbers fights tested so far.</p>
+<h2>Season Level Bonus</h2>
+<div class="form filt rkf cl1">
+<label class="f">Season Attack<input id="sa" type="number" min="0" value="3701"></label>
+<label class="f">Season Defense<input id="sd" type="number" min="0" value="3701"></label>
+<label class="f">Season HP<input id="sh" type="number" min="0" value="37005"></label>
+</div>
+<p class="note">These are the "Season Level Bonus" lines under Bonus Details on any Lumi. They go up during the season, so update them now and then.</p>
+<h2>Flicker Blessing</h2>
+<label class="c"><input id="fbl" type="checkbox" checked>Count Flicker Blessing</label>
+<p class="note">Using a Flicker Skill gives a Lumi 1 Attack Level or 1 Defense Level at random. It counts on the Climbers tab in Season mode only, for both teams.</p>
+</section>
+</div>
+<div id="p3" role="tabpanel" aria-labelledby="t3" hidden>
+<div class="band dbt0"><h1>Database</h1><span class="upd">Last updated <time datetime="2026-12-24">Dec 24, 2026</time></span></div>
+<section class="band">
+<h2 id="dbh">Lumi Database</h2>
+<p>Tap a link or symbol to open its card<span class="pc">, or hover over it for a preview</span>.<span class="ph">Tap a name to see its trait and learnable skills.</span></p>
+<div class="form filt">
+<label class="f">Search<input id="q" type="text" autocomplete="off" placeholder="Name, move, trait or region"></label>
+<label class="f">Rarity<select id="qy"><option value="">All rarities</option><option>Aura</option><option>Royal</option><option>Holo</option><option>Variant</option><option>Regular</option><option value="?">Not recorded yet</option></select></label>
+<label class="f">Type<select id="qt"></select></label>
+<label class="f">Region<select id="qr"></select></label>
+<label class="f">Obtained From<select id="qo"><option value="">Anywhere</option><option>Apex Treasury</option><option>Event Pass</option><option>Event Raffle</option><option>Event Shop</option><option>Gallery Reward</option><option>Login Reward</option><option>Lucky Draw</option><option>Season Pass</option><option>Stellarization</option><option>Total Spending</option></select></label>
+<label class="f" id="qmx" hidden>Season Map<select id="qm"><option value="">All maps</option><optgroup label="S1"><option>Greenwood</option><option>Frostridge Plains</option><option>Ember Valley</option><option>Lightguard Rainforest</option><option>Shadowlurk Desert</option><option>Dragon Bay</option></optgroup><optgroup label="S2"><option>Cherrywilds</option><option>Echovale</option><option>Icepeak</option><option>Lampleigh</option></optgroup></select></label>
+<label class="f">Sort By<select id="qs"><option value="name">Name</option><option value="hit">Hit Strength</option><option value="0">Atk</option><option value="1">Def</option><option value="2">HP</option><option value="work">Work</option></select></label>
+</div>
+<p class="note" id="cnt" role="status"></p>
+<div class="scroll box" style="max-height:560px" tabindex="0" role="region" aria-labelledby="dbh"><table class="db"><thead><tr><th>Image</th><th>Name</th><th>Types</th><th>Region</th><th><span class="si atk" aria-hidden="true"></span>Atk</th><th><span class="si def" aria-hidden="true"></span>Def</th><th><span class="si hp" aria-hidden="true"></span>HP</th><th><span class="si work" aria-hidden="true"></span>Work</th><th>Basic Attack</th><th>Trait</th><th>Exclusive Skill</th><th>Learnable Skills</th><th>Hit Strength</th></tr></thead><tbody id="dbt"></tbody></table></div>
+<details><summary>About These Numbers</summary>
+<p>Hit Strength compares damage per power at level <span id="dbl"></span> with 0 stars.</p>
+<p>"?" means not recorded yet. Stats assume rainbow rarity.</p>
+</details>
+</section>
+
+<section class="band soft">
+<h2 id="skdh">Skill Database</h2>
+<p>Pick a skill to see its details and which Lumis have it.</p>
+<div class="form filt">
+<label class="f">Search<input id="kq" type="text" autocomplete="off" placeholder="Skill name or effect"></label>
+<label class="f">Type<select id="kt"></select></label>
+<label class="f">Show<select id="kw"><option value="all">All skills</option><option value="ex">Exclusive skills</option><option value="learn">Learnable skills</option></select></label>
+</div>
+<p class="note" id="kc" role="status"></p>
+<div class="scroll box" style="max-height:480px;background:var(--bg)" tabindex="0" role="region" aria-labelledby="skdh"><table class="sk"><thead><tr><th>Skill</th><th>Type</th><th>SP Cost</th><th>Power</th></tr></thead><tbody id="kb"></tbody></table></div>
+</section>
+
+<section class="band">
+<h2 id="bsh">Boss Database</h2>
+<p>The Boss Challenge bosses. Bonus Lumis raise your score when they are in the team.</p>
+<div id="bdb"></div>
+</section>
+
+<section class="band">
+<h2 id="tyh">Type Chart</h2>
+<p>Each row is the move's element and each column is the target's. Empty boxes are normal damage. If the target has two elements, multiply both numbers. Tap a symbol to see its name and matchups.</p>
+<div class="scroll box" style="max-height:min(790px,85vh);width:fit-content;max-width:100%;margin-bottom:28px" tabindex="0" role="region" aria-labelledby="tyh"><table class="tc" id="tch"></table></div>
+</section>
+</div>
+<div id="p7" role="tabpanel" aria-labelledby="t7" hidden>
+<div class="band tabs sub" role="tablist" aria-label="Experimental"><button type="button" role="tab" id="t4" aria-controls="p4" aria-selected="true">Ranking</button><button type="button" role="tab" id="t5" aria-controls="p5" aria-selected="false" tabindex="-1">Climbers</button><button type="button" role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1">Needs Work</button><span class="tln" aria-hidden="true"></span></div>
 <div id="p4" role="tabpanel" aria-labelledby="t4" hidden>
 <section class="band">
 <div class="wip"><h1 id="rkh">Boss Ranking</h1><span class="upd">Work In Progress</span><span class="upd" id="rcd" hidden></span></div>
@@ -369,81 +432,11 @@ summary::before{transition:background-size .15s ease-out}
 </details>
 </section>
 </div>
-<div id="p6" role="tabpanel" aria-labelledby="t6" hidden>
-<section class="band">
-<h1>Flicker Stats</h1>
-<p>Enter your Flicker Cabinet once. The Calculator, Ranking and Climbers tabs all use these numbers.</p>
-<h2>Cabinet</h2>
-<div class="form filt rkf cl1">
-<label class="f">Attack<input id="ca" type="number" min="0" value="7153"></label>
-<label class="f">Defense<input id="cdf" type="number" min="0" value="7748"></label>
-<label class="f">HP<input id="chp" type="number" min="0" value="70070"></label>
-<label class="f">Damage Dealt %<input id="cdm" type="number" min="0" step="0.01" value="9.24"></label>
-<label class="f">Less Damage Taken %<input id="crd" type="number" min="0" max="100" step="0.01" value="3.74"></label>
-</div>
-<p class="note">Update these after an upgrade. Every hit so far used the Cabinet values filled in here, so other values are a prediction. Attack made no difference in the Climbers fights tested so far.</p>
-<h2>Season Level Bonus</h2>
-<div class="form filt rkf cl1">
-<label class="f">Season Attack<input id="sa" type="number" min="0" value="3701"></label>
-<label class="f">Season Defense<input id="sd" type="number" min="0" value="3701"></label>
-<label class="f">Season HP<input id="sh" type="number" min="0" value="37005"></label>
-</div>
-<p class="note">These are the "Season Level Bonus" lines under Bonus Details on any Lumi. They go up during the season, so update them now and then.</p>
-<h2>Flicker Blessing</h2>
-<label class="c"><input id="fbl" type="checkbox" checked>Count Flicker Blessing</label>
-<p class="note">Using a Flicker Skill gives a Lumi 1 Attack Level or 1 Defense Level at random. It counts on the Climbers tab in Season mode only, for both teams.</p>
-</section>
-</div>
-<div id="p3" role="tabpanel" aria-labelledby="t3" hidden>
-<div class="band dbt0"><h1>Database</h1><span class="upd">Last updated <time datetime="2026-12-24">Dec 24, 2026</time></span></div>
-<section class="band">
-<h2 id="dbh">Lumi Database</h2>
-<p>Tap a link or symbol to open its card<span class="pc">, or hover over it for a preview</span>.<span class="ph">Tap a name to see its trait and learnable skills.</span></p>
-<div class="form filt">
-<label class="f">Search<input id="q" type="text" autocomplete="off" placeholder="Name, move, trait or region"></label>
-<label class="f">Rarity<select id="qy"><option value="">All rarities</option><option>Aura</option><option>Royal</option><option>Holo</option><option>Variant</option><option>Regular</option><option value="?">Not recorded yet</option></select></label>
-<label class="f">Type<select id="qt"></select></label>
-<label class="f">Region<select id="qr"></select></label>
-<label class="f">Obtained From<select id="qo"><option value="">Anywhere</option><option>Apex Treasury</option><option>Event Pass</option><option>Event Raffle</option><option>Event Shop</option><option>Gallery Reward</option><option>Login Reward</option><option>Lucky Draw</option><option>Season Pass</option><option>Stellarization</option><option>Total Spending</option></select></label>
-<label class="f" id="qmx" hidden>Season Map<select id="qm"><option value="">All maps</option><optgroup label="S1"><option>Greenwood</option><option>Frostridge Plains</option><option>Ember Valley</option><option>Lightguard Rainforest</option><option>Shadowlurk Desert</option><option>Dragon Bay</option></optgroup><optgroup label="S2"><option>Cherrywilds</option><option>Echovale</option><option>Icepeak</option><option>Lampleigh</option></optgroup></select></label>
-<label class="f">Sort By<select id="qs"><option value="name">Name</option><option value="hit">Hit Strength</option><option value="0">Atk</option><option value="1">Def</option><option value="2">HP</option><option value="work">Work</option></select></label>
-</div>
-<p class="note" id="cnt" role="status"></p>
-<div class="scroll box" style="max-height:560px" tabindex="0" role="region" aria-labelledby="dbh"><table class="db"><thead><tr><th>Image</th><th>Name</th><th>Rarity</th><th>Types</th><th>Region</th><th><span class="si atk" aria-hidden="true"></span>Atk</th><th><span class="si def" aria-hidden="true"></span>Def</th><th><span class="si hp" aria-hidden="true"></span>HP</th><th><span class="si work" aria-hidden="true"></span>Work</th><th>Basic Attack</th><th>Trait</th><th>Exclusive Skill</th><th>Learnable Skills</th><th>Hit Strength</th></tr></thead><tbody id="dbt"></tbody></table></div>
-<details><summary>About These Numbers</summary>
-<p>Hit Strength compares damage per power at level <span id="dbl"></span> with 0 stars.</p>
-<p>"?" means not recorded yet. Stats assume rainbow rarity.</p>
-</details>
-</section>
-
-<section class="band soft">
-<h2 id="skdh">Skill Database</h2>
-<p>Pick a skill to see its details and which Lumis have it.</p>
-<div class="form filt">
-<label class="f">Search<input id="kq" type="text" autocomplete="off" placeholder="Skill name or effect"></label>
-<label class="f">Type<select id="kt"></select></label>
-<label class="f">Show<select id="kw"><option value="all">All skills</option><option value="ex">Exclusive skills</option><option value="learn">Learnable skills</option></select></label>
-</div>
-<p class="note" id="kc" role="status"></p>
-<div class="scroll box" style="max-height:480px;background:var(--bg)" tabindex="0" role="region" aria-labelledby="skdh"><table class="sk"><thead><tr><th>Skill</th><th>Type</th><th>SP Cost</th><th>Power</th></tr></thead><tbody id="kb"></tbody></table></div>
-</section>
-
-<section class="band">
-<h2 id="bsh">Boss Database</h2>
-<p>The Boss Challenge bosses. Bonus Lumis raise your score when they are in the team.</p>
-<div id="bdb"></div>
-</section>
-
-<section class="band">
-<h2 id="tyh">Type Chart</h2>
-<p>Each row is the move's element and each column is the target's. Empty boxes are normal damage. If the target has two elements, multiply both numbers. Tap a symbol to see its name and matchups.</p>
-<div class="scroll box" style="max-height:min(790px,85vh);width:fit-content;max-width:100%;margin-bottom:28px" tabindex="0" role="region" aria-labelledby="tyh"><table class="tc" id="tch"></table></div>
-</section>
-</div>
 <div id="p2" role="tabpanel" aria-labelledby="t2" hidden>
 <section class="band"><h1>Needs Work</h1>
 <p>What is still missing from the database, and what still needs a test fight.</p>
 <div id="todo"></div></section>
+</div>
 </div>
 
 <script>
@@ -769,7 +762,7 @@ const H=[["Charigon 10, auto, Sundoll 185, 2 drops","charigon",10,"a","",0,0,9,"
 ["Bluesaur Goma 130, 5 stars, HP up, auto, Screamhog 205", "bluesaur-goma", 130, "h", "", 50, 2, 8, "Dragon", 0, "", "screamhog", 205, 8601,CAB3]];
 const est=r=>{const [,s,lv,up,dn,bon,add,p,t,dr,sun,b,bl,,cb,own]=r,x=DB[s],u=unit({lv,asc:lv===10,up,dn,b:own||x[2].map(q=>q+add),cab:cb||CAB});
  return u.base*p*bossF(b,bl)*dropF(dr)*(x[1].includes(t)?1.25:1)*eff(t,BT[b])*starX(b,bon)*(1+(cb||CAB).dm/100)*wxF(t,sun,b)};
-$('hits').innerHTML=H.map(r=>{const e=est(r),a=r[13];return `<tr><td>${r[0]}</td><td data-l="Estimate">${fmt(e)}</td><td data-l="Actual">${fmt(a)}</td><td data-l="Off By">${(Math.abs(e/a-1)*100).toFixed(2)}%</td></tr>`}).join('');
+// H and est are not shown: the page check compares them, so a formula change that breaks a recorded hit is caught
 
 const f2=x=>(+x.toPrecision(4)).toString()+'x';
 // the choice made for a skill's condition is kept per skill
@@ -873,11 +866,13 @@ const form=(s,h)=>{const f=DB[s][7].f;return f?`<${h}>With ${E(f[0])} Equipped</
 // season maps are hidden for now. Set to true to show their tags and filter again
 const MAPS=false,mapTag=I=>MAPS&&I.u?` <span class="tag">${I.u}</span>`:'';$('qmx').hidden=!MAPS;
 // rarity, region, map and where to get it, for the card and the About section
-const tags=s=>{const I=DB[s][7];return `<p class="rty">${I.y?`<span class="tag">${I.y}</span> `:''}${els(DB[s][1])||'Types not recorded yet'}</p>${I.o?`<span class="tag">${E(reg(s))}</span>`:''}${mapTag(I)}${I.w?` <span class="tag">${I.w}</span>`:''}`};
+// Regular and Holo count in the numbers but are not shown as tags
+const rar=I=>!I.y||I.y==='Regular'||I.y==='Holo'?'':`<span class="tag">${I.y}</span> `;
+const tags=s=>{const I=DB[s][7];return `<p class="rty">${rar(I)}${els(DB[s][1])||'Types not recorded yet'}</p>${I.o?`<span class="tag">${E(reg(s))}</span>`:''}${mapTag(I)}${I.w?` <span class="tag">${I.w}</span>`:''}`};
 function about(){
  const x=DB[cur],I=x[7],a=auto(cur),mine=S.auto[cur],no='Not recorded yet',ex=I.s,le=learns(cur);
  $('abh').textContent='About '+x[0];
- $('idn').innerHTML=`<h3>${E(x[0])}</h3><div class="rty">${I.y?`<span class="tag">${I.y}</span> `:''}${els(x[1])||'Types not recorded yet'}</div><div>${I.o?`<span class="tag">${E(reg(cur))}</span>`:'Region not recorded yet'}${mapTag(I)}${I.w?` <span class="tag">${I.w}</span>`:''}</div>`;
+ $('idn').innerHTML=`<h3>${E(x[0])}</h3><div class="rty">${rar(I)}${els(x[1])||'Types not recorded yet'}</div><div>${I.o?`<span class="tag">${E(reg(cur))}</span>`:'Region not recorded yet'}${mapTag(I)}${I.w?` <span class="tag">${I.w}</span>`:''}</div>`;
  $('ab').innerHTML=`<div><div class="abt">${pic(cur,'lg')}<div>${tags(cur)}</div></div><h3>Base Stats</h3>${statBox(x)}
 <h3>Basic Attack</h3>${strip(cur,a)}${mine?'<p class="note">Uses the type and power you entered.</p>':''}</div>
 <div><h3>Trait${I.t?': '+E(I.t[0]):''}</h3><p>${I.t?E(I.t[1]):no+'.'}</p>
@@ -901,7 +896,7 @@ function drawDb(){
  const r=ids.filter(s=>{const x=DB[s];return (!t||x[1].includes(t))&&(!ry||(x[7].y||'?')===ry)&&(!ob||x[7].w===ob)&&(!mp||x[7].u===mp)&&(!w||(x[7].o?w===x[7].o[0]||w===reg(s):w==='?'))&&(!q||reg(s).toLowerCase().includes(q)||MAPS&&(x[7].u||'').toLowerCase().includes(q)||x[0].toLowerCase().includes(q)||x[5].some(m=>m[0].toLowerCase().includes(q))||[x[7].t,x[7].s].some(m=>m&&m[0].toLowerCase().includes(q)))}).map(s=>{const v=S.lumis[s],B=DB[s][2].map((q,i)=>+(v?.[5+i]??q)||(v?1:q));return [s,B,B.some(q=>!(q>1))?0:unit({lv,b:B,cab}).base*1.25*(1+n('cdm')/100)*(1+star0(s)/100)]});
  if(by==='hit')r.sort((a,b)=>b[2]-a[2]);else if(by==='w')r.sort((a,b)=>DB[b[0]][7][by]-DB[a[0]][7][by]);else if(by==='work')r.sort((a,b)=>(DB[b[0]][7].W||0)-(DB[a[0]][7].W||0));else if(by!=='name')r.sort((a,b)=>b[1][by]-a[1][by]);
  $('dbl').textContent=lv;$('cnt').textContent=r.length?`${r.length} ${r.length===1?'Lumi':'Lumis'}`:'No Lumi matches. Try a shorter name or fewer filters.';
- $('dbt').innerHTML=r.map(([s,B,h])=>{const x=DB[s],I=x[7],m=auto(s),bad=B.some(q=>!(q>1)),le=learns(s);return `<tr${s===cur?' class="on"':''}><td>${pic(s,'sm')}</td><td><button type="button" class="lk" data-lumi="${s}">${x[0]}</button></td><td>${I.y||'?'}</td><td>${els(x[1])||'?'}</td><td>${I.o?`<span class="tag">${E(reg(s))}</span>`:'?'}${mapTag(I)}${I.w?` <span class="tag">${I.w}</span>`:''}</td><td data-l="Atk">${bad?'?':B[0]}</td><td data-l="Def">${bad?'?':B[1]}</td><td data-l="HP">${bad?'?':B[2]}</td><td data-l="Work">${I.W||'?'}</td><td data-l="Basic Attack">${hasA(s)?strip(s,m):'?'}</td><td data-l="Trait">${I.t?`<strong>${E(I.t[0])}</strong>: ${E(I.t[1])}`:'?'}</td><td data-l="Exclusive Skill">${I.s?skl(I.k,I.s[0]):'?'}</td><td data-l="Learnable Skills">${le?`<div class="lrn">${le.map(m=>skl(slug(m[0]),m[0])).join('')}</div>`:'?'}</td><td data-l="Hit Strength">${bad?'?':fmt(h)}</td></tr>`}).join('');
+ $('dbt').innerHTML=r.map(([s,B,h])=>{const x=DB[s],I=x[7],m=auto(s),bad=B.some(q=>!(q>1)),le=learns(s);return `<tr${s===cur?' class="on"':''}><td>${pic(s,'sm')}</td><td><button type="button" class="lk" data-lumi="${s}">${x[0]}</button></td><td>${els(x[1])||'?'}</td><td>${rar(I)}${I.o?`<span class="tag">${E(reg(s))}</span>`:'?'}${mapTag(I)}${I.w?` <span class="tag">${I.w}</span>`:''}</td><td data-l="Atk">${bad?'?':B[0]}</td><td data-l="Def">${bad?'?':B[1]}</td><td data-l="HP">${bad?'?':B[2]}</td><td data-l="Work">${I.W||'?'}</td><td data-l="Basic Attack">${hasA(s)?strip(s,m):'?'}</td><td data-l="Trait">${I.t?`<strong>${E(I.t[0])}</strong>: ${E(I.t[1])}`:'?'}</td><td data-l="Exclusive Skill">${I.s?skl(I.k,I.s[0]):'?'}</td><td data-l="Learnable Skills">${le?`<div class="lrn">${le.map(m=>skl(slug(m[0]),m[0])).join('')}</div>`:'?'}</td><td data-l="Hit Strength">${bad?'?':fmt(h)}</td></tr>`}).join('');
 }
 const GLOB=['move','power','mtype','own','boss','blv','b1','b2','cd','cp','ct','cn','mu','wx','fd','atl','dfl','bal','bdl','fbs','fbu','fcm','ucm','hcs','chg','pol','fk','ca','cdf','chp','cdm','crd','sa','sd','sh','fbl'];
 const get=e=>e.type==='checkbox'?e.checked:e.value;
@@ -1250,16 +1245,20 @@ const G=[
 ['Ranged skills','Which skills count as ranged for the Round trait.',['echofrog','tadpuff']]];
 const ls=a=>`<ul class="ls">${a.map(x=>DB[x]?`<li><button type="button" class="lk" data-lumi="${x}">${pic(x,'sm')}${E(DB[x][0])}</button></li>`:`<li><button type="button" class="lk" data-skill="${x}">${ico(x)}${E(SK[x][0])}</button></li>`).join('')}</ul>`,SO=['Main','S1','S2'],rk=x=>(SO.indexOf(x)+1)||9,bySeason=a=>[...new Set(a.map(reg))].sort((x,y)=>rk(x)-rk(y)||x.localeCompare(y)).map(o=>{const q=a.filter(x=>reg(x)===o);return `<h4>${E(o)||'Season Not Recorded'} <span>(${q.length})</span></h4>${ls(q)}`}).join('');
 $('todo').innerHTML=G.filter((g,i)=>{if(g[1])return !g[2]||g[2].length;for(let j=i+1;j<G.length&&G[j][1];j++)if(!G[j][2]||G[j][2].length)return true;return false}).map(([h,d,a,z])=>d?`<h3>${TC(h)}${a&&a.length>1?` <span>(${a.length})</span>`:''}</h3><p>${d}</p>${a?(z?bySeason(a):ls(a)):''}`:`<h2 style="margin-top:40px">${TC(h)}</h2>`).join('');
-const TB=[1,4,5,6,3,2];line=()=>{const b=document.querySelector('.tabs [aria-selected=true]');$('tln').style.transform=`translateX(${b.offsetLeft}px) scaleX(${b.offsetWidth/100})`};tab=k=>{const same=!$('p'+k).hidden,was=TB.findIndex(i=>!$('p'+i).hidden);if(k===4)drawRank();if(k===5)openClimb();for(const i of TB){const on=i===k;$('p'+i).hidden=!on;$('t'+i).setAttribute('aria-selected',on);$('t'+i).tabIndex=on?0:-1}line();if(!same){scrollTo(0,0);if(!calm.matches)$('p'+k).animate([{opacity:0,transform:`translateX(${TB.indexOf(k)>was?20:-20}px)`},{opacity:1,transform:'none'}],{duration:180,easing:EASE})}$('t'+k).scrollIntoView({block:'nearest',inline:'nearest'})};
-TB.forEach(k=>$('t'+k).onclick=()=>tab(k));
+// 7 is Experimental: it holds the pages in EX and opens the one used last
+const EX=[4,5,2],TOP=[1,6,3,7],TB=[1,6,3,...EX];let exp=4;
+const line=()=>{for(const l of document.querySelectorAll('.tabs')){const b=l.querySelector('[aria-selected=true]');l.querySelector('.tln').style.transform=`translateX(${b.offsetLeft}px) scaleX(${b.offsetWidth/100})`}};
+const pickTab=(list,k)=>{for(const i of list){$('t'+i).setAttribute('aria-selected',i===k);$('t'+i).tabIndex=i===k?0:-1}};
+const tab=k=>{if(k===7)k=exp;const ex=EX.includes(k),same=!$('p'+k).hidden,was=TB.findIndex(i=>!$('p'+i).hidden);if(ex){exp=k;pickTab(EX,k)}pickTab(TOP,ex?7:k);if(k===4)drawRank();if(k===5)openClimb();for(const i of TB)$('p'+i).hidden=i!==k;$('p7').hidden=!ex;line();if(!same){scrollTo(0,0);if(!calm.matches)$('p'+k).animate([{opacity:0,transform:`translateX(${TB.indexOf(k)>was?20:-20}px)`},{opacity:1,transform:'none'}],{duration:180,easing:EASE})}$('t'+(ex?7:k)).scrollIntoView({block:'nearest',inline:'nearest'})};
+[...TOP,...EX].forEach(k=>$('t'+k).onclick=()=>tab(k));
 // the line under the tabs follows their size at once and only slides when the tab changes
-{const fit=new ResizeObserver(()=>{const s=$('tln').style;s.transition='none';line();$('tln').offsetWidth;s.transition=''});TB.forEach(k=>fit.observe($('t'+k)))}
+{const fit=new ResizeObserver(()=>{const s=[...document.querySelectorAll('.tln')];s.forEach(e=>e.style.transition='none');line();s.forEach(e=>{e.offsetWidth;e.style.transition=''})});[...TOP,...EX].forEach(k=>fit.observe($('t'+k)))}
 // what is inside a box slides in when it is opened by hand
 document.addEventListener('click',e=>{const d=e.target.closest('summary')?.parentElement;if(d&&!d.open&&!calm.matches)requestAnimationFrame(()=>[...d.children].slice(1).forEach(x=>x.animate([{opacity:0,transform:'translateY(-6px)'},{opacity:1,transform:'none'}],{duration:180,easing:EASE})))});
 for(const i of ['qt','kt','rt','cty'])symMenu(i,t=>t?ei(t):'');
 symMenu('qs',v=>v==='name'?'<span class="syt" aria-hidden="true">Aa</span>':sic({hit:'hit',0:'atk',1:'def',2:'hp',work:'work'}[v]));
 cabNote();$('p6').addEventListener('input',cabNote);document.addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b){tab(+b.dataset.tab);$('t'+b.dataset.tab).focus()}});
-document.querySelector('.tabs').addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const c=TB.findIndex(i=>!$('p'+i).hidden),k=TB[(c+(e.key==='ArrowRight'?1:TB.length-1))%TB.length];tab(k);$('t'+k).focus()}});}
+for(const [i,T] of [TOP,EX].entries())document.querySelectorAll('.tabs')[i].addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const c=T.findIndex(i=>$('t'+i).tabIndex===0),k=T[(c+(e.key==='ArrowRight'?1:T.length-1))%T.length];tab(k);$('t'+k).focus()}});}
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
