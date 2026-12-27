@@ -1058,7 +1058,7 @@ const cabOf=R=>({...CAB3,...R.cab}),
 const noFile='The ranking could not be loaded. Reload the page to try again.';
 const drawTeams=async()=>{const v=i=>$(i).value,me=++run,name=v('ri').trim(),inc=byName[name.toLowerCase()],out=new Set(outs()),b=v('rb');
  $('rxc').innerHTML=[...out].map(s=>`<button type="button" class="tag" data-back="${s}" aria-label="Allow ${E(DB[s][0])} again">${E(DB[s][0])} ✕</button>`).join('');
- $('rtw').style.opacity=.45;const R=await rankFile(b);if(me!==run)return;ranOn(R,b);if(!R){$('rc').textContent=noFile;return fill([])}
+ $('rtw').style.opacity=.45;const R=await loadRank(b);if(me!==run)return;ranOn(R,b);if(!R){$('rc').textContent=noFile;return fill([])}
  const o={b,l:Math.max(1,n('rl')),stars:n('rs'),sc:!!v('rsc')},L=topTeams(rankOf(R,o.sc?R.score:R.damage,o),inc,out),x=DB[inc];
  $('rc').textContent=name&&!inc?`No Lumi is called "${name}", so these are the best teams of all.`:L.length?openNote(L).trim():inc&&!x[2].every(q=>q>1)?`${x[0]} cannot be ranked until its stats are recorded.`:inc&&OMIT.has(inc)?`${x[0]} is not ranked, because its trait neither raises damage nor keeps the team alive.`:inc&&!ranked1(R,inc)?`${x[0]} is not calculated yet.`:inc?`No listed team has ${x[0]} without the Lumis you left out.`:'No team left. Allow a Lumi again.';fill(L)};
 // name boxes with a pick list. Nothing is searched until a Lumi is picked
@@ -1080,13 +1080,16 @@ picker('ri',s=>{$('ri').value=s?DB[s][0]:'';if(s)$('rx').value=outs().filter(q=>
 picker('rxi',s=>{if(s){$('rx').value=[...new Set([...outs(),s])].join();if(byName[$('ri').value.toLowerCase()]===s)$('ri').value='';drawRank();save()}return ''});
 $('rxc').addEventListener('click',e=>{const b=e.target.closest('[data-back]');if(!b)return;$('rx').value=outs().filter(s=>s!==b.dataset.back).join();drawRank();save();$('rxi').focus()});
 const bonus=s=>{const b=BOSS[$('rb').value];return b?.b.includes(s)?` <small class="bn">Score +${wt(b,s)}%</small>`:''};
-const drawRank=async()=>{const v=i=>$(i).value,by=v('rk'),b=v('rb'),q=v('rq').trim().toLowerCase(),tm=v('rv')==='t',one=!tm&&by==='f',
+// a list never stays faded without a word: say that it loads, and what to do if it fails
+const drawRank=()=>{const p=drawList(),me=run;return p.catch(e=>{console.error(e);if(me!==run)return;$('rc').textContent=noFile;$('rst').hidden=$('rwn').hidden=$('rcd').hidden=true;fill([])})};
+const loadRank=b=>{const me=run;let done;setTimeout(()=>done||me!==run||($('rc').textContent='Loading the ranking...'),300);return rankFile(b).then(R=>{done=1;return R})};
+const drawList=async()=>{const v=i=>$(i).value,by=v('rk'),b=v('rb'),q=v('rq').trim().toLowerCase(),tm=v('rv')==='t',one=!tm&&by==='f',
  fits1=s=>{const x=DB[s];return (!v('ry')||x[7].y===v('ry'))&&(!v('rt')||x[1].includes(v('rt')))&&(!v('rbo')||BOSS[b].b.includes(s))&&(!q||x[0].toLowerCase().includes(q))};
  for(const e of document.querySelectorAll('#p4 .sol'))e.hidden=tm;for(const e of document.querySelectorAll('#p4 .tem'))e.hidden=!tm;
  const set=[+v('rl')!==BLV(b),v('rs')!=='0',...tm?[]:[v('ry'),v('rt'),v('rbo')]].filter(Boolean).length;$('ran').textContent=set?`: ${set} changed`:'';
  $('rtw').hidden=$('rdx').hidden=!tm&&!one;$('rsw').hidden=$('rsn').hidden=tm||one;$('tmn').textContent=one?'Lumi':'Team';$('tmh').textContent=tm&&v('rsc')?'Score':'Total Damage';
  if(tm)return drawTeams();const me=++run,o={b,l:Math.max(1,n('rl')),stars:n('rs')};
- if(one){const R=await rankFile(b);if(me!==run)return;ranOn(R,b);if(!R){$('rc').textContent=noFile;return fill([],1)}
+ if(one){const R=await loadRank(b);if(me!==run)return;ranOn(R,b);if(!R){$('rc').textContent=noFile;return fill([],1)}
   const all=rankOf(R,R.single,o);all.forEach((r,i)=>r.n=i+1);const L=all.filter(r=>fits1(r.mem[0]));
   $('rc').textContent=!L.length?'No Lumi matches. Try a shorter name or fewer filters.':`${L.length} ${L.length===1?'Lumi':'Lumis'}. ${later(R)?`${later(R)} more are not calculated yet. `:''}Lumis whose trait neither raises damage nor keeps the team alive are left out.${openNote(L)}`;return fill(L,1)}
  $('rst').hidden=$('rwn').hidden=$('rcd').hidden=true;const all=bestUse({...o,by}),left=ids.length-all.length;all.forEach((r,i)=>r.n=i+1);
