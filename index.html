@@ -40,7 +40,7 @@ th,td{text-align:right;padding:8px 6px;border-bottom:1px solid var(--line)}th:fi
 .stats{font-weight:800;margin:0}
 details{border:2px solid var(--line);border-radius:8px;padding:0 12px}summary{min-height:44px;display:flex;align-items:center;font-weight:800;cursor:pointer}summary::before{content:"";flex:none;width:12px;height:12px;margin-right:8px;background:linear-gradient(currentColor 0 0) center/100% 2px no-repeat,linear-gradient(currentColor 0 0) center/2px 100% no-repeat}details[open] summary::before{background-size:100% 2px,2px 0}details .form{padding-bottom:12px}
 .scroll{overflow-x:auto}.fx th,.fx td{text-align:left;vertical-align:top}.fx td:first-child{font-weight:800}.fx td:nth-child(2){font-weight:800;white-space:nowrap}@media(min-width:641px){.fx :is(th,td):nth-child(2){padding-right:24px}}
-@media(min-width:900px){.res{position:sticky;top:20px;align-self:start}}
+.bsb,#hcx{margin-top:16px}@media(min-width:1100px){.tk{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}.tk h2{grid-column:1/-1}#hcx{margin:0}}@media(min-width:900px){.res{position:sticky;top:20px;align-self:start;max-height:calc(100dvh - 40px);overflow-y:auto;scrollbar-width:thin;margin:-4px;padding:4px}.bsb>.form{grid-template-columns:repeat(3,minmax(0,1fr))}}
 button{font:700 16px Nunito,system-ui,sans-serif;color:var(--ink)}
 #reset{min-height:44px;border:2px solid transparent;border-radius:8px;background:var(--bar);cursor:pointer}#reset:hover{border-color:var(--line)}
 .lk{min-height:36px;padding:0;border:0;background:none;color:var(--accent);text-align:left;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
@@ -73,7 +73,7 @@ dl{display:grid;grid-template-columns:120px minmax(0,1fr);gap:4px 12px;margin:4p
 .bas{max-width:380px;align-items:end;margin:6px 0}:is(#card,.card) .bas .el,.bas .el{margin:-6px 0 -4px}
 :is(#card,.card).here{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent),0 10px 32px rgb(0 0 0/.35)}
 .mt{border:1px solid var(--line);border-radius:8px;overflow:hidden;margin:6px 0 10px}:is(#card,.card) .mt p{margin:0;padding:4px 10px;font-weight:700}.mt b{font-size:18px;font-weight:900}.mt.up p{background:#1d4a2b}.mt.dn p{background:#5a2328}.mt div{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;padding:6px;background:var(--soft)}:is(#card,.card) .mt .el{margin:0;padding:0 4px;min-height:40px;font-size:14px}
-.mvn{display:flex;align-items:center;gap:6px}.mvn input{width:20px;height:20px;flex:none;margin:0 4px 0 0;accent-color:var(--accent)}.mvn .lk:not(.el){display:inline-flex;align-items:center;line-height:1.25}.mvn .el{flex:none}.mvt tr{cursor:pointer}.mvt tbody tr:hover{background:var(--soft)}.mvt td{height:47px}.mvt thead tr{cursor:auto}.tk{margin-top:28px;padding-top:20px;border-top:1px solid var(--line)}details+details{margin-top:12px}
+.mvn{display:flex;align-items:center;gap:6px}.mvn input{width:20px;height:20px;flex:none;margin:0 4px 0 0;accent-color:var(--accent)}.mvn .lk:not(.el){display:inline-flex;align-items:center;line-height:1.25}.mvn .el{flex:none}.mvt tr{cursor:pointer}.mvt tbody tr:hover{background:var(--soft)}.mvt td{height:47px}.mvt thead tr{cursor:auto}.tk{margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}details+details{margin-top:12px}
 .sbt{display:flex;justify-content:space-between;align-items:center;min-height:24px}#trbox{row-gap:0}label.sb{align-content:start}.sbt b{font-weight:900;color:var(--accent)}.sb input{width:100%;height:24px;margin:0;accent-color:var(--accent);cursor:pointer}.sbn{display:flex;justify-content:space-between;padding:0 5px;line-height:1.3}.sbn i{font-style:normal;width:10px;text-align:center}
 .lvc{display:grid;gap:4px;font-weight:700;font-size:14px;align-content:start}.asc{display:flex;align-items:center;gap:6px;cursor:pointer}.asc input{width:18px;height:18px;margin:0;accent-color:var(--accent)}.asc:has(:disabled){opacity:.5;cursor:default}
 .tmt :is(td,th){padding-inline:10px;vertical-align:top}.tmt :is(th,td):is(:nth-child(2),:nth-child(4)){text-align:left}.tmt td .fk{display:block}#rdx[hidden]{display:none}#rdx{margin-bottom:8px}.tmt .foe .hit1{display:inline}.tmt .mem{display:flex;align-items:center;gap:8px;white-space:nowrap}.tmt .mem .lk{display:flex;align-items:center;line-height:1.25}:is(.tmt,.rkt) small{font-size:13px;font-weight:400;opacity:.85;white-space:nowrap}small.bn{font-weight:700;color:var(--ink)}.rkt td:nth-child(2) small{display:block;padding-left:44px}.tmt ol{list-style:none;margin:0;padding:0;min-width:500px}.tmt li{display:grid;grid-template-columns:52px minmax(0,3fr) minmax(0,2fr);align-items:center}.tmt li .lk{display:inline-flex;align-items:center}.tmt .my{display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px}.tmt .in>.my{display:block;padding:5px 8px 5px 0}.tmt .foe{align-self:stretch;display:flex;flex-direction:column;justify-content:center;gap:4px;border-left:2px solid var(--line);padding:3px 0 3px 10px;font-weight:400}.tmt .foe small{display:block}.tmt .foe b{display:inline-block;min-width:46px}.tmt .foe .lk{vertical-align:middle}.tmt .hd{font-size:14px;font-weight:800}.tmt .hd .foe{font-weight:800}#rxc{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}#rxc[hidden],#rxc:empty{display:none}.rkt td,.rkt th{padding-inline:10px}.rkt th{white-space:nowrap}.rkt :is(td,th):is(:nth-child(2),:nth-child(4)){text-align:left}.rkt td:nth-child(2) .lk{display:flex;align-items:center;min-width:140px;line-height:1.25}.rkt .mvn{min-width:190px}.filt+.note{margin-top:14px}@media(max-width:640px){.rkf{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -98,7 +98,7 @@ table.tmt tr>td:nth-child(3){grid-area:1/2;text-align:right}.tmt td:nth-child(3)
 .tmt .mem .lk{min-width:0;min-height:44px}.tmt ol{min-width:0}.tmt li{grid-template-columns:46px minmax(0,1fr) 138px}.tmt li.all{grid-template-columns:46px minmax(0,1fr)}.tmt .all .foe{display:none}.tmt .foe{font-size:14px}.tmt .foe .ic{width:22px;height:22px;margin-right:4px}.tmt .foe .lk{display:flex;font-size:14px;min-height:28px;overflow-wrap:anywhere}.tmt .mem .lk{white-space:normal}.tmt .mem .un{flex:none}.tmt small.bn{flex:none;order:1;margin-left:auto}
 .rkt tr{grid-template-columns:repeat(3,minmax(0,1fr))}.rkt td:nth-child(1){position:absolute;left:12px;top:20px}
 table.rkt tr>td:nth-child(2){grid-column:1/-1;padding-left:48px}.rkt small.bn{margin:-8px 0 4px}.rkt td:nth-child(2) .lk{min-width:0;min-height:44px}.rkt td:nth-child(3) b{font-size:17px}.rkt td:nth-child(4){grid-column:span 2}.rkt .mvn{min-width:0}.rkt td:nth-child(8){grid-column:1/-1}
-.db tr{grid-template-columns:repeat(4,minmax(0,1fr))}.db td:nth-child(1){position:absolute;left:8px;top:12px}
+.db tr{grid-template-columns:repeat(4,minmax(0,1fr));padding-inline:16px}.db td:nth-child(1){position:absolute;left:12px;top:12px}
 table.db tr>td:nth-child(2){grid-column:1/-1;padding-left:42px}.db td:nth-child(2) .lk{min-height:40px}.db td:nth-child(3){white-space:nowrap}
 .db td:nth-child(3){align-self:center}.db td:nth-child(4){grid-column:2/-1}.db td:nth-child(n+5):nth-child(-n+8){font-weight:800;font-size:17px}
 .db td:nth-child(9),table.db tr>td:nth-child(11){grid-column:1/-1;min-width:0}.db .bas{width:auto;max-width:none;margin:4px 0 0}table.db tr>td:nth-child(n+5):nth-child(-n+8){display:flex;flex-direction:column-reverse;align-items:center;background:var(--soft);padding:8px 4px;font-size:22px;line-height:1.1;font-weight:900}table.db tr>td:nth-child(n+6):nth-child(-n+8){margin-left:-12px}table.db tr>td:nth-child(5){border-radius:8px 0 0 8px}table.db tr>td:nth-child(8){border-radius:0 8px 8px 0}.db td:nth-child(n+5):nth-child(-n+8)::before{font-size:14px!important;font-weight:800!important;opacity:1!important}.db td:nth-child(13){grid-column:1/-1}
@@ -121,7 +121,7 @@ p{text-wrap:pretty}h1,h2,h3{text-wrap:balance}.asc{min-height:24px}.mini{gap:12p
 @media(max-width:900px){.foes{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:640px){#p5 .cl1.filt.rkf>label,#p5 .cl1.filt.rkf>.pick{grid-column:auto}.clt .kn{padding-left:44px;margin:-6px 0 4px}}
 /* boxes that open are filled, so only the fields to fill in have an outline */
-:is(.form,.band,.bs)>details{border-color:transparent;background:var(--soft)}.soft>details{background:var(--bg)}
+:is(.form,.band,.bs,.res)>details{border-color:transparent;background:var(--soft)}.soft>details{background:var(--bg)}
 @media(min-width:900px){:is(#p4,#p5) .rkf:has(>:nth-child(4 of :not([hidden]))){grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}}
 /* timelines: fixed columns, so opening one moves nothing sideways; under 1100 px it gets its own row */
 @media(min-width:1100px){.tmt{table-layout:fixed}.tmt th:nth-child(1){width:52px}.tmt th:nth-child(3){width:164px}.tmt th:nth-child(4){width:54%}.tmt .mem{flex-wrap:wrap;gap:0 8px}}
@@ -129,7 +129,7 @@ p{text-wrap:pretty}h1,h2,h3{text-wrap:balance}.asc{min-height:24px}.mini{gap:12p
 /* wide screens: each Lumi is a block that fits the box, instead of one very long row */
 @media(min-width:641px){
 table.db,.db tbody{display:block}.db thead{display:none}
-.db tbody tr{display:grid;gap:12px;padding:16px 12px;border-bottom:1px solid var(--line)}
+.db tbody tr{display:grid;gap:12px;padding:16px 24px;border-bottom:1px solid var(--line)}
 .db tbody td:nth-child(n){display:block;min-width:0;padding:0;border:0;text-align:left;white-space:normal}
 .db tbody tr>td:nth-child(13){font-size:14px;line-height:1.5;font-weight:700;opacity:.8}.db td:nth-child(13)::before{font-size:12px!important;opacity:1!important}.db tbody td:nth-child(-n+4){align-self:center}.db tbody td:nth-child(3){white-space:nowrap}
 .db tbody td:is(:nth-child(5),:nth-child(6),:nth-child(7),:nth-child(8),:nth-child(13)){align-self:center;display:flex;flex-direction:column-reverse;align-items:center;font-size:20px;line-height:1.15;font-weight:900}
@@ -155,7 +155,7 @@ summary::before{transition:background-size .15s ease-out}
 </style>
 </head>
 <body>
-<div class="band tabs" role="tablist" aria-label="Pages"><button type="button" role="tab" id="t1" aria-controls="p1" aria-selected="true">Calculator</button><button type="button" role="tab" id="t6" aria-controls="p6" aria-selected="false" tabindex="-1">Flicker</button><button type="button" role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1">Database</button><button type="button" role="tab" id="t7" aria-controls="p7" aria-selected="false" tabindex="-1">Experimental</button><span class="tln" aria-hidden="true"></span></div>
+<div class="band tabs" role="tablist" aria-label="Pages"><button type="button" role="tab" id="t1" aria-controls="p1" aria-selected="true">Calculator</button><button type="button" role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1">Database</button><button type="button" role="tab" id="t6" aria-controls="p6" aria-selected="false" tabindex="-1">Flicker</button><button type="button" role="tab" id="t7" aria-controls="p7" aria-selected="false" tabindex="-1">Experimental</button><span class="tln" aria-hidden="true"></span></div>
 <div id="p1" role="tabpanel" aria-labelledby="t1">
 <section class="band hero">
 <h1>Lumi Damage Calculator</h1>
@@ -206,21 +206,6 @@ summary::before{transition:background-size .15s ease-out}
 <p class="wide note" style="margin:0" id="skh"></p>
 </div>
 <label class="c wide"><input id="own" type="checkbox">Move adds a defense drop before it hits</label>
-<h2 class="wide">Boss</h2>
-<label class="f">Boss<select id="boss"><option value="fighter">Barcrow</option><option value="meteofly">Meteofly</option><option value="sundoll" selected>Sundoll</option><option value="ice">Rimedeer</option><option value="screamhog">Screamhog</option><option value="lupilfer">Lupilfer - Debuff</option><option value="level">Any boss, by level</option><option value="custom">Another boss, from one hit</option></select></label>
-<label class="f" id="lvbox">Boss Level<input id="blv" type="number" min="1" value="185"></label>
-<div class="form wide" id="types" hidden>
-<label class="f">Boss Type<select id="b1"></select></label>
-<label class="f">Second Type<select id="b2"></select></label>
-</div>
-<div class="form wide" id="custom" hidden>
-<p class="wide note" style="margin:0">Enter one hit the Lumi above did to this boss, with no weather.</p>
-<label class="f">Damage Seen<input id="cd" type="number" min="1" value="23255"></label>
-<label class="f">Its Power<input id="cp" type="number" min="1" value="9"></label>
-<label class="f">Its Type<select id="ct"></select></label>
-<label class="f">Drops When It Hit<input id="cn" type="number" min="0" max="5" value="2"></label>
-</div>
-<label class="f">Type Matchup<select id="mu"><option value="0">From the types</option><option value="1.6">Strong, 1.6x</option><option value="1">Neutral, 1x</option><option value="0.625">Resisted, 0.625x</option></select></label>
 <h2 class="wide">Battle Effects</h2>
 <label class="f">Your Attack Level<select id="atl"><option value="5">+5</option><option value="4">+4</option><option value="3">+3</option><option value="2">+2</option><option value="1">+1</option><option value="0" selected>0</option><option value="-1">-1</option><option value="-2">-2</option><option value="-3">-3</option><option value="-4">-4</option><option value="-5">-5</option></select></label>
 <label class="f">Your Defense Level<select id="dfl"><option value="5">+5</option><option value="4">+4</option><option value="3">+3</option><option value="2">+2</option><option value="1">+1</option><option value="0" selected>0</option><option value="-1">-1</option><option value="-2">-2</option><option value="-3">-3</option><option value="-4">-4</option><option value="-5">-5</option></select></label>
@@ -239,8 +224,25 @@ summary::before{transition:background-size .15s ease-out}
 <div class="tk">
 <h2>Damage Taken From <span id="who"></span></h2>
 <div><strong>Boss Basic Attack</strong><div class="big" id="ha"></div></div>
-<div style="margin-top:14px" id="hcx"><strong>Clear Skies (Sundoll, cast before sun)</strong><div class="big" id="hc"></div></div>
+<div id="hcx"><strong>Clear Skies (Sundoll, cast before sun)</strong><div class="big" id="hc"></div></div>
 </div>
+<details class="bsb"><summary>Boss:&nbsp;<span id="bsm"></span></summary>
+<div class="form">
+<label class="f">Boss<select id="boss"><option value="fighter">Barcrow</option><option value="meteofly">Meteofly</option><option value="sundoll" selected>Sundoll</option><option value="ice">Rimedeer</option><option value="screamhog">Screamhog</option><option value="lupilfer">Lupilfer - Debuff</option><option value="level">Any boss, by level</option><option value="custom">Another boss, from one hit</option></select></label>
+<label class="f" id="lvbox">Boss Level<input id="blv" type="number" min="1" value="185"></label>
+<div class="form wide" id="types" hidden>
+<label class="f">Boss Type<select id="b1"></select></label>
+<label class="f">Second Type<select id="b2"></select></label>
+</div>
+<div class="form wide" id="custom" hidden>
+<p class="wide note" style="margin:0">Enter one hit the picked Lumi did to this boss, with no weather.</p>
+<label class="f">Damage Seen<input id="cd" type="number" min="1" value="23255"></label>
+<label class="f">Its Power<input id="cp" type="number" min="1" value="9"></label>
+<label class="f">Its Type<select id="ct"></select></label>
+<label class="f">Drops When It Hit<input id="cn" type="number" min="0" max="5" value="2"></label>
+</div>
+<label class="f">Type Matchup<select id="mu"><option value="0">From the types</option><option value="1.6">Strong, 1.6x</option><option value="1">Neutral, 1x</option><option value="0.625">Resisted, 0.625x</option></select></label>
+</div></details>
 </div>
 </div>
 <div class="about" aria-labelledby="abh"><h2 id="abh"></h2><div id="ab"></div></div>
@@ -795,7 +797,7 @@ function draw(){
  const u=unit({lv,asc:lv<150&&$('asc').checked,up:$('nup').value,dn:$('ndn').value,b:[n('ba')||1,n('bd')||1,n('bh')||1],cab});
  $('asc').disabled=lv%10!==0||lv>=150;$('ascbox').title=$('asc').disabled?'Only matters at level 10, 20 and so on, up to 140':'';$('custom').hidden=b!=='custom';$('lvbox').hidden=b==='custom';$('types').hidden=b!=='custom'&&b!=='level';
  $('wx').disabled=$('fbs').disabled=b==='lupilfer';
- $('who').textContent=BN[b]?`${BN[b]} Lv. ${bl}`:'This Boss';
+ $('who').textContent=BN[b]?`${BN[b]} Lv. ${bl}`:'This Boss';$('bsm').textContent=BN[b]?$('who').textContent:b==='level'?`Lv. ${bl}`:'From One Hit';
  $('stats').innerHTML=boxes([[fmt(u.A),sic('atk')+'Attack'],[fmt(u.D),sic('def')+'Defense'],[fmt(u.H),sic('hp')+'HP']]);
  const ds=BT[b]||[$('b1').value,$('b2').value],mI=+$('move').value,mId=mI&&mI<moves().length-1?mid(mI):'',on=trOn(),tr=TR[s],tn=Math.floor(n('trn'));
  seBox(mId);
@@ -1249,7 +1251,7 @@ const G=[
 const ls=a=>`<ul class="ls">${a.map(x=>DB[x]?`<li><button type="button" class="lk" data-lumi="${x}">${pic(x,'sm')}${E(DB[x][0])}</button></li>`:`<li><button type="button" class="lk" data-skill="${x}">${ico(x)}${E(SK[x][0])}</button></li>`).join('')}</ul>`,SO=['Main','S1','S2'],rk=x=>(SO.indexOf(x)+1)||9,bySeason=a=>[...new Set(a.map(reg))].sort((x,y)=>rk(x)-rk(y)||x.localeCompare(y)).map(o=>{const q=a.filter(x=>reg(x)===o);return `<h4>${E(o)||'Season Not Recorded'} <span>(${q.length})</span></h4>${ls(q)}`}).join('');
 $('todo').innerHTML=G.filter((g,i)=>{if(g[1])return !g[2]||g[2].length;for(let j=i+1;j<G.length&&G[j][1];j++)if(!G[j][2]||G[j][2].length)return true;return false}).map(([h,d,a,z])=>d?`<h3>${TC(h)}${a&&a.length>1?` <span>(${a.length})</span>`:''}</h3><p>${d}</p>${a?(z?bySeason(a):ls(a)):''}`:`<h2 style="margin-top:40px">${TC(h)}</h2>`).join('');
 // 7 is Experimental: it holds the pages in EX and opens the one used last
-const EX=[4,5,2],TOP=[1,6,3,7],TB=[1,6,3,...EX];let exp=4;
+const EX=[4,5,2],TOP=[1,3,6,7],TB=[1,3,6,...EX];let exp=4;
 const line=()=>{for(const l of document.querySelectorAll('.tabs')){const b=l.querySelector('[aria-selected=true]');l.querySelector('.tln').style.transform=`translateX(${b.offsetLeft}px) scaleX(${b.offsetWidth/100})`}};
 const pickTab=(list,k)=>{for(const i of list){$('t'+i).setAttribute('aria-selected',i===k);$('t'+i).tabIndex=i===k?0:-1}};
 const tab=k=>{if(k===7)k=exp;const ex=EX.includes(k),same=!$('p'+k).hidden,was=TB.findIndex(i=>!$('p'+i).hidden);if(ex){exp=k;pickTab(EX,k)}pickTab(TOP,ex?7:k);if(k===4)drawRank();if(k===5)openClimb();for(const i of TB)$('p'+i).hidden=i!==k;$('p7').hidden=!ex;line();if(!same){scrollTo(0,0);if(!calm.matches)$('p'+k).animate([{opacity:0,transform:`translateX(${TB.indexOf(k)>was?20:-20}px)`},{opacity:1,transform:'none'}],{duration:180,easing:EASE})}$('t'+(ex?7:k)).scrollIntoView({block:'nearest',inline:'nearest'})};
