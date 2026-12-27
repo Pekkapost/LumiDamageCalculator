@@ -57,7 +57,7 @@ dl{display:grid;grid-template-columns:120px minmax(0,1fr);gap:4px 12px;margin:4p
 .filt{grid-template-columns:repeat(3,minmax(0,1fr))}
 .band>details{margin-block:12px;background:var(--bg)}.band>details>:last-child{margin-bottom:14px}
 @media(max-width:640px){.filt{grid-template-columns:minmax(0,1fr)}}
-.dbt0{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px;padding-bottom:0}.dbt0+.band{padding-top:24px}.wip{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}.upd{padding:3px 10px;border:1px solid var(--line);border-radius:99px;font-size:13px;font-weight:700;white-space:nowrap}.tabs{display:flex;gap:4px;padding-block:12px 0;border-bottom:2px solid var(--line)}.tabs button{white-space:nowrap}@media(max-width:480px){.tabs [role=tab]{padding:0 12px}}.tabs button{min-height:48px;padding:0 16px;border:0;border-bottom:4px solid transparent;background:none;font-weight:800;cursor:pointer}.tabs button:hover{background:var(--bar)}.tabs [aria-selected=true]{color:var(--accent)}.tabs{position:relative}#tln{position:absolute;left:0;bottom:0;width:100px;height:4px;background:var(--accent);transform-origin:0 0;pointer-events:none}
+.dbt0{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px;padding-bottom:0}.dbt0+.band{padding-top:24px}#rc:empty{margin:0}.wip{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}.upd{padding:3px 10px;border:1px solid var(--line);border-radius:99px;font-size:13px;font-weight:700;white-space:nowrap}.tabs{display:flex;gap:4px;padding-block:12px 0;border-bottom:2px solid var(--line)}.tabs button{white-space:nowrap}@media(max-width:480px){.tabs [role=tab]{padding:0 12px}}.tabs button{min-height:48px;padding:0 16px;border:0;border-bottom:4px solid transparent;background:none;font-weight:800;cursor:pointer}.tabs button:hover{background:var(--bar)}.tabs [aria-selected=true]{color:var(--accent)}.tabs{position:relative}#tln{position:absolute;left:0;bottom:0;width:100px;height:4px;background:var(--accent);transform-origin:0 0;pointer-events:none}
 #todo h3{font-size:18px;font-weight:900;margin:28px 0 4px}#todo h3 span,#todo h4 span{font-weight:700}#todo h4{font-size:16px;font-weight:900;margin:16px 0 2px}#todo .ls{gap:4px 14px;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}#todo .lk{min-height:44px;display:flex;align-items:center}#todo .pic:not([style]){border:2px dashed var(--line);border-radius:8px}
 :is(#card,.card){position:fixed;inset:auto;margin:0;width:min(380px,calc(100vw - 24px));max-height:min(520px,calc(100dvh - 24px));overflow-y:auto;overscroll-behavior:contain;padding:8px 16px 16px;background:var(--bg);color:var(--ink);border:2px solid var(--line);border-radius:12px;box-shadow:0 10px 32px rgb(0 0 0/.35)}
 :is(#card,.card) .top{position:sticky;top:-8px;display:flex;justify-content:flex-end;margin:-8px -16px 0;padding:4px 8px 0 16px;background:var(--bg);z-index:1}:is(#card,.card) .top button{min-width:44px;min-height:44px;border:0;background:none;font-weight:800;cursor:pointer}:is(#card,.card) .top button:hover{background:var(--bar);border-radius:8px}
@@ -262,7 +262,7 @@ summary::before{transition:background-size .15s ease-out}
 </div>
 <div id="p4" role="tabpanel" aria-labelledby="t4" hidden>
 <section class="band">
-<div class="wip"><h1 id="rkh">Boss Ranking</h1><span class="upd">Work In Progress</span></div>
+<div class="wip"><h1 id="rkh">Boss Ranking</h1><span class="upd">Work In Progress</span><span class="upd" id="rcd" hidden></span></div>
 <p>Every Lumi with its best skill, or the best teams of three, against the boss you pick. All at level 150 with no nature. Numbers can still change.</p>
 <p>When the boss heals, it reduces your score.</p>
 <div class="form filt rkf">
@@ -305,7 +305,7 @@ summary::before{transition:background-size .15s ease-out}
 </div>
 <div id="p5" role="tabpanel" aria-labelledby="t5" hidden>
 <section class="band">
-<div class="wip"><h1 id="clh">Climbers</h1><span class="upd">Best Guess</span></div>
+<div class="wip"><h1 id="clh">Climbers</h1><span class="upd">Work In Progress</span><span class="upd">Best Guess</span></div>
 <p>Enter the enemy team to get a team that should beat it, and how to play it. Lumis can faint here, on both sides.</p>
 <h2>Enemy Team</h2>
 <div class="foes"><fieldset class="foe1"><legend>First Enemy</legend>
@@ -410,8 +410,10 @@ summary::before{transition:background-size .15s ease-out}
 </div>
 <p class="note" id="cnt" role="status"></p>
 <div class="scroll box" style="max-height:560px" tabindex="0" role="region" aria-labelledby="dbh"><table class="db"><thead><tr><th>Image</th><th>Name</th><th>Rarity</th><th>Types</th><th>Region</th><th><span class="si atk" aria-hidden="true"></span>Atk</th><th><span class="si def" aria-hidden="true"></span>Def</th><th><span class="si hp" aria-hidden="true"></span>HP</th><th><span class="si work" aria-hidden="true"></span>Work</th><th>Basic Attack</th><th>Trait</th><th>Exclusive Skill</th><th>Learnable Skills</th><th>Hit Strength</th></tr></thead><tbody id="dbt"></tbody></table></div>
-<p class="note">Hit Strength compares damage per power at level <span id="dbl"></span> with 0 stars.</p>
-<p class="note">"?" means not recorded yet. Stats assume rainbow rarity.</p>
+<details><summary>About These Numbers</summary>
+<p>Hit Strength compares damage per power at level <span id="dbl"></span> with 0 stars.</p>
+<p>"?" means not recorded yet. Stats assume rainbow rarity.</p>
+</details>
 </section>
 
 <section class="band soft">
@@ -1049,16 +1051,16 @@ const topTeams=(all,inc,out)=>{all.forEach((r,i)=>r.k=i);const L=pickTeams(all,i
 const OMIT=new Set('berripaca boxmole burgercat buzzy-peach cabbychick calico-sharkitty capy capy-goma chiccoo cinderbear clumberry cobouflage cow-sharkitty crackle dogdon driftling drowcrab eggsplode firox fugui garlet garwing gergnaw giftrab goma holo hotdog hushhare icitle ironhorn ironhorn-variant keydent kiddie-peach lamphin lazferret lipu luckicopter mico moolloon motiham mushcluck neboodle pan-pan-goma peach pinehawk pineowl rarrot rockilla rootie siamese-sharkitty sissie sloweet snowbun somina stina stonesloth stormhog strutter succupurr sujen super-idol taotao tiki travail uberbeak volcrab zipcub battlantis hatchmantis battlantis-variant big-bad-goma clawrret clawtinel clawtower clawrret-variant cupony tubsteed tubtrotter geozard hoverhound levipup netherfang lil-tomato old-tomato teen-tomato whiscrow'.split(' ')),ranked1=(R,s)=>R.single.some(e=>R.names[e.m[0]]===s),later=R=>ids.filter(s=>DB[s][2].every(q=>q>1)&&!OMIT.has(s)&&!ranked1(R,s)).length;
 const isOpen=(R,s)=>!!R.untested?.some(i=>R.names[i]===s),OPEN=' <span class="tag un">Untested</span>';
 const openNote=L=>L.some(r=>r.un||r.mem.some(r.open))?' Untested: worked out from the in-game text, not seen in a fight yet.':'';
-const madeOn=R=>`Calculated ${new Date(R.made).toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric',timeZone:'America/Los_Angeles'})}.`;
+const madeOn=R=>`Calculated ${new Date(R.made).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'America/Los_Angeles'})}`;
 // what a file was calculated with. A file without its own stats is from before they were stored
 const cabOf=R=>({...CAB3,...R.cab}),
- ranOn=(R,b)=>{$('rst').hidden=!R;$('rwn').hidden=!(b==='lupilfer'&&R?.key==='716052c3d4');if(!R)return;const c=cabOf(R),f=(...k)=>k.map(i=>fmt(c[i])).join(' / ');$('rst').innerHTML=`The ${E(BOSS[b].n)} lists are calculated with ${R.stars||0} stars, boss Lv. ${BLV(b)}, Cabinet ${f('a','d','h')} (Attack / Defense / HP), Season ${f('sa','sd','sh')}, ${c.dm}% more damage and ${c.rd}% less damage taken. Other stats, stars or levels only scale the damage shown. The best plan and who survives it can then be different.`};
+ ranOn=(R,b)=>{$('rst').hidden=$('rcd').hidden=!R;$('rwn').hidden=!(b==='lupilfer'&&R?.key==='716052c3d4');if(!R)return;$('rcd').textContent=madeOn(R);const c=cabOf(R),f=(...k)=>k.map(i=>fmt(c[i])).join(' / ');$('rst').innerHTML=`The ${E(BOSS[b].n)} lists are calculated with ${R.stars||0} stars, boss Lv. ${BLV(b)}, Cabinet ${f('a','d','h')} (Attack / Defense / HP), Season ${f('sa','sd','sh')}, ${c.dm}% more damage and ${c.rd}% less damage taken. Other stats, stars or levels only scale the damage shown. The best plan and who survives it can then be different.`};
 const noFile='The ranking could not be loaded. Reload the page to try again.';
 const drawTeams=async()=>{const v=i=>$(i).value,me=++run,name=v('ri').trim(),inc=byName[name.toLowerCase()],out=new Set(outs()),b=v('rb');
  $('rxc').innerHTML=[...out].map(s=>`<button type="button" class="tag" data-back="${s}" aria-label="Allow ${E(DB[s][0])} again">${E(DB[s][0])} ✕</button>`).join('');
  $('rtw').style.opacity=.45;const R=await rankFile(b);if(me!==run)return;ranOn(R,b);if(!R){$('rc').textContent=noFile;return fill([])}
  const o={b,l:Math.max(1,n('rl')),stars:n('rs'),sc:!!v('rsc')},L=topTeams(rankOf(R,o.sc?R.score:R.damage,o),inc,out),x=DB[inc];
- $('rc').textContent=name&&!inc?`No Lumi is called "${name}", so these are the best teams of all.`:L.length?madeOn(R)+openNote(L):inc&&!x[2].every(q=>q>1)?`${x[0]} cannot be ranked until its stats are recorded.`:inc&&OMIT.has(inc)?`${x[0]} is not ranked, because its trait neither raises damage nor keeps the team alive.`:inc&&!ranked1(R,inc)?`${x[0]} is not calculated yet.`:inc?`No listed team has ${x[0]} without the Lumis you left out.`:'No team left. Allow a Lumi again.';fill(L)};
+ $('rc').textContent=name&&!inc?`No Lumi is called "${name}", so these are the best teams of all.`:L.length?openNote(L).trim():inc&&!x[2].every(q=>q>1)?`${x[0]} cannot be ranked until its stats are recorded.`:inc&&OMIT.has(inc)?`${x[0]} is not ranked, because its trait neither raises damage nor keeps the team alive.`:inc&&!ranked1(R,inc)?`${x[0]} is not calculated yet.`:inc?`No listed team has ${x[0]} without the Lumis you left out.`:'No team left. Allow a Lumi again.';fill(L)};
 // name boxes with a pick list. Nothing is searched until a Lumi is picked
 const picker=(id,done)=>{const box=$(id),list=$(id+'l');let opts=[],at=0,was='';
  const mark=k=>{at=k;[...list.children].forEach((o,i)=>o.classList.toggle('at',i===k));const o=opts.length?list.children[k]:null;if(o){box.setAttribute('aria-activedescendant',o.id);o.scrollIntoView({block:'nearest'})}else box.removeAttribute('aria-activedescendant')},
@@ -1086,8 +1088,8 @@ const drawRank=async()=>{const v=i=>$(i).value,by=v('rk'),b=v('rb'),q=v('rq').tr
  if(tm)return drawTeams();const me=++run,o={b,l:Math.max(1,n('rl')),stars:n('rs')};
  if(one){const R=await rankFile(b);if(me!==run)return;ranOn(R,b);if(!R){$('rc').textContent=noFile;return fill([],1)}
   const all=rankOf(R,R.single,o);all.forEach((r,i)=>r.n=i+1);const L=all.filter(r=>fits1(r.mem[0]));
-  $('rc').textContent=!L.length?'No Lumi matches. Try a shorter name or fewer filters.':`${L.length} ${L.length===1?'Lumi':'Lumis'}. ${madeOn(R)} ${later(R)?`${later(R)} more are not calculated yet. `:''}Lumis whose trait neither raises damage nor keeps the team alive are left out.${openNote(L)}`;return fill(L,1)}
- $('rst').hidden=$('rwn').hidden=true;const all=bestUse({...o,by}),left=ids.length-all.length;all.forEach((r,i)=>r.n=i+1);
+  $('rc').textContent=!L.length?'No Lumi matches. Try a shorter name or fewer filters.':`${L.length} ${L.length===1?'Lumi':'Lumis'}. ${later(R)?`${later(R)} more are not calculated yet. `:''}Lumis whose trait neither raises damage nor keeps the team alive are left out.${openNote(L)}`;return fill(L,1)}
+ $('rst').hidden=$('rwn').hidden=$('rcd').hidden=true;const all=bestUse({...o,by}),left=ids.length-all.length;all.forEach((r,i)=>r.n=i+1);
  const L=all.filter(r=>fits1(r.s));
  $('rc').textContent=(L.length?`${L.length} ${L.length===1?'Lumi':'Lumis'}.`:'No Lumi matches. Try a shorter name or fewer filters.')+(left&&L.length?` ${left} more cannot be ranked until their stats are recorded.`:'');
  $('rsw').hidden=$('rsn').hidden=!L.length;glide($('rkb'),()=>{$('rkb').innerHTML=L.map(r=>`<tr><td>${r.n}</td><td><button type="button" class="lk" data-lumi="${r.s}">${pic(r.s,'sm')}${E(DB[r.s][0])}</button>${bonus(r.s)}</td><td data-l="Per SP"><b>${+r.sp?fmt(r.hit/r.sp):'-'}</b></td><td data-l="Best Skill"><div class="mvn">${skl(r.id,r.name)}${r.more?'*':''}${el(r.type)}</div></td><td data-l="SP">${E(String(r.sp||'?').replace(/ SP$/,''))}</td><td data-l="Skill Damage">${fmt(r.hit)}</td><td data-l="Basic Attack">${fmt(r.auto)}</td></tr>`).join('')})};
