@@ -80,9 +80,7 @@ dl{display:grid;grid-template-columns:120px minmax(0,1fr);gap:4px 12px;margin:4p
 .go{width:100%;min-height:46px;margin-top:16px;border:0;border-radius:8px;background:var(--accent);color:var(--on);font-weight:800;cursor:pointer}
 .bs{padding:20px 0;border-top:1px solid var(--line)}.bs h3{margin:0 0 4px;font-size:22px;font-weight:900}.bs h4{margin:14px 0 2px;font-size:16px;font-weight:900}.bs p{margin:4px 0}.bs details{margin-top:14px}.bs details .ls{padding-bottom:12px}ul.bl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(290px,100%),1fr));gap:4px 28px}.bl li{display:flex;align-items:center;justify-content:space-between;gap:8px}.bl .lk{display:flex;align-items:center;min-height:44px;line-height:1.25}.bsh{display:flex;gap:16px;align-items:center}
 /* phones: wide tables become one card per row */
-.ph{display:none}
 @media(max-width:640px){
-.ph{display:block}.pc{display:none}
 .tabs{gap:0;padding-inline:8px;overflow-x:auto;scrollbar-width:none}.tabs button[role=tab]{flex:1 0 auto;padding:0 6px;font-size:15px}
 .filt{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:dense}.filt:not(.rkf):not(.adv .filt)>:first-child,#rscx,label:has(#rb),label:has(#boss),.rkf label:has(#rk){grid-column:1/-1}
 .mvt .mvn{gap:4px}.mvt .mvn input{margin:0}.mvt .ei{width:24px;height:24px}.mvt .el{min-width:28px}
@@ -194,7 +192,6 @@ summary::before{transition:background-size .15s ease-out}
 </div></details>
 <button class="wide" id="reset" type="button">Reset This Lumi</button>
 <h2 class="wide" id="mvh">Move</h2>
-<p class="wide note" style="margin:0">Pick a move to calculate it. Its name opens its card.</p>
 <select id="move" hidden></select>
 <div class="scroll box wide" role="radiogroup" aria-labelledby="mvh"><table class="mvt"><thead><tr><th>Move</th><th>Power</th><th>Damage</th></tr></thead><tbody id="mv"></tbody></table></div>
 <div class="form wide" id="pbox" hidden>
@@ -235,7 +232,7 @@ summary::before{transition:background-size .15s ease-out}
 <label class="f">Second Type<select id="b2"></select></label>
 </div>
 <div class="form wide" id="custom" hidden>
-<p class="wide note" style="margin:0">Enter one hit the picked Lumi did to this boss, with no weather.</p>
+<p class="wide note" style="margin:0">One hit your Lumi did to this boss, without weather.</p>
 <label class="f">Damage Seen<input id="cd" type="number" min="1" value="23255"></label>
 <label class="f">Its Power<input id="cp" type="number" min="1" value="9"></label>
 <label class="f">Its Type<select id="ct"></select></label>
@@ -250,7 +247,7 @@ summary::before{transition:background-size .15s ease-out}
 
 <section class="band soft">
 <details><summary>How The Damage Is Worked Out</summary>
-<p>Every factor is multiplied together. The numbers are for the hit set up above. Skills that hit more often or grow stronger under a condition have a box for it under the move list. The list uses the choice made there, or the lowest one.</p>
+<p>Every factor is multiplied together.</p>
 <div class="scroll"><table class="fx"><thead><tr><th>Factor</th><th>Now</th><th>What It Does</th></tr></thead><tbody id="fx"></tbody></table></div>
 </details>
 </section>
@@ -258,7 +255,7 @@ summary::before{transition:background-size .15s ease-out}
 <div id="p6" role="tabpanel" aria-labelledby="t6" hidden>
 <section class="band">
 <h1>Flicker Stats</h1>
-<p>Enter your Flicker Cabinet once. The Calculator, Ranking and Climbers tabs all use these numbers.</p>
+<p>Used by the Calculator, Ranking and Climbers.</p>
 <h2>Cabinet</h2>
 <div class="form filt rkf cl1">
 <label class="f">Attack<input id="ca" type="number" min="0" value="7153"></label>
@@ -267,24 +264,22 @@ summary::before{transition:background-size .15s ease-out}
 <label class="f">Damage Dealt %<input id="cdm" type="number" min="0" step="0.01" value="9.24"></label>
 <label class="f">Less Damage Taken %<input id="crd" type="number" min="0" max="100" step="0.01" value="3.74"></label>
 </div>
-<p class="note">Update these after an upgrade. Every hit so far used the Cabinet values filled in here, so other values are a prediction. Attack made no difference in the Climbers fights tested so far.</p>
 <h2>Season Level Bonus</h2>
 <div class="form filt rkf cl1">
 <label class="f">Season Attack<input id="sa" type="number" min="0" value="3701"></label>
 <label class="f">Season Defense<input id="sd" type="number" min="0" value="3701"></label>
 <label class="f">Season HP<input id="sh" type="number" min="0" value="37005"></label>
 </div>
-<p class="note">These are the "Season Level Bonus" lines under Bonus Details on any Lumi. They go up during the season, so update them now and then.</p>
+<p class="note">Find these under Bonus Details on any Lumi.</p>
 <h2>Flicker Blessing</h2>
 <label class="c"><input id="fbl" type="checkbox" checked>Count Flicker Blessing</label>
-<p class="note">Using a Flicker Skill gives a Lumi 1 Attack Level or 1 Defense Level at random. It counts on the Climbers tab in Season mode only, for both teams.</p>
+<p class="note">Only counts on the Climbers tab in Season mode.</p>
 </section>
 </div>
 <div id="p3" role="tabpanel" aria-labelledby="t3" hidden>
 <div class="band dbt0"><h1>Database</h1><span class="upd">Last updated <time datetime="2026-12-24">Dec 24, 2026</time></span></div>
 <section class="band">
 <h2 id="dbh">Lumi Database</h2>
-<p>Tap a link or symbol to open its card<span class="pc">, or hover over it for a preview</span>.<span class="ph">Tap a name to see its trait and learnable skills.</span></p>
 <div class="form filt">
 <label class="f">Search<input id="q" type="text" autocomplete="off" placeholder="Name, move, trait or region"></label>
 <label class="f">Rarity<select id="qy"><option value="">All rarities</option><option>Aura</option><option>Royal</option><option>Holo</option><option>Variant</option><option>Regular</option><option value="?">Not recorded yet</option></select></label>
@@ -297,14 +292,12 @@ summary::before{transition:background-size .15s ease-out}
 <p class="note" id="cnt" role="status"></p>
 <div class="scroll box" style="max-height:560px" tabindex="0" role="region" aria-labelledby="dbh"><table class="db"><thead><tr><th>Image</th><th>Name</th><th>Types</th><th>Region</th><th><span class="si atk" aria-hidden="true"></span>Atk</th><th><span class="si def" aria-hidden="true"></span>Def</th><th><span class="si hp" aria-hidden="true"></span>HP</th><th><span class="si work" aria-hidden="true"></span>Work</th><th>Basic Attack</th><th>Trait</th><th>Exclusive Skill</th><th>Learnable Skills</th><th>Hit Strength</th></tr></thead><tbody id="dbt"></tbody></table></div>
 <details><summary>About These Numbers</summary>
-<p>Hit Strength compares damage per power at level <span id="dbl"></span> with 0 stars.</p>
-<p>"?" means not recorded yet. Stats assume rainbow rarity.</p>
+<p>Hit Strength is damage per power at level <span id="dbl"></span> with 0 stars. Stats assume rainbow rarity. "?" means not recorded yet.</p>
 </details>
 </section>
 
 <section class="band soft">
 <h2 id="skdh">Skill Database</h2>
-<p>Pick a skill to see its details and which Lumis have it.</p>
 <div class="form filt">
 <label class="f">Search<input id="kq" type="text" autocomplete="off" placeholder="Skill name or effect"></label>
 <label class="f">Type<select id="kt"></select></label>
@@ -316,13 +309,12 @@ summary::before{transition:background-size .15s ease-out}
 
 <section class="band">
 <h2 id="bsh">Boss Database</h2>
-<p>The Boss Challenge bosses. Bonus Lumis raise your score when they are in the team.</p>
 <div id="bdb"></div>
 </section>
 
 <section class="band">
 <h2 id="tyh">Type Chart</h2>
-<p>Each row is the move's element and each column is the target's. Empty boxes are normal damage. If the target has two elements, multiply both numbers. Tap a symbol to see its name and matchups.</p>
+<p>Rows attack, columns defend. For two elements, multiply both numbers.</p>
 <div class="scroll box" style="max-height:min(790px,85vh);width:fit-content;max-width:100%;margin-bottom:28px" tabindex="0" role="region" aria-labelledby="tyh"><table class="tc" id="tch"></table></div>
 </section>
 </div>
@@ -331,8 +323,7 @@ summary::before{transition:background-size .15s ease-out}
 <div id="p4" role="tabpanel" aria-labelledby="t4" hidden>
 <section class="band">
 <div class="wip"><h1 id="rkh">Boss Ranking</h1><span class="upd">Work In Progress</span><span class="upd" id="rcd" hidden></span></div>
-<p>Every Lumi with its best skill, or the best teams of three, against the boss you pick. All at level 150 with no nature. Numbers can still change.</p>
-<p>When the boss heals, it reduces your score.</p>
+<p>All at level 150 with no nature. When the boss heals, it reduces your score.</p>
 <div class="form filt rkf">
 <label class="f">Show<select id="rv"><option value="t">Team Ranking</option><option value="" selected>Single Ranking</option></select></label>
 <label class="f">Boss<select id="rb"><option value="fighter">Barcrow</option><option value="meteofly">Meteofly</option><option value="sundoll" selected>Sundoll</option><option value="ice">Rimedeer</option><option value="screamhog">Screamhog</option><option value="lupilfer">Lupilfer - Debuff</option></select></label>
@@ -357,24 +348,21 @@ summary::before{transition:background-size .15s ease-out}
 <label class="c" id="rdx" hidden><input id="rd" type="checkbox">Detailed Timeline (every basic attack)</label>
 <div class="scroll box" id="rtw" style="max-height:640px" tabindex="0" role="region" aria-labelledby="rkh" hidden><table class="tmt"><thead><tr><th>#</th><th id="tmn">Team</th><th id="tmh">Score</th><th>Timeline</th></tr></thead><tbody id="tmb"></tbody></table></div>
 <div class="scroll box" id="rsw" style="max-height:640px" tabindex="0" role="region" aria-labelledby="rkh"><table class="rkt"><thead><tr><th>#</th><th>Lumi</th><th>Per SP</th><th>Best Skill</th><th>SP</th><th>Skill Damage</th><th>Basic Attack</th></tr></thead><tbody id="rkb"></tbody></table></div>
-<p class="note" id="rsn">* This skill can do more or cost less SP under a condition that is not counted here. Its card has the details. Card Dealer is counted as if the boss is at full HP, and does less as the boss loses HP.</p>
+<p class="note" id="rsn">* Can do more or cost less SP under a condition. Card Dealer is counted at the boss's full HP.</p>
 <details><summary>How The Ranking Works</summary>
-<p>Damage in the whole fight and the best teams are calculated ahead of time for the highest boss level.</p>
 <p id="rst" hidden></p>
-<p>Every fight lasts 1 minute on the fight clock, which stops during skill animations. It starts with 3 SP and holds up to 10. A skill of your Lumi makes the boss start its basic attack again, and your Lumi's next basic attack comes half an interval after the skill. A skill of the boss does not interrupt your Lumi. All of this was seen in fights.</p>
-<p>The boss fights back with its basic attacks and its skills. The order of the skills was read in fights. Your Lumis lose HP and can be defeated, by the boss or by a skill that defeats its own user. Exertion Skills cost HP but never defeat their user. Healing, Life Steal and protection count.</p>
-<p>You start with one Flicker Skill and get another for every 30 Flicker energy. A skill gives as much energy as the SP you pay for it, plus any bonus from the skill or trait. Inspire goes on the strongest hits. Exert gives a free exclusive skill for 8% of max HP for each SP, and needs 5 basic attacks by that Lumi since its last Exertion Skill.</p>
-<p>A Lumi carries its exclusive skill and one learnable skill. Teams share the SP, the Flicker energy and one kind of Flicker Skill. The first switch is possible from the start and the next ones every 12 seconds, or right after a skill that resets the wait. Weather, fields, Defense drops and debuffs on the boss stay when you switch. Two Lumis of the same kind, such as a Lumi and its Variant, cannot be in one team.</p>
-<p>Damage is an average that includes crits, with a crit rate of 5% plus what traits and skills add. A chance or a random number of hits counts as its average. Burn and Poisoned damage is in the total but not in the timeline.</p>
-<p>Lumis whose trait neither raises damage nor keeps the team alive are left out, and so are Lumis whose trait or skill has a text that is not clear. "Untested" means that a trait or skill is counted by its in-game text only.</p>
-<p>"One skill use" and "Damage per SP" compare single skills without a fight. They use the Calculator's rules, with crits as an average. They leave out debuffs and boosts from earlier moves, and any weather the Lumi does not bring itself.</p>
+<p>A fight lasts 1 minute. The boss fights back, and your Lumis can be defeated. Healing, Life Steal and protection count.</p>
+<p>A Lumi brings its exclusive skill and one learnable skill. A team uses one kind of Flicker Skill, and never two versions of the same Lumi.</p>
+<p>Crits, chances and random hits count as their average. Burn and Poisoned damage is in the total but not in the timeline.</p>
+<p>Lumis whose trait neither raises damage nor keeps the team alive are left out. "Untested" ones are counted by their in-game text only.</p>
+<p>"One skill use" and "Damage per SP" leave out debuffs and boosts from earlier moves.</p>
 </details>
 </section>
 </div>
 <div id="p5" role="tabpanel" aria-labelledby="t5" hidden>
 <section class="band">
 <div class="wip"><h1 id="clh">Climbers</h1><span class="upd">Work In Progress</span><span class="upd">Best Guess</span></div>
-<p>Enter the enemy team to get a team that should beat it, and how to play it. Lumis can faint here, on both sides.</p>
+<p>Enter the enemy team to get a team that should beat it.</p>
 <h2>Enemy Team</h2>
 <div class="foes"><fieldset class="foe1"><legend>First Enemy</legend>
 <div class="fpk"><div id="cp0"></div><div class="pick"><label class="f">Lumi<input id="ce0" type="text" role="combobox" aria-expanded="false" aria-controls="ce0l" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="Pick a name"></label><div id="ce0l" class="nml" role="listbox" aria-label="Lumis" hidden></div></div></div>
@@ -398,8 +386,7 @@ summary::before{transition:background-size .15s ease-out}
 <label class="f">Steadfast %<input id="cstd" type="number" inputmode="decimal" min="0" max="100" value="60"></label>
 <label class="f">Enemy Stats<select id="cweak"><option value="">Full</option><option value="1.1">Lower, 1/1.1</option><option value="1.21">Lowest, 1/1.21</option></select></label>
 <label class="f">Enemy Shield<select id="csh"><option value="">Yes</option><option value="n">No</option></select></label></div>
-<p class="note">Red stages such as Standard 670 and 680 have full stats. Normal ones had 1/1.1 at Lv.239 and on Season 128, and 1/1.21 at Lv.243. If you are not sure, keep Full. Most stages have an enemy Shield: 11 of the 14 watched did.</p>
-<p class="note">Steadfast cuts the damage enemies take from effects based on Max HP, such as Burn. It starts at 60 for Standard and 40 for Season. Change it if your stage shows another number.</p>
+<p class="note">Change Steadfast if your stage shows another number. If you are not sure about Enemy Stats, keep Full.</p>
 <p class="note" id="cson" hidden>In Season, Season 2 Lumis on both teams deal 20% more damage and take 20% less.</p>
 <h2>Your Lumis</h2>
 <div class="form filt rkf cl1">
@@ -407,7 +394,6 @@ summary::before{transition:background-size .15s ease-out}
 <label class="f">Stars<select id="cst"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
 <label class="f">Reaction Time<select id="crea"><option value="1" selected>1 second</option><option value="2">2 seconds</option><option value="3">3 seconds</option><option value="4">4 seconds</option><option value="5">5 seconds</option><option value="6">6 seconds</option></select></label>
 </div>
-<p class="note">Reaction Time is how long you need to act after a Lumi faints, a new enemy comes in or it uses Shield. One second is quick for a person, so no plan needs an instant reaction.</p>
 <label class="c"><input id="cmy" type="checkbox" checked>Use the level, nature and stars I saved on the Calculator</label>
 <h2>Filters</h2>
 <div class="form filt rkf cl1">
@@ -427,19 +413,14 @@ summary::before{transition:background-size .15s ease-out}
 <p class="note" id="cmsg" role="status"></p>
 <div class="scroll box" id="ctw" style="max-height:none" tabindex="0" role="region" aria-labelledby="clh" hidden><table class="tmt clt"><thead><tr><th>#</th><th>Team, In This Order</th><th>Result</th><th>How To Play It</th></tr></thead><tbody id="ctb"></tbody></table></div>
 <details><summary>How The Guess Is Made</summary>
-<p>The page plays many three against three fights and keeps the teams that do best. The damage formula was checked against real Climbers fights, but only with one enemy Lumi. Crits, chances and random hits count as their average, so a real fight can go better or worse.</p>
-<p>The plan is played without mistakes here, so a real fight is harder. One plan that wins here was lost twice and won once in the game, most likely because of slow reactions. Below the time left you see how quickly you have to react to win in this simulation without following the plan exactly. Best Odds means the team mostly wins here even when it is played plainly and the enemies are up to 25% stronger. Fair Odds wins some of those fights, and a Hard Fight needs the plan to go almost exactly right.</p>
-<p>Read from fights: enemies start with 3 SP, share it, and use the cheapest skill they can pay for at once. After a faint the next Lumi in their order comes in, and uses its skill before you can act if they have the SP. </p>
-<p>These parts are guesses, and can be wrong on your stage: a Lumi uses Shield when it first falls below 70% of its HP, if a charge is left, so break it with a cheap skill. When you switch, or when a new enemy has come in after a faint, it leaves if a benched one is clearly better by type, counting both what it deals and what it takes, about every 10 seconds at most. The one whose attacks hit yours hardest comes in, and equally strong ones seem to be chance.</p>
-<p>These parts can't be predicted yet: whether an enemy switches in the first second, whether one below half its HP leaves (most stay), and which learned skill it has if you don't enter it. You can switch every 12 seconds. A skill that costs HP needs 5 basic attacks before it can be used again.</p>
-<p>In Season, Flicker Blessing is rolled at random in the fights that decide the odds. The plan itself uses the average, half an Attack Level and half a Defense Level for each Flicker Skill.</p>
-<p>Traits and skills follow their in-game text. Traps, summons, copied skills and a few rare trait effects are not counted.</p>
+<p>The page plays many fights and keeps the teams that do best. Crits, chances and random hits count as their average, so a real fight can go better or worse.</p>
+<p>Best Odds mostly wins even when played plainly against enemies up to 25% stronger. Fair Odds wins some of those fights. A Hard Fight needs the plan to go almost exactly right.</p>
+<p>When enemies switch or use Shield is a guess. Traps, summons, copied skills and a few rare trait effects are not counted.</p>
 </details>
 </section>
 </div>
 <div id="p2" role="tabpanel" aria-labelledby="t2" hidden>
 <section class="band"><h1>Needs Work</h1>
-<p>What is still missing from the database, and what still needs a test fight.</p>
 <div id="todo"></div></section>
 </div>
 </div>
@@ -500,11 +481,11 @@ $('ladder').innerHTML=[0,1,2,3,4,5].map(d=>`<label class="rung"><input type="rad
 // f(count, {auto, w: weather, bal: boss Attack Level, al, dl: your levels, div: boss is Divine}) gives any of: m damage x, pw power x, al added Attack Levels, set Attack Level, dl added Defense Levels,
 // dmin fewest defense drops, st own-type bonus, crit crit rate, cx crit damage, ex extra hits [power, type], tk damage taken x, tks skill damage taken x
 const TR={},trait=(ids,o)=>ids.split(' ').forEach(s=>TR[s]=o),NY=['No','Yes'];
-trait('charigon',{h:'Adds 2 defense drops on entry. They are already picked under the estimate.',f:()=>({})});
+trait('charigon',{h:'Adds 2 defense drops on entry.',f:()=>({})});
 trait('pterolux',{h:'Boss Attack Level drops also count as defense drops, unless the boss is Divine. Your Attack or Defense Level rises to match the higher one.',f:(c,x)=>({set:Math.max(x.al,x.dl),dl:Math.max(0,x.al-x.dl),dmin:x.div?0:Math.max(0,-x.bal)})});
 trait('zoricate zorrat zoryx',{h:'+25% crit rate.',f:()=>({crit:.25})});
 trait('gryling gryrion gryrion-variant regaffin',{h:'+50% crit rate in Storm.',f:(c,x)=>({crit:x.w==='storm'?.5:0})});
-trait('mega-tomato',{l:'In Stealth',o:NY,d:1,h:'Every hit is a crit in Stealth. Tomato Laser does 350% crit damage then, other hits the usual 150%. Stealth ends when a skill hits it. Seen in a fight.',f:(c,x)=>c?{crit:1,cx:x.id==='tomato-laser'?3.5:1.5}:{}});
+trait('mega-tomato',{l:'In Stealth',o:NY,d:1,h:'Every hit is a crit in Stealth. Tomato Laser does 350% crit damage then, other hits the usual 150%. Stealth ends when a skill hits it.',f:(c,x)=>c?{crit:1,cx:x.id==='tomato-laser'?3.5:1.5}:{}});
 trait('chickadet',{l:'Skills already used',o:10,h:'Each skill used adds 25% to later skills, up to 250%.',f:(c,x)=>({m:x.auto?1:1+.25*c})});
 trait('brawnturion',{l:'Basic attacks since a skill hit it',o:30,h:'Each basic attack adds 10% damage and 10% defense until a skill hits it.',f:c=>({m:1+.1*c,tk:1/(1+.1*c)})});
 trait('muscletiger',{l:'Burn stacks gained',o:5,h:'Each Burn stack it gains adds 1 Attack Level. Fire of Wrath gives 2.',f:c=>({al:c})});
@@ -519,16 +500,16 @@ trait('glaivedrake',{l:'Ice Blades',o:5,h:'Each basic attack also hits once at 2
 trait('glaivedrake-variant',{l:'Ice Blades',o:5,h:'Each basic attack also hits once at 1 power per Ice Blade.',f:(c,x)=>x.auto?{ex:Array(c).fill([1,'Ice'])}:{}});
 trait('imp-lipu',{h:'Adds a 5 power Dark hit while the Boss Attack Level is below 0. Set that in Advanced Settings.',f:(c,x)=>x.bal<0?{ex:[[5,'Dark']]}:{}});
 trait('qing-long',{l:'Paralyzed on the boss',o:10,h:'Skills also deal a 10 power Electric hit per Paralyzed stack.',f:(c,x)=>c&&!x.auto?{ex:[[10*c,'Electric']]}:{}});
-trait('pigsy-lipu',{l:'Skill use',o:['1st, 3rd, 5th...','2nd, 4th, 6th...'],d:1,h:'Odd skill uses have no power and cost 1 less SP. Even ones get 50% more power and cost 1 more. Seen in a fight.',f:(c,x)=>({pw:x.auto?1:c?1.5:0})});
-trait('mudhorn rhiniron',{l:'The skill is melee',o:NY,h:'Melee skills get 60% more power. The skills are not marked as melee here yet, so choose it yourself. Not seen in a fight yet.',f:(c,x)=>({pw:c&&!x.auto?1.6:1})});
-trait('netherfang-variant',{l:'Poison Siphon stacks',o:20,h:'+6% damage for each Poison Siphon stack. Seen in a fight.',f:c=>({pw:1+.06*c})});
-trait('wukong-dogdon',{h:'Every skill gets the own type bonus. Its basic attack is shown as it is before the first skill. After one it takes that skill\'s type and keeps the bonus. Seen in a fight.',f:(c,x)=>x.auto?{}:{st:1.25}});
+trait('pigsy-lipu',{l:'Skill use',o:['1st, 3rd, 5th...','2nd, 4th, 6th...'],d:1,h:'Odd skill uses have no power and cost 1 less SP. Even ones get 50% more power and cost 1 more.',f:(c,x)=>({pw:x.auto?1:c?1.5:0})});
+trait('mudhorn rhiniron',{l:'The skill is melee',o:NY,h:'Melee skills get 60% more power. Choose it yourself.',f:(c,x)=>({pw:c&&!x.auto?1.6:1})});
+trait('netherfang-variant',{l:'Poison Siphon stacks',o:20,h:'+6% damage for each Poison Siphon stack.',f:c=>({pw:1+.06*c})});
+trait('wukong-dogdon',{h:'Every skill gets the own type bonus. The basic attack is shown as it is before the first skill.',f:(c,x)=>x.auto?{}:{st:1.25}});
 trait('meteofly meteofly-variant',{h:'Hits once at 35 power when it enters.',f:()=>({}),wish:1});
 trait('cupony tubsteed tubtrotter',{l:'Its HP',o:['Above 50%','Below 50%'],h:'Takes 20% more damage above half HP and 40% less below it.',f:c=>({tk:c?.6:1.2})});
 trait('sunbelle sundoll sunymph',{h:'Takes 15% less damage in Harsh Sunlight.',f:(c,x)=>({tk:x.w==='sun'?.85:1})});
 trait('barcrow kycrow ohmcrow pycrow rodcrow',{l:'Training stacks',o:3,h:'Each strong skill gives a stack. The third adds 50% crit rate. The second adds 10% Pierce, which only hits benched enemies.',f:c=>({crit:c>2?.5:0})});
 trait('monk-rootie-steed-holo',{l:'First skill hit since it entered',o:NY,h:'The first skill that hits it does half damage.',f:c=>({tks:c?.5:1})});
-trait('emperor-dogdon',{l:'Types on your team',o:6,d:1,h:'+20% power on its exclusive skill for each type on the team, its own included. Frostbite\'s power is not raised. Seen in a fight.',f:(c,x)=>({pw:x.ex?1+.2*c:1})});
+trait('emperor-dogdon',{l:'Types on your team',o:6,d:1,h:'+20% power on its exclusive skill for each type on the team, its own included. Frostbite\'s power is not raised.',f:(c,x)=>({pw:x.ex?1+.2*c:1})});
 trait('gray-sharkitty',{l:'Carries Cat Treats',o:NY,d:1,h:'+1 Attack Level on entry, and +15% damage while it has Cat Treats. It starts with 4 and each basic attack uses one.',f:c=>({al:1,m:c?1.15:1})});
 trait('otterblade otterblue ottermet otterpink ottersteel',{l:'Otters alive on your team',o:['1, only itself','2','3'],h:'+5% damage for each Otter. That it counts itself is not checked.',f:c=>({m:1.05+.05*c})});
 trait('leafkat',{l:'Leeched on the boss',o:['No','Yes, 1 Grass Lumi on the team','Yes, 2 Grass Lumis','Yes, 3 Grass Lumis'],d:1,h:'+30% crit rate against a boss with Leeched, and 10% more for each other Grass Lumi on the team.',f:c=>({crit:c?.2+.1*c:0})});
@@ -547,28 +528,28 @@ trait('orange-sharkitty',{l:'Carries Cat Treats',o:NY,d:1,h:'+1 Defense Level on
 trait('gingerbread-man gingerbread-men gingerbread-mob gingerbread-mob-variant',{h:'Takes 200% more damage.',f:()=>({tk:3})});
 trait('rainkat',{l:'It has Wet',o:['No','Yes, 1 Water Lumi on the team','Yes, 2 Water Lumis','Yes, 3 Water Lumis'],h:'Takes 18% less damage with Wet, and 6% less again for each other Water Lumi on the team.',f:c=>({tk:c?.88-.06*c:1})});
 trait('lilirius',{l:'Leeched on the boss',o:5,h:'Each Leeched stack lowers the damage the boss deals by 10%.',f:c=>({tk:1-.1*c})});
-trait('princibee',{l:'Sting on the boss',o:5,h:'Not its trait, but from Bee Barrage: each Sting adds an Electric hit of 10 power to all its attacks. Bee Barrage counts the Sting it applies itself. Seen in a fight.',f:(c,x)=>{const k=Math.min(5,c+(x.id==='bee-barrage'));return {ex:k?[[10*k,'Electric']]:[]}}});
+trait('princibee',{l:'Sting on the boss',o:5,h:'Each Sting from Bee Barrage adds an Electric hit of 10 power to all its attacks. Bee Barrage counts the Sting it applies itself.',f:(c,x)=>{const k=Math.min(5,c+(x.id==='bee-barrage'));return {ex:k?[[10*k,'Electric']]:[]}}});
 // skills that do more under a condition. l, o, d, h as for traits. No o: worked out from the other settings
 // f(count, {A, D: your levels, bal: boss Attack Level, w: weather, ds: boss types, types: types on the team}) gives any of:
 // pm power x and p power added, n hits, counted in full hits, m the skill's own bonus (Frostbite is added after it), fh hits that Frostbite counts for, if not n, fb Frostbite it applies before its hit, al Attack Levels gained before the hit, crit added crit rate, ty type, ex extra hits [power, type]
 // skills whose power is for all their hits together. Frostbite still counts for each hit
 const FH={'frost-claw':2,'frost-claw-variant':2,hail:3,'maple-dart':3,'piercing-beat-variant':3,'ice-shards':2,'ice-shards-exclusive':2,'wrath-of-thunder':5,'swift-storm':5};
 const SE={},cond=(ids,o)=>ids.split(' ').forEach(s=>SE[s]=o),upTo=(a,b,t='')=>Array.from({length:b-a+1},(_,i)=>a+i+t);
-cond('avalanche',{l:'Kinds of debuff on the boss',o:5,h:'Each kind adds a hit, at 80%, 60%, 40% and 20%. Stacks of the same debuff do not. Seen in fights with up to 3 kinds.',f:c=>({n:1+c-.1*c*(c+1)})});
+cond('avalanche',{l:'Kinds of debuff on the boss',o:5,h:'Each kind adds a hit, at 80%, 60%, 40% and 20%. Stacks of the same debuff do not.',f:c=>({n:1+c-.1*c*(c+1)})});
 cond('aqua-jet',{l:'SP saved',o:5,h:'+15% damage for each SP its cost was lowered.',f:c=>({m:1+.15*c})});
 cond('tidal-force',{l:'SP saved',o:6,h:'+20% damage for each SP its cost was lowered.',f:c=>({m:1+.2*c})});
 cond('tidal-force-variant',{l:'SP paid',o:[7,6,5,4,3,2,1],h:'Below 4 SP, +25% damage for each SP under its base cost of 7.',f:c=>({m:c>3?1+.25*c:1})});
 cond('snuffle-water-gun',{l:'SP saved',o:4,h:'+10% damage for each SP its cost was lowered.',f:c=>({m:1+.1*c})});
-cond('blooming-flowers thorns-cage',{l:'Leeched on the boss',o:5,h:'+40% power for each stack, which it removes. Seen in a fight with Thorns Cage.',f:c=>({pm:1+.4*c})});
+cond('blooming-flowers thorns-cage',{l:'Leeched on the boss',o:5,h:'+40% power for each stack, which it removes.',f:c=>({pm:1+.4*c})});
 cond('vine-grip',{l:'Leeched on the boss',o:5,h:'+20% power for each stack.',f:c=>({pm:1+.2*c})});
-cond('berry-feast',{l:'SP spent',o:upTo(6,10),h:'+30 power for each SP above 6. Seen in a fight at 10 SP.',f:c=>({p:30*c})});
-cond('luna-magic poker-phantom',{l:'SP spent',o:upTo(4,8),h:'+40% damage for each SP above 4. Seen in fights.',f:c=>({m:1+.4*c})});
-cond('cheers',{l:'SP spent',o:upTo(3,8),h:'1 hit for each SP. Above 3 SP and above 6 SP it first gains 1 Attack Level. Seen in a fight.',f:c=>({n:3+c,al:(c>0)+(c>3)})});
+cond('berry-feast',{l:'SP spent',o:upTo(6,10),h:'+30 power for each SP above 6.',f:c=>({p:30*c})});
+cond('luna-magic poker-phantom',{l:'SP spent',o:upTo(4,8),h:'+40% damage for each SP above 4.',f:c=>({m:1+.4*c})});
+cond('cheers',{l:'SP spent',o:upTo(3,8),h:'1 hit for each SP. Above 3 SP and above 6 SP it first gains 1 Attack Level.',f:c=>({n:3+c,al:(c>0)+(c>3)})});
 cond('tomato-juice',{l:'SP spent',o:upTo(3,5),h:'1 hit for each SP. Above 3 SP it first gains 1 Attack Level.',f:c=>({n:3+c,al:+(c>0)})});
 cond('ketchup',{l:'SP spent',o:upTo(3,5),h:'Above 3 SP it first gains 1 Attack Level.',f:c=>({al:+(c>0)})});
 cond('card-dealer',{h:'Counted as if the boss is at full HP, for +100% damage. It does less as the boss loses HP.',f:()=>({m:2})});
 cond('card-dealer-variant',{l:'Times it entered',o:upTo(1,5),h:'+10/30/50/70/100% damage on the 1st to 5th entry.',f:c=>({m:1+[.1,.3,.5,.7,1][c]})});
-cond('latte-raid',{h:'66 power. It stayed the same from start to end of a test fight, whatever its text says about HP lost. A boss that has lost much of its HP was not seen.',f:()=>({m:1.1})});
+cond('latte-raid',{h:'Counted at 66 power, as measured in a fight.',f:()=>({m:1.1})});
 cond('deadly-claw',{l:'Swift on the Lumi',o:5,h:'A sure crit from 3 stacks, and a second hit at 5.',f:c=>({n:c>4?2:1,crit:c>2?1:0})});
 cond('deadly-claw-variant',{l:'Swift on the Lumi',o:5,h:'A second hit from 4 stacks.',f:c=>({n:c>3?2:1})});
 cond('feather-knife',{l:'Swift on the Lumi',o:3,h:'1 more hit for each stack, up to 3.',f:c=>({n:1+c})});
@@ -579,7 +560,7 @@ cond('echo',{l:'Uses since it entered',o:['1st use','2nd use','3rd or later'],h:
 cond('electric-surge',{l:'Uses before this one',o:10,h:'+10 power for each use in this battle.',f:c=>({p:10*c})});
 cond('twinkling-star',{l:'Uses since it entered',o:6,h:'+100% damage and 1 more SP for each use before this one.',f:c=>({m:1+c})});
 cond('element-resonance element-resonance-aerikat element-resonance-fierikat element-resonance-jolkat element-resonance-leafkat element-resonance-petrokat element-resonance-rainkat',{l:'Skills of its type used by your team',o:20,h:'+10 power for each one before this.',f:c=>({p:10*c})});
-cond('element-resonance-sharkat',{l:'SP when used',o:upTo(5,10),h:'+20% damage for each SP above 5. Seen in fights at 5 and 9 SP.',f:c=>({m:1+.2*c})});
+cond('element-resonance-sharkat',{l:'SP when used',o:upTo(5,10),h:'+20% damage for each SP above 5.',f:c=>({m:1+.2*c})});
 cond('meow-punch',{l:'SP bonus',o:['None','Full'],h:'Up to +50% damage with more SP. The steps between are not known.',f:c=>({m:1+.5*c})});
 cond('ennefox-fire',{l:'Fated Fire stacks',o:9,h:'+10% damage for each stack.',f:c=>({m:1+.1*c})});
 cond('hexfox-fire',{l:'Fated Fire stacks',o:6,h:'+10% damage for each stack.',f:c=>({m:1+.1*c})});
@@ -589,7 +570,7 @@ cond('flashing-scythe-variant flying-scythe',{l:'First skill to hit the boss',o:
 cond('hellfire',{l:'Burn and Poisoned on the boss',o:10,h:'+20% damage for each stack.',f:c=>({m:1+.2*c})});
 cond('flashing-ufo',{l:'Burn and Poisoned on the boss',o:10,h:'+15% damage for each stack.',f:c=>({m:1+.15*c})});
 cond('flying-lick',{l:'Burn and Poisoned on the boss',o:10,h:'+10% damage for each stack.',f:c=>({m:1+.1*c})});
-cond('hellfire-variant',{l:'Siphon stacks',o:['More Poison Siphon','Equal','More Burning Siphon'],h:'With more Poison Siphon, 6% more damage for each stack, on top of the 6% from the trait. With more Burning Siphon the hit is Fire type. Seen in a fight.',f:(c,x)=>c>1?{ty:'Fire'}:{m:c?1:1+.06*x.sip}});
+cond('hellfire-variant',{l:'Siphon stacks',o:['More Poison Siphon','Equal','More Burning Siphon'],h:'With more Poison Siphon, 6% more damage for each stack, on top of the 6% from the trait. With more Burning Siphon the hit is Fire type.',f:(c,x)=>c>1?{ty:'Fire'}:{m:c?1:1+.06*x.sip}});
 cond('bad-dreams',{l:'Boss is Asleep',o:NY,h:'+100% damage if it is.',f:c=>({m:1+c})});
 cond('fright',{l:'Boss is Asleep',o:NY,h:'+50% damage if it is.',f:c=>({m:1+.5*c})});
 cond('dreamy-illusion',{l:'Asleep effects used up',o:5,h:'+20% damage for each.',f:c=>({m:1+.2*c})});
@@ -597,10 +578,10 @@ cond('starchaser-variant',{l:'Asleep, with levels above 7',o:NY,h:'Adds a 35 pow
 cond('starfall',{l:'Flicker Skills used by your team',o:10,h:'+40% damage for each, up to 400%.',f:c=>({m:1+.4*c})});
 cond('petalfall-dance',{l:'Flicker Skills used by your team',o:20,h:'+20% damage for each.',f:c=>({m:1+.2*c})});
 cond('gleaming-rainbow',{l:'Your team used 2 Flicker Skills',o:NY,h:'+50% damage after that.',f:c=>({m:1+.5*c})});
-cond('shadowblade-assault',{l:'No Shadow Mark on the boss yet',o:NY,d:1,h:'Its own +1 Attack Level counts on the same hit. Seen in a fight.',f:c=>({al:c})});
-cond('lucky-slam',{l:'Enhanced',o:NY,h:'+50% damage after a Flicker Skill was used on it. Picking Inspire or Exert counts as that. It adds up with Inspire to 2.3x, seen in a fight.',f:(c,x)=>({m:c||x.fk?1.5:1})});
+cond('shadowblade-assault',{l:'No Shadow Mark on the boss yet',o:NY,d:1,h:'Its own +1 Attack Level counts on the same hit.',f:c=>({al:c})});
+cond('lucky-slam',{l:'Enhanced',o:NY,h:'+50% damage after a Flicker Skill was used on it. Picking Inspire or Exert counts as that.',f:(c,x)=>({m:c||x.fk?1.5:1})});
 cond('rainbow-missile',{l:'Enhanced',o:NY,h:'2 missiles after a Flicker Skill was used on it. Picking Inspire or Exert counts as that.',f:(c,x)=>({n:c||x.fk?2:1})});
-cond('goma-pounce',{l:'HP of Little Red Peach on your team',o:upTo(0,10).map(v=>v*10+'%'),h:'+20% damage for each 10%, and she is then out. Seen in a fight at 100%.',f:c=>({m:1+.2*c})});
+cond('goma-pounce',{l:'HP of Little Red Peach on your team',o:upTo(0,10).map(v=>v*10+'%'),h:'+20% damage for each 10%, and she is then out.',f:c=>({m:1+.2*c})});
 cond('gift-delivery',{l:'Baubles',o:10,h:'Each Bauble adds a 30 power Fire hit.',f:c=>({ex:c?[[30*c,'Fire']]:[]})});
 cond('king-s-command',{l:'Defeated Slimes',o:5,h:'+50% damage for each.',f:c=>({m:1+.5*c})});
 cond('magic-beam',{l:'Defeated Purr-fect Date teammates',o:2,h:'+40% damage for each.',f:c=>({m:1+.4*c})});
@@ -608,10 +589,10 @@ cond('koi-tail-whip',{l:'Cat Treats',o:8,d:4,h:'+5 power for each, up to 40.',f:
 cond('lightning-raid',{l:'Paralyzed on the boss',o:5,h:'+50% crit rate for each stack.',f:c=>({crit:.5*c})});
 cond('primed lightning-raid-variant',{l:'First skill since it entered',o:NY,h:'A sure crit if it is.',f:c=>({crit:c})});
 cond('raid',{h:'A sure crit on every boss.',f:()=>({crit:1})});
-cond('one-empire',{l:'FRiENDS in Action Lumis on your team',o:upTo(1,3),h:'1 hit, plus 1 for each of them, Emperor Dogdon included. With 5 types on the team it is a sure crit. The hits were seen in a fight.',f:(c,x)=>({n:2+c,crit:x.types>4?1:0})});
+cond('one-empire',{l:'FRiENDS in Action Lumis on your team',o:upTo(1,3),h:'1 hit, plus 1 for each of them, Emperor Dogdon included. With 5 types on the team it is a sure crit.',f:(c,x)=>({n:2+c,crit:x.types>4?1:0})});
 cond('nine-toothed-rake',{l:'Hits',o:['Odd cast: 1',2,3,4,5],h:'Every second cast hits 2 to 5 times.',f:c=>({n:1+c})});
 cond('spinning-iceblade',{l:'Hits',o:upTo(2,5),h:'Hits 2 to 5 times at random.',f:c=>({n:2+c})});
-cond('sleigh-bell-echo sleigh-bell-echo-variant',{l:'Bud stacks',o:20,h:'2 hits of half the power each, and a third in Snow. +5 power for each Bud. The hits were seen in a fight.',f:(c,x)=>({p:5*c,n:x.w==='snow'?1.5:1,fh:x.w==='snow'?3:2})});
+cond('sleigh-bell-echo sleigh-bell-echo-variant',{l:'Bud stacks',o:20,h:'2 hits of half the power each, and a third in Snow. +5 power for each Bud.',f:(c,x)=>({p:5*c,n:x.w==='snow'?1.5:1,fh:x.w==='snow'?3:2})});
 cond('swaying-pine',{h:'2 hits of half the power each, and a third in Snow.',f:(c,x)=>({n:x.w==='snow'?1.5:1,fh:x.w==='snow'?3:2})});
 cond('self-destruct-dark self-destruct-earth self-destruct-electric self-destruct-fire self-destruct-grass self-destruct-ice self-destruct-light self-destruct-psychic self-destruct-water',{l:'HP left',o:upTo(0,10).map(v=>v*10+'%'),d:10,h:'+20% damage for each 10% of HP left. The user is then defeated.',f:c=>({m:1+.2*c})});
 cond('back-kick',{l:'Its HP',o:['30% to 50%','Below 30%'],h:'Only usable below 50% HP. Below 30%, +50% damage.',f:c=>({m:1+.5*c})});
@@ -624,10 +605,10 @@ cond('water-shot',{l:'Basic attacks since it entered',o:30,h:'+8% damage for eac
 cond('water-cannon',{l:'Basic attacks since it entered',o:30,h:'+10% damage for each, up to 300%.',f:c=>({m:1+.1*c})});
 cond('water-cannon-variant',{l:'Basic attacks since it entered',o:30,h:'+12% damage for each, up to 360%.',f:c=>({m:1+.12*c})});
 cond('wave',{l:'Wet on the Lumi',o:5,h:'+15 power for each stack.',f:c=>({p:15*c})});
-cond('whirl-of-judgment',{l:'The verdict',o:['Fails','Succeeds','Succeeds, 4 Stars or more'],h:'40 power if it fails, 120 if it succeeds, 160 with 4 or more Stars. A failed use heals the boss, which cost 1,500 score on Barcrow. Seen in a fight, apart from the Stars.',f:c=>({pm:[1,3,4][c]})});
+cond('whirl-of-judgment',{l:'The verdict',o:['Fails','Succeeds','Succeeds, 4 Stars or more'],h:'40 power if it fails, 120 if it succeeds, 160 with 4 or more Stars. A failed use heals the boss.',f:c=>({pm:[1,3,4][c]})});
 cond('cherry-tail-whip-variant',{l:'Paid with 4 Falling Blossoms',o:NY,h:'+40 power if it is.',f:c=>({p:40*c})});
-cond('rough-spot',{h:'Fire on a boss that is weak to Fire and not to Water, otherwise Water. Seen on Sundoll and Barcrow. The other bosses follow the same rule here, which is not checked.',f:(c,x)=>({ty:eff('Fire',x.ds)>1&&eff('Water',x.ds)<=1?'Fire':'Water'})});
-cond('ice-shard',{h:'The Frostbite it applies counts for its own hit: 1 stack, or 3 in Snow, up to 5 in all. Seen in a fight.',f:(c,x)=>({fb:x.w==='snow'?3:1})});
+cond('rough-spot',{h:'Fire on a boss that is weak to Fire and not to Water, otherwise Water. Only checked on Sundoll and Barcrow.',f:(c,x)=>({ty:eff('Fire',x.ds)>1&&eff('Water',x.ds)<=1?'Fire':'Water'})});
+cond('ice-shard',{h:'The Frostbite it applies counts for its own hit: 1 stack, or 3 in Snow, up to 5 in all.',f:(c,x)=>({fb:x.w==='snow'?3:1})});
 cond('starstring-arrow',{l:'Stars used',o:['Fewer than 4','4 to 7','8 or more'],h:'+50% damage from 4 Stars, and a sure crit from 8.',f:c=>({m:c?1.5:1,crit:c>1?1:0})});
 cond('star-hunting-arrow',{l:'Stars used',o:['Fewer than 4','4 to 7','8 or more'],h:'1 more hit from 4 Stars, and a sure crit from 8.',f:c=>({n:c?2:1,crit:c>1?1:0})});
 cond('frost-claw frost-claw-variant frost-spike',{l:'Its type now',o:['Ice','Dark'],h:'Starts as Ice and changes with every use, together with the basic attacks.',f:c=>({ty:c?'Dark':'Ice'})});
@@ -817,39 +798,39 @@ function draw(){
  $('crit').textContent=fmt(cv);
   if(tr){$('tro').disabled=!trLv();$('trn').disabled=!on;$('trh').textContent=!trLv()?'Traits unlock at level 10, once ascended.':tr.h}
   {const q=(X.crit||0)+(Y.crit||0),c=q?Math.min(1,q+.05):0,v=c?`Average with ${Math.round(c*100)}% crit rate: <b>${fmt(all[d]*(1-c)+cv*c)}</b>`:on&&tr.wish?`Star Wish when it enters: <b>${fmt(full(35,false,'Psychic',eff('Psychic',ds),d,false,false,true))}</b>`:'';$('trv').hidden=!v;$('trv').innerHTML=v}
-  {const I=x[7],k=SK[I.k],c=/^(\d+) SP$/.exec(k?.[3]||''),isX=+mv===1&&!!I.s&&mid(mv)===I.k,v=fk==='exert'?!isX?'Exert only works on the exclusive skill.':!c||ALLSP[I.k]?'What Exert costs for this skill is not known.':`Exert: costs ${8*c[1]}% of max HP (${fmt(u.H*.08*c[1])}) instead of ${c[1]} SP. The damage is the same. It needs 5 basic attacks by this Lumi since its last Exertion Skill. Attacks from before Exert count.`:fk==='inspire'&&auto?'Inspire does not change basic attacks.':'';$('fkn').hidden=!v;$('fkn').textContent=v}
+  {const I=x[7],k=SK[I.k],c=/^(\d+) SP$/.exec(k?.[3]||''),isX=+mv===1&&!!I.s&&mid(mv)===I.k,v=fk==='exert'?!isX?'Exert only works on the exclusive skill.':!c||ALLSP[I.k]?'What Exert costs for this skill is not known.':`Exert: costs ${8*c[1]}% of max HP (${fmt(u.H*.08*c[1])}) instead of ${c[1]} SP. Needs 5 basic attacks since its last Exertion Skill.`:fk==='inspire'&&auto?'Inspire does not change basic attacks.':'';$('fkn').hidden=!v;$('fkn').textContent=v}
  const c0=auto?p:core(p,mId,{},1),cI=auto?p:core(p,mId,{},ins),mk=auto?mkA:mkS;
  const rows=[
- ['Constant',K.toPrecision(3),'A fixed number that turns stats into damage. It is the same for every Lumi: 8/3, divided by 4141 so that a level 140 boss counts as 1.'],
- ['Level growth',+u.g.toFixed(3),'0.08 × (level + 10), then 1.1x for every ascension. Every stat grows by this much per base point.'],
- ['Attack from base attack',u.ga,'Base attack × nature × level growth, without decimals. The rest of the attack shown in game does not count, because it is the same for every Lumi.'],
- ['Defense shown ÷ defense from base',+u.rd.toFixed(1),'Part of the defense shown is the same for every Lumi, so a low base defense makes this bigger. It rises with your Cabinet\'s defense and the Season Level Bonus.'],
- ['HP shown ÷ HP from base',+u.rh.toFixed(1),'Works the same way with HP.'],
- ['Move power',c0,'Damage is directly proportional to power. For skills, Charge Up adds 40, and Frostbite adds 10 per stack to every hit.'],
+ ['Constant',K.toPrecision(3),'The same for every Lumi: 8/3 ÷ 4141.'],
+ ['Level growth',+u.g.toFixed(3),'0.08 × (level + 10), then 1.1x for every ascension.'],
+ ['Attack from base attack',u.ga,'Base attack × nature × level growth, without decimals.'],
+ ['Defense shown ÷ defense from base',+u.rd.toFixed(1),'Rises with your Cabinet\'s defense and the Season Level Bonus.'],
+ ['HP shown ÷ HP from base',+u.rh.toFixed(1),'The same with HP.'],
+ ['Move power',c0,'For skills, Charge Up adds 40, and Frostbite adds 10 per stack to every hit.'],
  ['Attack Level',f2(atkF(aL)),'Each level above 0 adds 20%. Levels below 0 lower it, down to half at -5. Critical hits ignore levels below 0.'],
  ['Polish',f2(pf),'Doubles basic attacks.'],
- ['Inspire',f2(c0?cI/c0:1),'The Flicker Skill. The next skill does 80% more damage. That adds up with the skill\'s own bonus and a trait\'s bonus to skill power, and leaves out the power from Frostbite. Basic attacks are not changed.'],
- ['Boss factor',f2(bf),'A boss grows by the same level rule as your Lumis, times 100 and cut to a whole number. Damage is divided by that. Level 140 is 1. Higher levels are lower.'],
- ['Defense Level',f2(df(e,ig)),`${e} ${e===1?'drop':'drops'} at the hit${own?', counting what this move adds':''}. Each drop adds 20% of the no-drop damage, up to 5 drops. Boosts on the boss cancel drops first, then each adds 20% defense. Critical hits and Armor Break ignore boosts.`],
+ ['Inspire',f2(c0?cI/c0:1),'+80% on the next skill, added to the skill\'s own bonus and a trait\'s skill power bonus. The power from Frostbite is not raised.'],
+ ['Boss factor',f2(bf),'Level 140 is 1. Higher levels are lower.'],
+ ['Defense Level',f2(df(e,ig)),`${e} ${e===1?'drop':'drops'} at the hit${own?', counting what this move adds':''}. Each adds 20%, up to 5. Boosts on the boss cancel drops first. Critical hits and Armor Break ignore boosts.`],
  ['Own type',f2(sE),'1.25x when the move\'s type is one of the Lumi\'s types.'],
  ['Type matchup',f2(ty),'1.6x when strong, 0.625x when resisted. For a boss with two types, both are multiplied.'],
  ...(SE[mId]?[['Skill condition',pl?f2(all[d]/pl):'-',SE[mId].h]]:[]),
- ...(on?[['Trait',p?f2(pl/(u.base*cI*bf*df(e,ig)*atkF(aL)*pf*mk*sE*ty*bon*cb*w*fw)):'-','What the trait adds beyond the levels, drops and own type bonus shown above. Its crit rate is not in the estimate.']]:[]),
- ...(mk!==1?[['Claw Marks and Hoop Curse',f2(mk),'Each Frost Claw Mark adds 3% to skills. On basic attacks, each Umbral Claw Mark adds 5% and each Hoop Curse stack 3%, and the two add up. Each counts up to 10.']]:[]),
- ['Star bonus',f2(sx),'10% per star. Holo and Royal Lumis start at 20%, Aura Lumis at 40%. 50% means 1.5x.'+(b==='lupilfer'?' Lupilfer - Debuff takes 20 points off this bonus.':'')],
- ['Extra damage',f2(xb),'The extra damage % from Advanced Settings.'],
- ['Cabinet bonus',f2(cb),'The damage dealt bonus from your Flicker Cabinet. It applies to every Lumi.'],
+ ...(on?[['Trait',p?f2(pl/(u.base*cI*bf*df(e,ig)*atkF(aL)*pf*mk*sE*ty*bon*cb*w*fw)):'-','What the trait adds beyond the rows above, without its crit rate.']]:[]),
+ ...(mk!==1?[['Claw Marks and Hoop Curse',f2(mk),'Each Frost Claw Mark adds 3% to skills. On basic attacks, each Umbral Claw Mark adds 5% and each Hoop Curse stack 3%, up to 10 of each.']]:[]),
+ ['Star bonus',f2(sx),'10% per star. Holo and Royal Lumis start at 20%, Aura Lumis at 40%.'+(b==='lupilfer'?' Lupilfer - Debuff takes 20 points off this bonus.':'')],
+ ['Extra damage',f2(xb),'From Advanced Settings.'],
+ ['Cabinet bonus',f2(cb),'Damage Dealt % from the Flicker tab.'],
  ['Weather',f2(w),'1.2x for Fire and Grass in Harsh Sunlight, Ice and Brawler in Snow, Psychic and Dark in Nightfall, Flying and Dragon in Storm, and Water and Electric in Rain. Sundoll also cuts all damage it takes in sun to 0.85x.'],
  ['Field',f2(fw),'1.2x for Grass and Water in Grassy Field, Fairy and Psychic in Star Field, and Electric and Light in Electric Field.']];
  $('fx').innerHTML=rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
- const q=[];if(!has)q.push('Enter this Lumi\'s base attack, defense and HP under "Advanced Settings" to get an estimate.');
+ const q=[];if(!has)q.push('Enter this Lumi\'s base stats under Advanced Settings.');
  
- if(x[6])q.push('Not all of its skills are recorded yet. For the others, choose Custom move and enter the power and type.');
- if($('move').value==='0'&&!x[4]&&!S.auto[s])q.push('This Lumi\'s auto is not recorded yet. Enter its power and type under the move list, and the database remembers them.');
+ if(x[6])q.push('Some of its skills are not recorded yet. Use Custom move for those.');
+ if($('move').value==='0'&&!x[4]&&!S.auto[s])q.push('Its basic attack is not recorded yet. Enter the power and type under the move list.');
  if(b==='sundoll'&&(bl<105||bl>185))q.push('Sundoll was only measured from level 105 to 185.');
  if(b==='fighter'&&(bl<60||bl>140))q.push('Barcrow was only measured from level 60 to 140.');
  if(b==='ice'&&(bl<155||bl>195))q.push('Rimedeer was only measured from level 155 to 195.');
- if(b==='level')q.push('This assumes the boss follows the same level rule as Sundoll, Barcrow and Rimedeer.'+(bl<60||bl>195?' This level is outside the measured range of 60 to 195.':''));
+ if(b==='level'&&(bl<60||bl>195))q.push('Levels were only measured from 60 to 195.');
  $('warn').textContent=q.join(' ');
  const list=moves().slice(0,-1).map((m,i)=>{const mt=m[2]||'Normal',o=OWN[slug(m[0])]||0;const q=pw(m[1],!i);const id=i?mid(i):'',ty=id&&sfx(id,fxOf(false,id)).ty||mt;return String(i)===mv?[i,m[0],c0,t,all[d]]:[i,m[0],i?core(q,id,{},1):q,ty,full(q,!i,ty,eff(ty,ds),d+o,ab(m[0]),false,false,id)]}).sort((p,q)=>q[4]-p[4]);
  const sel=$('move').value,cu=String(moves().length-1),pick=(v,t)=>`<input type="radio" name="mvp" value="${v}" aria-label="${E(t)}"${sel===String(v)?' checked':''}>`,had=document.activeElement?.name==='mvp';
@@ -1050,17 +1031,16 @@ const topTeams=(all,inc,out)=>{all.forEach((r,i)=>r.k=i);const L=pickTeams(all,i
 // Lumis left out of the ranking, because their trait neither raises damage nor keeps the team alive. Any other Lumi that is not in a file waits for a fight test
 const OMIT=new Set('berripaca boxmole burgercat buzzy-peach cabbychick calico-sharkitty capy capy-goma chiccoo cinderbear clumberry cobouflage cow-sharkitty crackle dogdon driftling drowcrab eggsplode firox fugui garlet garwing gergnaw giftrab goma holo hotdog hushhare icitle ironhorn ironhorn-variant keydent kiddie-peach lamphin lazferret lipu luckicopter mico moolloon motiham mushcluck neboodle pan-pan-goma peach pinehawk pineowl rarrot rockilla rootie siamese-sharkitty sissie sloweet snowbun somina stina stonesloth stormhog strutter succupurr sujen super-idol taotao tiki travail uberbeak volcrab zipcub battlantis hatchmantis battlantis-variant big-bad-goma clawrret clawtinel clawtower clawrret-variant cupony tubsteed tubtrotter geozard hoverhound levipup netherfang lil-tomato old-tomato teen-tomato whiscrow'.split(' ')),ranked1=(R,s)=>R.single.some(e=>R.names[e.m[0]]===s),later=R=>ids.filter(s=>DB[s][2].every(q=>q>1)&&!OMIT.has(s)&&!ranked1(R,s)).length;
 const isOpen=(R,s)=>!!R.untested?.some(i=>R.names[i]===s),OPEN=' <span class="tag un">Untested</span>';
-const openNote=L=>L.some(r=>r.un||r.mem.some(r.open))?' Untested: worked out from the in-game text, not seen in a fight yet.':'';
 const madeOn=R=>`Calculated ${new Date(R.made).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'America/Los_Angeles'})}`;
 // what a file was calculated with. A file without its own stats is from before they were stored
 const cabOf=R=>({...CAB3,...R.cab}),
- ranOn=(R,b)=>{$('rst').hidden=$('rcd').hidden=!R;$('rwn').hidden=!(b==='lupilfer'&&R?.key==='716052c3d4');if(!R)return;$('rcd').textContent=madeOn(R);const c=cabOf(R),f=(...k)=>k.map(i=>fmt(c[i])).join(' / ');$('rst').innerHTML=`The ${E(BOSS[b].n)} lists are calculated with ${R.stars||0} stars, boss Lv. ${BLV(b)}, Cabinet ${f('a','d','h')} (Attack / Defense / HP), Season ${f('sa','sd','sh')}, ${c.dm}% more damage and ${c.rd}% less damage taken. Other stats, stars or levels only scale the damage shown. The best plan and who survives it can then be different.`};
+ ranOn=(R,b)=>{$('rst').hidden=$('rcd').hidden=!R;$('rwn').hidden=!(b==='lupilfer'&&R?.key==='716052c3d4');if(!R)return;$('rcd').textContent=madeOn(R);const c=cabOf(R),f=(...k)=>k.map(i=>fmt(c[i])).join(' / ');$('rst').innerHTML=`The ${E(BOSS[b].n)} lists are calculated with ${R.stars||0} stars, boss Lv. ${BLV(b)}, Cabinet ${f('a','d','h')} (Attack / Defense / HP), Season ${f('sa','sd','sh')}, ${c.dm}% more damage and ${c.rd}% less damage taken.`};
 const noFile='The ranking could not be loaded. Reload the page to try again.';
 const drawTeams=async()=>{const v=i=>$(i).value,me=++run,name=v('ri').trim(),inc=byName[name.toLowerCase()],out=new Set(outs()),b=v('rb');
  $('rxc').innerHTML=[...out].map(s=>`<button type="button" class="tag" data-back="${s}" aria-label="Allow ${E(DB[s][0])} again">${E(DB[s][0])} ✕</button>`).join('');
  $('rtw').style.opacity=.45;const R=await loadRank(b);if(me!==run)return;ranOn(R,b);if(!R){$('rc').textContent=noFile;return fill([])}
  const o={b,l:Math.max(1,n('rl')),stars:n('rs'),sc:!!v('rsc')},L=topTeams(rankOf(R,o.sc?R.score:R.damage,o),inc,out),x=DB[inc];
- $('rc').textContent=name&&!inc?`No Lumi is called "${name}", so these are the best teams of all.`:L.length?openNote(L).trim():inc&&!x[2].every(q=>q>1)?`${x[0]} cannot be ranked until its stats are recorded.`:inc&&OMIT.has(inc)?`${x[0]} is not ranked, because its trait neither raises damage nor keeps the team alive.`:inc&&!ranked1(R,inc)?`${x[0]} is not calculated yet.`:inc?`No listed team has ${x[0]} without the Lumis you left out.`:'No team left. Allow a Lumi again.';fill(L)};
+ $('rc').textContent=name&&!inc?`No Lumi is called "${name}", so these are the best teams of all.`:L.length?'':inc&&!x[2].every(q=>q>1)?`${x[0]} cannot be ranked until its stats are recorded.`:inc&&OMIT.has(inc)?`${x[0]} is not ranked, because its trait neither raises damage nor keeps the team alive.`:inc&&!ranked1(R,inc)?`${x[0]} is not calculated yet.`:inc?`No listed team has ${x[0]} without the Lumis you left out.`:'No team left. Allow a Lumi again.';fill(L)};
 // name boxes with a pick list. Nothing is searched until a Lumi is picked
 const picker=(id,done)=>{const box=$(id),list=$(id+'l');let opts=[],at=0,was='';
  const mark=k=>{at=k;[...list.children].forEach((o,i)=>o.classList.toggle('at',i===k));const o=opts.length?list.children[k]:null;if(o){box.setAttribute('aria-activedescendant',o.id);o.scrollIntoView({block:'nearest'})}else box.removeAttribute('aria-activedescendant')},
@@ -1091,7 +1071,7 @@ const drawList=async()=>{const v=i=>$(i).value,by=v('rk'),b=v('rb'),q=v('rq').tr
  if(tm)return drawTeams();const me=++run,o={b,l:Math.max(1,n('rl')),stars:n('rs')};
  if(one){const R=await loadRank(b);if(me!==run)return;ranOn(R,b);if(!R){$('rc').textContent=noFile;return fill([],1)}
   const all=rankOf(R,R.single,o);all.forEach((r,i)=>r.n=i+1);const L=all.filter(r=>fits1(r.mem[0]));
-  $('rc').textContent=!L.length?'No Lumi matches. Try a shorter name or fewer filters.':`${L.length} ${L.length===1?'Lumi':'Lumis'}. ${later(R)?`${later(R)} more are not calculated yet. `:''}Lumis whose trait neither raises damage nor keeps the team alive are left out.${openNote(L)}`;return fill(L,1)}
+  $('rc').textContent=!L.length?'No Lumi matches. Try a shorter name or fewer filters.':`${L.length} ${L.length===1?'Lumi':'Lumis'}.${later(R)?` ${later(R)} more are not calculated yet.`:''}`;return fill(L,1)}
  $('rst').hidden=$('rwn').hidden=$('rcd').hidden=true;const all=bestUse({...o,by}),left=ids.length-all.length;all.forEach((r,i)=>r.n=i+1);
  const L=all.filter(r=>fits1(r.s));
  $('rc').textContent=(L.length?`${L.length} ${L.length===1?'Lumi':'Lumis'}.`:'No Lumi matches. Try a shorter name or fewer filters.')+(left&&L.length?` ${left} more cannot be ranked until their stats are recorded.`:'');
@@ -1140,7 +1120,7 @@ $('cgo').addEventListener('click',async()=>{if(searching){searching=0;return}con
  const cab={a:n('ca'),d:n('cdf'),h:n('chp'),sa:n('sa'),sd:n('sd'),sh:n('sh'),dm:n('cdm'),rd:n('crd')};
  try{const L=await C.search({foes:team,mine,cab,pool,must,season:$('cmo').value?s=>DB[s][7].o?.[0]==='S2':null,bless:$('fbl').checked&&!!$('cmo').value,lag:+$('crea').value,fk:$('cfk').value,tick:(p,t)=>{if(searching!==me)return false;$('cpr').value=p;if($('cmsg').textContent!==t+'…')say(t+'…')}});
   const skip=must.filter(s=>!known.includes(s)).map(s=>DB[s][0]);
-  climbFor=key;fillClimb(L,C);say((!L.length?'No Lumi is left to pick from. Change the filters.':L[0].win?'Best guess. A plan that wins here can still lose in the game.':'No winning team found. These come closest.')+(gaps.length?` ${gaps.join(' and ')} ${gaps.length>1?'have':'has'} no recorded stats yet and ${gaps.length>1?'count':'counts'} as an average Lumi here, so be careful with this one.`:'')+(skip.length?` ${skip.join(' and ')} cannot be used yet, because stats are missing.`:''));said=$('cmsg').textContent;if(!$('p5').hidden&&$('cmsg').getBoundingClientRect().top>innerHeight/2)$('cmsg').scrollIntoView()}
+  climbFor=key;fillClimb(L,C);say((!L.length?'No Lumi is left to pick from. Change the filters.':L[0].win?'Best guess. A plan that wins here can still lose in the game.':'No winning team found. These come closest.')+(gaps.length?` ${gaps.join(' and ')} ${gaps.length>1?'have':'has'} no recorded stats yet and ${gaps.length>1?'count':'counts'} as an average Lumi here, so this is less certain.`:'')+(skip.length?` ${skip.join(' and ')} cannot be used yet, because stats are missing.`:''));said=$('cmsg').textContent;if(!$('p5').hidden&&$('cmsg').getBoundingClientRect().top>innerHeight/2)$('cmsg').scrollIntoView()}
  catch(e){if(e!==0)throw e;say('Stopped.')}finally{stop()}});
 const none='Not recorded yet',lumis=a=>`<ul class="ls">${a.map(s=>`<li><button type="button" class="lk" data-lumi="${s}">${pic(s,'sm')}${E(DB[s][0])}</button></li>`).join('')}</ul>`;
 const lumiCard=s=>{const ev=evo(s);const x=DB[s],I=x[7],a=auto(s),q=v=>v||'?';
@@ -1151,7 +1131,7 @@ ${statBox(x)}
 <h4>Exclusive Skill</h4>${I.s?skl(I.k,I.s[0]):`<p>${none}</p>`}${form(s,'h4')}
 <h4>Learnable Skills</h4>${I.l?`<ul class="ls lrn">${I.l.map(m=>`<li>${skl(slug(m),m)}</li>`).join('')}</ul>`:`<p>${none}</p>`}
 ${kin(s,'h4')}${ev?`<h4>Evolution</h4>${ev}`:''}
-${I.g===3?'<p class="note">Read from your own upgraded copy, so its real base stats may be lower.</p>':I.q?'<p class="note">Base stats are worked out from level 1 values, so each could be off by about 1.</p>':''}<button type="button" class="go" data-open="${s}">Open in calculator</button>`};
+${I.g===3?'<p class="note">The real base stats may be lower.</p>':I.q?'<p class="note">Base stats could be off by about 1.</p>':''}<button type="button" class="go" data-open="${s}">Open in calculator</button>`};
 const skillCard=i=>{const k=SK[i],ex=ids.filter(s=>DB[s][7].k===i),le=k[6]?ids.filter(s=>(DB[s][7].l||[]).some(m=>slug(m)===i)):[];
  return `<div class="head skh">${ico(i)}<div><h3 id="ch" tabindex="-1">${E(k[0])}</h3>${kStrip(k)}</div></div><p>${k[4]?E(k[4]):none}</p>${ex.length?`<h4>Exclusive To</h4>${lumis(ex)}`:''}${k[5]?'<p>Any Lumi can use this skill.</p>':''}${le.length?`<h4>Learned By (${le.length})</h4>${lumis(le)}`:''}`};
 function mid(m){const q=moves()[m],I=DB[cur][7];if(!q)return '';const nm=q[0].replace(' (any Lumi)','');return +m===1&&I.s&&I.s[2]&&I.s[0]===nm?I.k:slug(nm)}
@@ -1226,7 +1206,7 @@ $('bdb').innerHTML=Object.values(BOSS).map(b=>`<article class="bs"><div class="b
 ${b.p.map((q,i)=>`<h4>${i?'Weather':'Trait'}: ${E(q[0])}</h4><p>${E(q[1])}</p>`).join('\n')||`<h4>Trait</h4><p>${none}</p>`}
 <h4>Basic Attack</h4>${boxes([[el(b.a[0]),'Type'],[b.a[1],'Power'],[b.a[2]+'s','Interval'],[b.a[3],'Regen']],'bas')}
 <h4>Skills</h4><ul class="ls">${b.k.map(i=>Array.isArray(i)?`<li><p><strong>${E(i[0])}</strong> (${i[1]}, ${i[2]} power, ${i[3]}): ${E(i[4])}</p></li>`:`<li>${skl(i,SK[i][0])}</li>`).join('')}</ul>${b.x?.length?`<h4>Rules</h4>${b.x.map(q=>`<p>${E(q)}</p>`).join('')}`:''}
-<details><summary>Score Bonus Lumis (${b.b.length})</summary><p>Bonuses add up. Read on Dec 24, 2026: ${E(b.e)}.</p><ul class="ls bl">${[...b.b].sort((p,q)=>wt(b,q)-wt(b,p)).map(s=>`<li><button type="button" class="lk" data-lumi="${s}">${pic(s,'sm')}${E(DB[s][0])}</button><span class="tag">+${wt(b,s)}%</span></li>`).join('')}</ul></details></article>`).join('');
+<details><summary>Score Bonus Lumis (${b.b.length})</summary><ul class="ls bl">${[...b.b].sort((p,q)=>wt(b,q)-wt(b,p)).map(s=>`<li><button type="button" class="lk" data-lumi="${s}">${pic(s,'sm')}${E(DB[s][0])}</button><span class="tag">+${wt(b,s)}%</span></li>`).join('')}</ul></details></article>`).join('');
 draw();drawDb();drawSk();
 {const by=f=>ids.filter(s=>f(DB[s][7],DB[s]));
 const G=[
