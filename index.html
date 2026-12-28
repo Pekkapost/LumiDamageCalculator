@@ -343,6 +343,7 @@ summary::before{transition:background-size .15s ease-out}
 <label class="f sol" id="rbox">Score Bonus<select id="rbo"><option value="">All Lumis</option><option value="b">Only bonus Lumis</option></select></label>
 </div></details>
 <div class="tem" id="rxc" hidden></div>
+<label class="c" id="rhx"><input id="rh" type="checkbox">Human Reaction Time (0.5s before every switch and skill)</label>
 <p class="note" id="rc" role="status"></p>
 <p class="note" id="rwn" hidden><strong>Scores are too high for now:</strong> Chaos Maker's random debuffs are not counted yet.</p>
 <label class="c" id="rdx" hidden><input id="rd" type="checkbox">Detailed Timeline (every basic attack)</label>
@@ -902,7 +903,7 @@ if(S.g&&DB[S.g.lumi])cur=S.g.lumi;setLumi();
 // a Cabinet that was never changed on this device moves to the newest reading
 if(S.g&&['ca','cdf','chp','sa','sd','sh'].map(k=>S.g[k]).join()==='5205,5987,49667,3242,3241,32500')['ca','cdf','chp','sa','sd','sh','cdm','crd'].forEach(k=>delete S.g[k]);
 if(S.g){GLOB.forEach(k=>{if(k in S.g){const e=$(k);if(e.type==='checkbox')e.checked=S.g[k];else put(e,S.g[k])}});if(!$('move').value)$('move').value='0';if(+$('move').value<moves().length-1){const m=moves()[+$('move').value];$('power').value=m[1];$('mtype').value=m[2]||'Normal'}if($('d'+S.g.drop))$('d'+S.g.drop).checked=true}
-const save=()=>{S.g=Object.fromEntries(GLOB.map(k=>[k,get($(k))]));S.r=Object.fromEntries(RID.map(k=>[k,$(k).value]));S.g.lumi=cur;S.g.drop=[0,1,2,3,4,5].find(d=>$('d'+d).checked)??0;try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+const save=()=>{S.g=Object.fromEntries(GLOB.map(k=>[k,get($(k))]));S.r=Object.fromEntries(RID.map(k=>[k,get($(k))]));S.g.lumi=cur;S.g.drop=[0,1,2,3,4,5].find(d=>$('d'+d).checked)??0;try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
 let undo;const setUndo=u=>{undo=u;$('reset').textContent=u?'Undo Reset':'Reset This Lumi'};
 const load=s=>{setUndo();cur=s;setLumi();draw();drawDb();save()};
 document.addEventListener('input',e=>{
@@ -979,7 +980,7 @@ const bestUse=o=>{const lup=o.b==='lupilfer',cab={a:n('ca'),d:n('cdf'),h:n('chp'
     if(!best||v>best.v)best={s,v,id,name:k[0],...u,sp:cost,auto:basic,more:!all&&(SE[id]?.o?Array.from({length:last+1},(_,q)=>use(q).hit).some(h=>h>u.hit*1.001):!(SE[id]?.f.length<2)&&MORE.test(k[4]||''))}}});
   if(best)out.push(best)}
  return out.sort((p,q)=>q.v-p.v)};
-const RID=['rsc','rbo','rv','ri','rx','rb','rl','rk','rs','ry','rt','rq'];
+const RID=['rsc','rbo','rv','ri','rx','rb','rl','rk','rs','ry','rt','rq','rh'];
 let run=0;
 const outs=()=>$('rx').value.split(',').filter(s=>DB[s]);
 // why a Lumi may come in before the 12 seconds are over, by the code in the ranking file. s: the Lumi before it
@@ -992,7 +993,7 @@ for(const [k,f] of [['charigon',drop('Defense',2)],['bluesaur-goma',drop('Defens
  ['glacirin',sky('Snow')],['zhu-que',sky('Harsh Sunlight')],['xuan-wu',sky('Rain')],['qing-long',sky('Electric Field',1)]])for(const q of k.split(' '))GIVES[q]=f;
 // why the Lumi that starts is switched out at 0.0s. p, g: its turn and the next one
 const why0=(p,g)=>{const s=DB[p.s][0],n=DB[g.s][0];return p.l.length?`${s} only came in for its skill`:GIVES[p.s]?.(s,n,$('rb').value)||(g.first==='basic'?'its first attack comes sooner than if it had started':'the first switch has no wait')},
- reason=(g,p)=>!p||p.down?'':WHY[g.why]?WHY[g.why](DB[p.s][0]):g.t<.05?why0(p,g):'';
+ reason=(g,p)=>!p||p.down?'':WHY[g.why]?WHY[g.why](DB[p.s][0]):g.t<.05+($('rh').checked?.5*(p.l.length+1):0)?why0(p,g):'';
 // every move of a fight by turn. Basic attacks between two skills are counted together
 const HIT='<small class="hit1">Basic attack</small>',hits=n=>n?`<small>${n} basic attack${n>1?'s':''}</small>`:'';
 // your moves on the left, the boss's skills on the right. Boss skills used between two of your moves share the row between them
@@ -1065,12 +1066,12 @@ $('rxc').addEventListener('click',e=>{const b=e.target.closest('[data-back]');if
 const bonus=s=>{const b=BOSS[$('rb').value];return b?.b.includes(s)?` <small class="bn">Score +${wt(b,s)}%</small>`:''};
 // a list never stays faded without a word: say that it loads, and what to do if it fails
 const drawRank=()=>{const p=drawList(),me=run;return p.catch(e=>{console.error(e);if(me!==run)return;$('rc').textContent=noFile;$('rst').hidden=$('rwn').hidden=$('rcd').hidden=true;fill([])})};
-const loadRank=b=>{const me=run;let done;setTimeout(()=>done||me!==run||($('rc').textContent='Loading the ranking...'),300);return rankFile(b).then(R=>{done=1;return R})};
+const loadRank=b=>{const me=run;let done;setTimeout(()=>done||me!==run||($('rc').textContent='Loading the ranking...'),300);return rankFile(b+($('rh').checked?'-human':'')).then(R=>{done=1;return R})};
 const drawList=async()=>{const v=i=>$(i).value,by=v('rk'),b=v('rb'),q=v('rq').trim().toLowerCase(),tm=v('rv')==='t',one=!tm&&by==='f',
  fits1=s=>{const x=DB[s];return (!v('ry')||x[7].y===v('ry'))&&(!v('rt')||x[1].includes(v('rt')))&&(!v('rbo')||BOSS[b].b.includes(s))&&(!q||x[0].toLowerCase().includes(q))};
  for(const e of document.querySelectorAll('#p4 .sol'))e.hidden=tm;for(const e of document.querySelectorAll('#p4 .tem'))e.hidden=!tm;
  const set=[+v('rl')!==BLV(b),v('rs')!=='0',...tm?[]:[v('ry'),v('rt'),v('rbo')]].filter(Boolean).length;$('ran').textContent=set?`: ${set} changed`:'';
- $('rtw').hidden=$('rdx').hidden=!tm&&!one;$('rsw').hidden=$('rsn').hidden=tm||one;$('tmn').textContent=one?'Lumi':'Team';$('tmh').textContent=tm&&v('rsc')?'Score':'Total Damage';
+ $('rtw').hidden=$('rdx').hidden=$('rhx').hidden=!tm&&!one;$('rsw').hidden=$('rsn').hidden=tm||one;$('tmn').textContent=one?'Lumi':'Team';$('tmh').textContent=tm&&v('rsc')?'Score':'Total Damage';
  if(tm)return drawTeams();const me=++run,o={b,l:Math.max(1,n('rl')),stars:n('rs')};
  if(one){const R=await loadRank(b);if(me!==run)return;ranOn(R,b);if(!R){$('rc').textContent=noFile;return fill([],1)}
   const all=rankOf(R,R.single,o);all.forEach((r,i)=>r.n=i+1);const L=all.filter(r=>fits1(r.mem[0]));
@@ -1209,7 +1210,7 @@ $('cty').innerHTML=$('rt').innerHTML='<option value="">All types</option>'+T.map
 if(S.r){if(!BOSS[S.r.rb])delete S.r.rb,delete S.r.rl;if('rfk' in S.r&&S.r.rx==='glacirin')S.r.rx='';}
 // score became the default later, so a choice saved before that is dropped once
 if(!S.sd){if(S.r)delete S.r.rsc;S.sd=1}
-if(S.r)RID.forEach(k=>{if(k in S.r)put($(k),S.r[k])});
+if(S.r)RID.forEach(k=>{if(!(k in S.r))return;if(k==='rh')$(k).checked=S.r[k];else put($(k),S.r[k])});
 for(const k of CID)if(k in climbS&&!/^ck/.test(k)){const e=$(k);if(e.type==='checkbox')e.checked=climbS[k];else put(e,climbS[k])}for(const i of [0,1,2]){foeSkills(i);if(climbS['ck'+i])$('ck'+i).value=climbS['ck'+i]}
 // saved before Wither was on the page: its Steadfast is out of date too
 if(climbS.cmo&&!('cwi' in climbS))seaNums();
