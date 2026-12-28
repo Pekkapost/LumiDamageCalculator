@@ -4031,5 +4031,1878 @@
   "score_rule_seen": "(damage - boss healing) / 10 x (1 + total bonus). Lv.100 at +0%: (311,973 - 122,500) / 10 = 18,947. Lv.160 at +70%: 1,770 / 10 x 1.7 = 300. The boss healed 1,250 per attack with Leeched on the Lumi, and the score fell to 0 when it healed to full. In team mode the score counts damage by the Explorers' Lumi, by status effects on the boss, and damage the boss deals to itself. Ranked by the highest single run.",
   "rotation": "Next: Fruflare in about 2d 18h, then a boss not named yet. Lupilfer comes back every three days per the guide.",
   "damage_rule": "Takes damage as if its Defense were 4 times that of the other bosses (floor of 400 x growth instead of 100 x growth), and 20 points come off the star bonus: (1 + star bonus - 0.2). Deals damage with constant 150 and (1.2 - 0.1 per star of the Lumi hit). Fits all 14 hits dealt and 11 taken, 5 Lumis, levels 100/160/220. The game shows no text for this."
+ },
+ {
+  "name": "Fruflare",
+  "mode": "Star Wish Festival Boss Challenge (event)",
+  "types": [
+   "Grass"
+  ],
+  "levels": [
+   100,
+   160,
+   220
+  ],
+  "level_names": [
+   "Starter",
+   "Hard",
+   "League"
+  ],
+  "passives": [
+   {
+    "name": "Spark",
+    "text": "Applying Leeched to the target grants 1 extra stack(s) of Burn."
+   },
+   {
+    "name": "Blizzard (weather)",
+    "text": "Ice/Brawler DMG +20%. Cannot be overridden by other weather. In this weather, the boss is immune to Frostbite."
+   }
+  ],
+  "rules": "Steadfast: Max HP-based DMG taken by Boss is reduced by 75% on Starter and Hard, 99.995% on League. Wither: Boss HP recovery is reduced by 75% on Starter and Hard, 99.995% on League. 60 seconds. Solo or with friends. Each level opens after the one before is cleared; surviving the time counts as clearing. The boss changes every three days.",
+  "basic_attack": {
+   "type": "Grass",
+   "power": 11,
+   "power_source": "measured: ratio of basic attack to Pilfer Rush (20) hits under the same conditions; the game shows no number"
+  },
+  "skills": [
+   {
+    "name": "Pilfer Rush",
+    "type": "Grass",
+    "power": 20,
+    "sp": 6,
+    "text": "Attacks all enemy Lumi (field), applying 1 stack(s) of Leeched and 1 stack(s) of Burn, and reducing their Defense Level by 1."
+   },
+   {
+    "name": "Dancing Flames",
+    "type": "Dragon",
+    "power": 120,
+    "sp": 8,
+    "text": "Unleashes fire at all enemy Lumi (field), applying 15% to 35% (at Max HP) Pierce based on User's current HP."
+   }
+  ],
+  "stats_shown": null,
+  "score_bonus": {
+   "lumis": [
+    {
+     "name": "Gingerbread Mob",
+     "bonus": "+50%",
+     "condition": "badge shown on the Lumi in the team screen",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Gingerbread Mob - Variant",
+     "bonus": "+50%",
+     "condition": "badge shown on the Lumi in the team screen",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Reinhorn",
+     "bonus": "+50%",
+     "condition": "badge shown on the Lumi in the team screen",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Reinhorn - Variant",
+     "bonus": "+50%",
+     "condition": "badge shown on the Lumi in the team screen",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Gingerbread Men",
+     "bonus": "+50%",
+     "condition": "badge shown on the Lumi in the team screen",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Snowbun",
+     "bonus": "+20%",
+     "condition": "badge shown on the Lumi in the team screen",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Pinehorn",
+     "bonus": "+20%",
+     "condition": "badge shown on the Lumi in the team screen",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Pinehawk",
+     "bonus": "+20%",
+     "condition": "badge shown on the Lumi in the team screen",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Giftrab",
+     "bonus": "+20%",
+     "condition": "badge shown on the Lumi in the team screen",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Socklette",
+     "bonus": "+20%",
+     "condition": "badge shown on the Lumi in the team screen",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Berrihorn",
+     "bonus": "+20%",
+     "condition": "badge shown on the Lumi in the team screen",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Gifrrel",
+     "bonus": null,
+     "condition": "pictured in the Bonus window; no badge read on 2026-12-28",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Gingerbread Man",
+     "bonus": null,
+     "condition": "pictured in the Bonus window; no badge read on 2026-12-28",
+     "in_lumi_database": true
+    }
+   ],
+   "group_rule": "The Bonus window shows 15 pictures: these 13 and two more that look like variants of Gingerbread Men and Gingerbread Man (names and bonuses not read).",
+   "raises": "score",
+   "wording": "Deploy the following Lumi for bonus score.",
+   "ends": "tally in 1d 20h, event ends in 13d 20h, read 2026-12-28 about 11:30 AM Pacific"
+  },
+  "test_hits": [
+   {
+    "direction": "dealt",
+    "damage": 23300,
+    "crit": false,
+    "boss_level": 100,
+    "move": "basic attack",
+    "move_type": "Ice",
+    "power": 12,
+    "defense_drops": 0,
+    "weather": "Blizzard",
+    "field": null,
+    "level_changes": null,
+    "note": null,
+    "lumi": {
+     "name": "Rimedeer - Variant",
+     "team_slot": 1,
+     "rating": 86,
+     "level": 130,
+     "stars": 1,
+     "nature": "Relaxed",
+     "shown": {
+      "atk": 90,
+      "def": 95,
+      "hp": 96,
+      "work": 63
+     },
+     "nature_marks": "HP up, Work down"
+    },
+    "read": "2026-12-28, 11:15 to 11:28 AM Pacific"
+   },
+   {
+    "direction": "dealt",
+    "damage": 34950,
+    "crit": true,
+    "boss_level": 100,
+    "move": "basic attack",
+    "move_type": "Ice",
+    "power": 12,
+    "defense_drops": 0,
+    "weather": "Blizzard",
+    "field": null,
+    "level_changes": null,
+    "note": null,
+    "lumi": {
+     "name": "Rimedeer - Variant",
+     "team_slot": 1,
+     "rating": 86,
+     "level": 130,
+     "stars": 1,
+     "nature": "Relaxed",
+     "shown": {
+      "atk": 90,
+      "def": 95,
+      "hp": 96,
+      "work": 63
+     },
+     "nature_marks": "HP up, Work down"
+    },
+    "read": "2026-12-28, 11:15 to 11:28 AM Pacific"
+   },
+   {
+    "direction": "dealt",
+    "damage": 8511,
+    "crit": false,
+    "boss_level": 160,
+    "move": "basic attack",
+    "move_type": "Ice",
+    "power": 12,
+    "defense_drops": 0,
+    "weather": "Blizzard",
+    "field": null,
+    "level_changes": null,
+    "note": null,
+    "lumi": {
+     "name": "Rimedeer - Variant",
+     "team_slot": 1,
+     "rating": 86,
+     "level": 130,
+     "stars": 1,
+     "nature": "Relaxed",
+     "shown": {
+      "atk": 90,
+      "def": 95,
+      "hp": 96,
+      "work": 63
+     },
+     "nature_marks": "HP up, Work down"
+    },
+    "read": "2026-12-28, 11:15 to 11:28 AM Pacific"
+   },
+   {
+    "direction": "dealt",
+    "damage": 12767,
+    "crit": true,
+    "boss_level": 160,
+    "move": "basic attack",
+    "move_type": "Ice",
+    "power": 12,
+    "defense_drops": 0,
+    "weather": "Blizzard",
+    "field": null,
+    "level_changes": null,
+    "note": null,
+    "lumi": {
+     "name": "Rimedeer - Variant",
+     "team_slot": 1,
+     "rating": 86,
+     "level": 130,
+     "stars": 1,
+     "nature": "Relaxed",
+     "shown": {
+      "atk": 90,
+      "def": 95,
+      "hp": 96,
+      "work": 63
+     },
+     "nature_marks": "HP up, Work down"
+    },
+    "read": "2026-12-28, 11:15 to 11:28 AM Pacific"
+   },
+   {
+    "direction": "dealt",
+    "damage": 3551,
+    "crit": false,
+    "boss_level": 220,
+    "move": "basic attack",
+    "move_type": "Ice",
+    "power": 12,
+    "defense_drops": 0,
+    "weather": "Blizzard",
+    "field": null,
+    "level_changes": null,
+    "note": null,
+    "lumi": {
+     "name": "Rimedeer - Variant",
+     "team_slot": 1,
+     "rating": 86,
+     "level": 130,
+     "stars": 1,
+     "nature": "Relaxed",
+     "shown": {
+      "atk": 90,
+      "def": 95,
+      "hp": 96,
+      "work": 63
+     },
+     "nature_marks": "HP up, Work down"
+    },
+    "read": "2026-12-28, 11:15 to 11:28 AM Pacific"
+   },
+   {
+    "direction": "dealt",
+    "damage": 5327,
+    "crit": true,
+    "boss_level": 220,
+    "move": "basic attack",
+    "move_type": "Ice",
+    "power": 12,
+    "defense_drops": 0,
+    "weather": "Blizzard",
+    "field": null,
+    "level_changes": null,
+    "note": null,
+    "lumi": {
+     "name": "Rimedeer - Variant",
+     "team_slot": 1,
+     "rating": 86,
+     "level": 130,
+     "stars": 1,
+     "nature": "Relaxed",
+     "shown": {
+      "atk": 90,
+      "def": 95,
+      "hp": 96,
+      "work": 63
+     },
+     "nature_marks": "HP up, Work down"
+    },
+    "read": "2026-12-28, 11:15 to 11:28 AM Pacific"
+   },
+   {
+    "direction": "dealt",
+    "damage": 10014,
+    "crit": false,
+    "boss_level": 100,
+    "move": "basic attack",
+    "move_type": "Ice",
+    "power": 8,
+    "defense_drops": 0,
+    "weather": "Blizzard",
+    "field": null,
+    "level_changes": null,
+    "note": null,
+    "lumi": {
+     "name": "Kycrow",
+     "team_slot": 2,
+     "rating": 85,
+     "level": 1,
+     "stars": 0,
+     "nature": "Relaxed",
+     "shown": {
+      "atk": 96,
+      "def": 92,
+      "hp": 90,
+      "work": 62
+     },
+     "nature_marks": "HP up, Work down"
+    },
+    "read": "2026-12-28, 11:15 to 11:28 AM Pacific"
+   },
+   {
+    "direction": "dealt",
+    "damage": 15021,
+    "crit": true,
+    "boss_level": 100,
+    "move": "basic attack",
+    "move_type": "Ice",
+    "power": 8,
+    "defense_drops": 0,
+    "weather": "Blizzard",
+    "field": null,
+    "level_changes": null,
+    "note": null,
+    "lumi": {
+     "name": "Kycrow",
+     "team_slot": 2,
+     "rating": 85,
+     "level": 1,
+     "stars": 0,
+     "nature": "Relaxed",
+     "shown": {
+      "atk": 96,
+      "def": 92,
+      "hp": 90,
+      "work": 62
+     },
+     "nature_marks": "HP up, Work down"
+    },
+    "read": "2026-12-28, 11:15 to 11:28 AM Pacific"
+   },
+   {
+    "direction": "dealt",
+    "damage": 3658,
+    "crit": false,
+    "boss_level": 160,
+    "move": "basic attack",
+    "move_type": "Ice",
+    "power": 8,
+    "defense_drops": 0,
+    "weather": "Blizzard",
+    "field": null,
+    "level_changes": null,
+    "note": null,
+    "lumi": {
+     "name": "Kycrow",
+     "team_slot": 2,
+     "rating": 85,
+     "level": 1,
+     "stars": 0,
+     "nature": "Relaxed",
+     "shown": {
+      "atk": 96,
+      "def": 92,
+      "hp": 90,
+      "work": 62
+     },
+     "nature_marks": "HP up, Work down"
+    },
+    "read": "2026-12-28, 11:15 to 11:28 AM Pacific"
+   },
+   {
+    "direction": "dealt",
+    "damage": 5487,
+    "crit": true,
+    "boss_level": 160,
+    "move": "basic attack",
+    "move_type": "Ice",
+    "power": 8,
+    "defense_drops": 0,
+    "weather": "Blizzard",
+    "field": null,
+    "level_changes": null,
+    "note": null,
+    "lumi": {
+     "name": "Kycrow",
+     "team_slot": 2,
+     "rating": 85,
+     "level": 1,
+     "stars": 0,
+     "nature": "Relaxed",
+     "shown": {
+      "atk": 96,
+      "def": 92,
+      "hp": 90,
+      "work": 62
+     },
+     "nature_marks": "HP up, Work down"
+    },
+    "read": "2026-12-28, 11:15 to 11:28 AM Pacific"
+   },
+   {
+    "direction": "dealt",
+    "damage": 1526,
+    "crit": false,
+    "boss_level": 220,
+    "move": "basic attack",
+    "move_type": "Ice",
+    "power": 8,
+    "defense_drops": 0,
+    "weather": "Blizzard",
+    "field": null,
+    "level_changes": null,
+    "note": null,
+    "lumi": {
+     "name": "Kycrow",
+     "team_slot": 2,
+     "rating": 85,
+     "level": 1,
+     "stars": 0,
+     "nature": "Relaxed",
+     "shown": {
+      "atk": 96,
+      "def": 92,
+      "hp": 90,
+      "work": 62
+     },
+     "nature_marks": "HP up, Work down"
+    },
+    "read": "2026-12-28, 11:15 to 11:28 AM Pacific"
+   },
+   {
+    "direction": "dealt",
+    "damage": 2289,
+    "crit": true,
+    "boss_level": 220,
+    "move": "basic attack",
+    "move_type": "Ice",
+    "power": 8,
+    "defense_drops": 0,
+    "weather": "Blizzard",
+    "field": null,
+    "level_changes": null,
+    "note": null,
+    "lumi": {
+     "name": "Kycrow",
+     "team_slot": 2,
+     "rating": 85,
+     "level": 1,
+     "stars": 0,
+     "nature": "Relaxed",
+     "shown": {
+      "atk": 96,
+      "def": 92,
+      "hp": 90,
+      "work": 62
+     },
+     "nature_marks": "HP up, Work down"
+    },
+    "read": "2026-12-28, 11:15 to 11:28 AM Pacific"
+   },
+   {
+    "direction": "dealt",
+    "damage": 5466,
+    "crit": false,
+    "boss_level": 160,
+    "move": "basic attack",
+    "move_type": "Ice",
+    "power": 10,
+    "defense_drops": 0,
+    "weather": "Blizzard",
+    "field": null,
+    "level_changes": null,
+    "note": null,
+    "lumi": {
+     "name": "Glaivedrake",
+     "team_slot": 3,
+     "rating": 90,
+     "level": 1,
+     "stars": 0,
+     "nature": "Playful",
+     "shown": {
+      "atk": 104,
+      "def": 95,
+      "hp": 95,
+      "work": 66
+     },
+     "nature_marks": "ATK up, Work down"
+    },
+    "read": "2026-12-28, 11:15 to 11:28 AM Pacific"
+   },
+   {
+    "direction": "dealt",
+    "damage": 8199,
+    "crit": true,
+    "boss_level": 160,
+    "move": "basic attack",
+    "move_type": "Ice",
+    "power": 10,
+    "defense_drops": 0,
+    "weather": "Blizzard",
+    "field": null,
+    "level_changes": null,
+    "note": null,
+    "lumi": {
+     "name": "Glaivedrake",
+     "team_slot": 3,
+     "rating": 90,
+     "level": 1,
+     "stars": 0,
+     "nature": "Playful",
+     "shown": {
+      "atk": 104,
+      "def": 95,
+      "hp": 95,
+      "work": 66
+     },
+     "nature_marks": "ATK up, Work down"
+    },
+    "read": "2026-12-28, 11:15 to 11:28 AM Pacific"
+   },
+   {
+    "direction": "dealt",
+    "damage": 2281,
+    "crit": false,
+    "boss_level": 220,
+    "move": "basic attack",
+    "move_type": "Ice",
+    "power": 10,
+    "defense_drops": 0,
+    "weather": "Blizzard",
+    "field": null,
+    "level_changes": null,
+    "note": null,
+    "lumi": {
+     "name": "Glaivedrake",
+     "team_slot": 3,
+     "rating": 90,
+     "level": 1,
+     "stars": 0,
+     "nature": "Playful",
+     "shown": {
+      "atk": 104,
+      "def": 95,
+      "hp": 95,
+      "work": 66
+     },
+     "nature_marks": "ATK up, Work down"
+    },
+    "read": "2026-12-28, 11:15 to 11:28 AM Pacific"
+   },
+   {
+    "direction": "dealt",
+    "damage": 3421,
+    "crit": true,
+    "boss_level": 220,
+    "move": "basic attack",
+    "move_type": "Ice",
+    "power": 10,
+    "defense_drops": 0,
+    "weather": "Blizzard",
+    "field": null,
+    "level_changes": null,
+    "note": null,
+    "lumi": {
+     "name": "Glaivedrake",
+     "team_slot": 3,
+     "rating": 90,
+     "level": 1,
+     "stars": 0,
+     "nature": "Playful",
+     "shown": {
+      "atk": 104,
+      "def": 95,
+      "hp": 95,
+      "work": 66
+     },
+     "nature_marks": "ATK up, Work down"
+    },
+    "read": "2026-12-28, 11:15 to 11:28 AM Pacific"
+   },
+   {
+    "direction": "taken",
+    "damage": 132,
+    "crit": false,
+    "boss_level": 100,
+    "move": "basic attack",
+    "move_type": "Grass",
+    "power": 11,
+    "defense_drops": 0,
+    "weather": "Blizzard",
+    "field": null,
+    "level_changes": null,
+    "note": null,
+    "lumi": {
+     "name": "Rimedeer - Variant",
+     "team_slot": 1,
+     "rating": 86,
+     "level": 130,
+     "stars": 1,
+     "nature": "Relaxed",
+     "shown": {
+      "atk": 90,
+      "def": 95,
+      "hp": 96,
+      "work": 63
+     },
+     "nature_marks": "HP up, Work down"
+    },
+    "read": "2026-12-28, 11:15 to 11:28 AM Pacific"
+   },
+   {
+    "direction": "taken",
+    "damage": 199,
+    "crit": true,
+    "boss_level": 100,
+    "move": "basic attack",
+    "move_type": "Grass",
+    "power": 11,
+    "defense_drops": 0,
+    "weather": "Blizzard",
+    "field": null,
+    "level_changes": null,
+    "note": null,
+    "lumi": {
+     "name": "Rimedeer - Variant",
+     "team_slot": 1,
+     "rating": 86,
+     "level": 130,
+     "stars": 1,
+     "nature": "Relaxed",
+     "shown": {
+      "atk": 90,
+      "def": 95,
+      "hp": 96,
+      "work": 63
+     },
+     "nature_marks": "HP up, Work down"
+    },
+    "read": "2026-12-28, 11:15 to 11:28 AM Pacific"
+   },
+   {
+    "direction": "taken",
+    "damage": 992,
+    "crit": false,
+    "boss_level": 160,
+    "move": "basic attack",
+    "move_type": "Grass",
+    "power": 11,
+    "defense_drops": 0,
+    "weather": "Blizzard",
+    "field": null,
+    "level_changes": null,
+    "note": null,
+    "lumi": {
+     "name": "Rimedeer - Variant",
+     "team_slot": 1,
+     "rating": 86,
+     "level": 130,
+     "stars": 1,
+     "nature": "Relaxed",
+     "shown": {
+      "atk": 90,
+      "def": 95,
+      "hp": 96,
+      "work": 63
+     },
+     "nature_marks": "HP up, Work down"
+    },
+    "read": "2026-12-28, 11:15 to 11:28 AM Pacific"
+   },
+   {
+    "direction": "taken",
+    "damage": 5701,
+    "crit": false,
+    "boss_level": 220,
+    "move": "basic attack",
+    "move_type": "Grass",
+    "power": 11,
+    "defense_drops": 0,
+    "weather": "Blizzard",
+    "field": null,
+    "level_changes": null,
+    "note": null,
+    "lumi": {
+     "name": "Rimedeer - Variant",
+     "team_slot": 1,
+     "rating": 86,
+     "level": 130,
+     "stars": 1,
+     "nature": "Relaxed",
+     "shown": {
+      "atk": 90,
+      "def": 95,
+      "hp": 96,
+      "work": 63
+     },
+     "nature_marks": "HP up, Work down"
+    },
+    "read": "2026-12-28, 11:15 to 11:28 AM Pacific"
+   },
+   {
+    "direction": "taken",
+    "damage": 186,
+    "crit": false,
+    "boss_level": 100,
+    "move": "basic attack",
+    "move_type": "Grass",
+    "power": 11,
+    "defense_drops": 0,
+    "weather": "Blizzard",
+    "field": null,
+    "level_changes": null,
+    "note": null,
+    "lumi": {
+     "name": "Kycrow",
+     "team_slot": 2,
+     "rating": 85,
+     "level": 1,
+     "stars": 0,
+     "nature": "Relaxed",
+     "shown": {
+      "atk": 96,
+      "def": 92,
+      "hp": 90,
+      "work": 62
+     },
+     "nature_marks": "HP up, Work down"
+    },
+    "read": "2026-12-28, 11:15 to 11:28 AM Pacific"
+   },
+   {
+    "direction": "taken",
+    "damage": 1396,
+    "crit": false,
+    "boss_level": 160,
+    "move": "basic attack",
+    "move_type": "Grass",
+    "power": 11,
+    "defense_drops": 0,
+    "weather": "Blizzard",
+    "field": null,
+    "level_changes": null,
+    "note": null,
+    "lumi": {
+     "name": "Kycrow",
+     "team_slot": 2,
+     "rating": 85,
+     "level": 1,
+     "stars": 0,
+     "nature": "Relaxed",
+     "shown": {
+      "atk": 96,
+      "def": 92,
+      "hp": 90,
+      "work": 62
+     },
+     "nature_marks": "HP up, Work down"
+    },
+    "read": "2026-12-28, 11:15 to 11:28 AM Pacific"
+   },
+   {
+    "direction": "taken",
+    "damage": 8022,
+    "crit": false,
+    "boss_level": 220,
+    "move": "basic attack",
+    "move_type": "Grass",
+    "power": 11,
+    "defense_drops": 0,
+    "weather": "Blizzard",
+    "field": null,
+    "level_changes": null,
+    "note": null,
+    "lumi": {
+     "name": "Kycrow",
+     "team_slot": 2,
+     "rating": 85,
+     "level": 1,
+     "stars": 0,
+     "nature": "Relaxed",
+     "shown": {
+      "atk": 96,
+      "def": 92,
+      "hp": 90,
+      "work": 62
+     },
+     "nature_marks": "HP up, Work down"
+    },
+    "read": "2026-12-28, 11:15 to 11:28 AM Pacific"
+   },
+   {
+    "direction": "taken",
+    "damage": 5012,
+    "crit": false,
+    "boss_level": 220,
+    "move": "basic attack",
+    "move_type": "Grass",
+    "power": 11,
+    "defense_drops": 0,
+    "weather": "Blizzard",
+    "field": null,
+    "level_changes": null,
+    "note": "read from a small number in the recording",
+    "lumi": {
+     "name": "Glaivedrake",
+     "team_slot": 3,
+     "rating": 90,
+     "level": 1,
+     "stars": 0,
+     "nature": "Playful",
+     "shown": {
+      "atk": 104,
+      "def": 95,
+      "hp": 95,
+      "work": 66
+     },
+     "nature_marks": "ATK up, Work down"
+    },
+    "read": "2026-12-28, 11:15 to 11:28 AM Pacific"
+   },
+   {
+    "direction": "taken",
+    "damage": 241,
+    "crit": false,
+    "boss_level": 100,
+    "move": "Pilfer Rush",
+    "move_type": "Grass",
+    "power": 20,
+    "defense_drops": 0,
+    "weather": "Blizzard",
+    "field": null,
+    "level_changes": null,
+    "note": "its own Defense drop does not count for this hit",
+    "lumi": {
+     "name": "Rimedeer - Variant",
+     "team_slot": 1,
+     "rating": 86,
+     "level": 130,
+     "stars": 1,
+     "nature": "Relaxed",
+     "shown": {
+      "atk": 90,
+      "def": 95,
+      "hp": 96,
+      "work": 63
+     },
+     "nature_marks": "HP up, Work down"
+    },
+    "read": "2026-12-28, 11:15 to 11:28 AM Pacific"
+   },
+   {
+    "direction": "taken",
+    "damage": 1804,
+    "crit": false,
+    "boss_level": 160,
+    "move": "Pilfer Rush",
+    "move_type": "Grass",
+    "power": 20,
+    "defense_drops": 0,
+    "weather": "Blizzard",
+    "field": null,
+    "level_changes": null,
+    "note": "its own Defense drop does not count for this hit",
+    "lumi": {
+     "name": "Rimedeer - Variant",
+     "team_slot": 1,
+     "rating": 86,
+     "level": 130,
+     "stars": 1,
+     "nature": "Relaxed",
+     "shown": {
+      "atk": 90,
+      "def": 95,
+      "hp": 96,
+      "work": 63
+     },
+     "nature_marks": "HP up, Work down"
+    },
+    "read": "2026-12-28, 11:15 to 11:28 AM Pacific"
+   },
+   {
+    "direction": "taken",
+    "damage": 10365,
+    "crit": false,
+    "boss_level": 220,
+    "move": "Pilfer Rush",
+    "move_type": "Grass",
+    "power": 20,
+    "defense_drops": 0,
+    "weather": "Blizzard",
+    "field": null,
+    "level_changes": null,
+    "note": "its own Defense drop does not count for this hit",
+    "lumi": {
+     "name": "Rimedeer - Variant",
+     "team_slot": 1,
+     "rating": 86,
+     "level": 130,
+     "stars": 1,
+     "nature": "Relaxed",
+     "shown": {
+      "atk": 90,
+      "def": 95,
+      "hp": 96,
+      "work": 63
+     },
+     "nature_marks": "HP up, Work down"
+    },
+    "read": "2026-12-28, 11:15 to 11:28 AM Pacific"
+   },
+   {
+    "direction": "taken",
+    "damage": 339,
+    "crit": false,
+    "boss_level": 100,
+    "move": "Pilfer Rush",
+    "move_type": "Grass",
+    "power": 20,
+    "defense_drops": 0,
+    "weather": "Blizzard",
+    "field": null,
+    "level_changes": null,
+    "note": "its own Defense drop does not count for this hit",
+    "lumi": {
+     "name": "Kycrow",
+     "team_slot": 2,
+     "rating": 85,
+     "level": 1,
+     "stars": 0,
+     "nature": "Relaxed",
+     "shown": {
+      "atk": 96,
+      "def": 92,
+      "hp": 90,
+      "work": 62
+     },
+     "nature_marks": "HP up, Work down"
+    },
+    "read": "2026-12-28, 11:15 to 11:28 AM Pacific"
+   },
+   {
+    "direction": "taken",
+    "damage": 2539,
+    "crit": false,
+    "boss_level": 160,
+    "move": "Pilfer Rush",
+    "move_type": "Grass",
+    "power": 20,
+    "defense_drops": 0,
+    "weather": "Blizzard",
+    "field": null,
+    "level_changes": null,
+    "note": "its own Defense drop does not count for this hit",
+    "lumi": {
+     "name": "Kycrow",
+     "team_slot": 2,
+     "rating": 85,
+     "level": 1,
+     "stars": 0,
+     "nature": "Relaxed",
+     "shown": {
+      "atk": 96,
+      "def": 92,
+      "hp": 90,
+      "work": 62
+     },
+     "nature_marks": "HP up, Work down"
+    },
+    "read": "2026-12-28, 11:15 to 11:28 AM Pacific"
+   },
+   {
+    "direction": "taken",
+    "damage": 14585,
+    "crit": false,
+    "boss_level": 220,
+    "move": "Pilfer Rush",
+    "move_type": "Grass",
+    "power": 20,
+    "defense_drops": 0,
+    "weather": "Blizzard",
+    "field": null,
+    "level_changes": null,
+    "note": "its own Defense drop does not count for this hit",
+    "lumi": {
+     "name": "Kycrow",
+     "team_slot": 2,
+     "rating": 85,
+     "level": 1,
+     "stars": 0,
+     "nature": "Relaxed",
+     "shown": {
+      "atk": 96,
+      "def": 92,
+      "hp": 90,
+      "work": 62
+     },
+     "nature_marks": "HP up, Work down"
+    },
+    "read": "2026-12-28, 11:15 to 11:28 AM Pacific"
+   },
+   {
+    "direction": "taken",
+    "damage": 1586,
+    "crit": false,
+    "boss_level": 160,
+    "move": "Pilfer Rush",
+    "move_type": "Grass",
+    "power": 20,
+    "defense_drops": 0,
+    "weather": "Blizzard",
+    "field": null,
+    "level_changes": null,
+    "note": "its own Defense drop does not count for this hit",
+    "lumi": {
+     "name": "Glaivedrake",
+     "team_slot": 3,
+     "rating": 90,
+     "level": 1,
+     "stars": 0,
+     "nature": "Playful",
+     "shown": {
+      "atk": 104,
+      "def": 95,
+      "hp": 95,
+      "work": 66
+     },
+     "nature_marks": "ATK up, Work down"
+    },
+    "read": "2026-12-28, 11:15 to 11:28 AM Pacific"
+   },
+   {
+    "direction": "taken",
+    "damage": 9113,
+    "crit": false,
+    "boss_level": 220,
+    "move": "Pilfer Rush",
+    "move_type": "Grass",
+    "power": 20,
+    "defense_drops": 0,
+    "weather": "Blizzard",
+    "field": null,
+    "level_changes": null,
+    "note": "its own Defense drop does not count for this hit",
+    "lumi": {
+     "name": "Glaivedrake",
+     "team_slot": 3,
+     "rating": 90,
+     "level": 1,
+     "stars": 0,
+     "nature": "Playful",
+     "shown": {
+      "atk": 104,
+      "def": 95,
+      "hp": 95,
+      "work": 66
+     },
+     "nature_marks": "ATK up, Work down"
+    },
+    "read": "2026-12-28, 11:15 to 11:28 AM Pacific"
+   },
+   {
+    "direction": "taken",
+    "damage": 159,
+    "crit": false,
+    "boss_level": 100,
+    "move": "basic attack",
+    "move_type": "Grass",
+    "power": 11,
+    "defense_drops": 0,
+    "weather": "Blizzard",
+    "field": null,
+    "level_changes": "Lumi's Defense Level 1 lower",
+    "note": null,
+    "lumi": {
+     "name": "Rimedeer - Variant",
+     "team_slot": 1,
+     "rating": 86,
+     "level": 130,
+     "stars": 1,
+     "nature": "Relaxed",
+     "shown": {
+      "atk": 90,
+      "def": 95,
+      "hp": 96,
+      "work": 63
+     },
+     "nature_marks": "HP up, Work down"
+    },
+    "read": "2026-12-28, 11:15 to 11:28 AM Pacific"
+   },
+   {
+    "direction": "taken",
+    "damage": 238,
+    "crit": true,
+    "boss_level": 100,
+    "move": "basic attack",
+    "move_type": "Grass",
+    "power": 11,
+    "defense_drops": 0,
+    "weather": "Blizzard",
+    "field": null,
+    "level_changes": "Lumi's Defense Level 1 lower",
+    "note": null,
+    "lumi": {
+     "name": "Rimedeer - Variant",
+     "team_slot": 1,
+     "rating": 86,
+     "level": 130,
+     "stars": 1,
+     "nature": "Relaxed",
+     "shown": {
+      "atk": 90,
+      "def": 95,
+      "hp": 96,
+      "work": 63
+     },
+     "nature_marks": "HP up, Work down"
+    },
+    "read": "2026-12-28, 11:15 to 11:28 AM Pacific"
+   },
+   {
+    "direction": "taken",
+    "damage": 1191,
+    "crit": false,
+    "boss_level": 160,
+    "move": "basic attack",
+    "move_type": "Grass",
+    "power": 11,
+    "defense_drops": 0,
+    "weather": "Blizzard",
+    "field": null,
+    "level_changes": "Lumi's Defense Level 1 lower",
+    "note": null,
+    "lumi": {
+     "name": "Rimedeer - Variant",
+     "team_slot": 1,
+     "rating": 86,
+     "level": 130,
+     "stars": 1,
+     "nature": "Relaxed",
+     "shown": {
+      "atk": 90,
+      "def": 95,
+      "hp": 96,
+      "work": 63
+     },
+     "nature_marks": "HP up, Work down"
+    },
+    "read": "2026-12-28, 11:15 to 11:28 AM Pacific"
+   },
+   {
+    "direction": "taken",
+    "damage": 1389,
+    "crit": false,
+    "boss_level": 160,
+    "move": "basic attack",
+    "move_type": "Grass",
+    "power": 11,
+    "defense_drops": 0,
+    "weather": "Blizzard",
+    "field": null,
+    "level_changes": "Lumi's Defense Level 2 lower",
+    "note": null,
+    "lumi": {
+     "name": "Rimedeer - Variant",
+     "team_slot": 1,
+     "rating": 86,
+     "level": 130,
+     "stars": 1,
+     "nature": "Relaxed",
+     "shown": {
+      "atk": 90,
+      "def": 95,
+      "hp": 96,
+      "work": 63
+     },
+     "nature_marks": "HP up, Work down"
+    },
+    "read": "2026-12-28, 11:15 to 11:28 AM Pacific"
+   },
+   {
+    "direction": "taken",
+    "damage": 2084,
+    "crit": true,
+    "boss_level": 160,
+    "move": "basic attack",
+    "move_type": "Grass",
+    "power": 11,
+    "defense_drops": 0,
+    "weather": "Blizzard",
+    "field": null,
+    "level_changes": "Lumi's Defense Level 2 lower",
+    "note": null,
+    "lumi": {
+     "name": "Rimedeer - Variant",
+     "team_slot": 1,
+     "rating": 86,
+     "level": 130,
+     "stars": 1,
+     "nature": "Relaxed",
+     "shown": {
+      "atk": 90,
+      "def": 95,
+      "hp": 96,
+      "work": 63
+     },
+     "nature_marks": "HP up, Work down"
+    },
+    "read": "2026-12-28, 11:15 to 11:28 AM Pacific"
+   },
+   {
+    "direction": "taken",
+    "damage": 1588,
+    "crit": false,
+    "boss_level": 160,
+    "move": "basic attack",
+    "move_type": "Grass",
+    "power": 11,
+    "defense_drops": 0,
+    "weather": "Blizzard",
+    "field": null,
+    "level_changes": "Lumi's Defense Level 3 lower",
+    "note": null,
+    "lumi": {
+     "name": "Rimedeer - Variant",
+     "team_slot": 1,
+     "rating": 86,
+     "level": 130,
+     "stars": 1,
+     "nature": "Relaxed",
+     "shown": {
+      "atk": 90,
+      "def": 95,
+      "hp": 96,
+      "work": 63
+     },
+     "nature_marks": "HP up, Work down"
+    },
+    "read": "2026-12-28, 11:15 to 11:28 AM Pacific"
+   },
+   {
+    "direction": "taken",
+    "damage": 6841,
+    "crit": false,
+    "boss_level": 220,
+    "move": "basic attack",
+    "move_type": "Grass",
+    "power": 11,
+    "defense_drops": 0,
+    "weather": "Blizzard",
+    "field": null,
+    "level_changes": "Lumi's Defense Level 1 lower",
+    "note": null,
+    "lumi": {
+     "name": "Rimedeer - Variant",
+     "team_slot": 1,
+     "rating": 86,
+     "level": 130,
+     "stars": 1,
+     "nature": "Relaxed",
+     "shown": {
+      "atk": 90,
+      "def": 95,
+      "hp": 96,
+      "work": 63
+     },
+     "nature_marks": "HP up, Work down"
+    },
+    "read": "2026-12-28, 11:15 to 11:28 AM Pacific"
+   },
+   {
+    "direction": "taken",
+    "damage": 11972,
+    "crit": true,
+    "boss_level": 220,
+    "move": "basic attack",
+    "move_type": "Grass",
+    "power": 11,
+    "defense_drops": 0,
+    "weather": "Blizzard",
+    "field": null,
+    "level_changes": "Lumi's Defense Level 2 lower",
+    "note": null,
+    "lumi": {
+     "name": "Rimedeer - Variant",
+     "team_slot": 1,
+     "rating": 86,
+     "level": 130,
+     "stars": 1,
+     "nature": "Relaxed",
+     "shown": {
+      "atk": 90,
+      "def": 95,
+      "hp": 96,
+      "work": 63
+     },
+     "nature_marks": "HP up, Work down"
+    },
+    "read": "2026-12-28, 11:15 to 11:28 AM Pacific"
+   },
+   {
+    "direction": "taken",
+    "damage": 224,
+    "crit": false,
+    "boss_level": 100,
+    "move": "basic attack",
+    "move_type": "Grass",
+    "power": 11,
+    "defense_drops": 0,
+    "weather": "Blizzard",
+    "field": null,
+    "level_changes": "Lumi's Defense Level 1 lower",
+    "note": null,
+    "lumi": {
+     "name": "Kycrow",
+     "team_slot": 2,
+     "rating": 85,
+     "level": 1,
+     "stars": 0,
+     "nature": "Relaxed",
+     "shown": {
+      "atk": 96,
+      "def": 92,
+      "hp": 90,
+      "work": 62
+     },
+     "nature_marks": "HP up, Work down"
+    },
+    "read": "2026-12-28, 11:15 to 11:28 AM Pacific"
+   },
+   {
+    "direction": "taken",
+    "damage": 261,
+    "crit": false,
+    "boss_level": 100,
+    "move": "basic attack",
+    "move_type": "Grass",
+    "power": 11,
+    "defense_drops": 0,
+    "weather": "Blizzard",
+    "field": null,
+    "level_changes": "Lumi's Defense Level 2 lower",
+    "note": null,
+    "lumi": {
+     "name": "Kycrow",
+     "team_slot": 2,
+     "rating": 85,
+     "level": 1,
+     "stars": 0,
+     "nature": "Relaxed",
+     "shown": {
+      "atk": 96,
+      "def": 92,
+      "hp": 90,
+      "work": 62
+     },
+     "nature_marks": "HP up, Work down"
+    },
+    "read": "2026-12-28, 11:15 to 11:28 AM Pacific"
+   },
+   {
+    "direction": "taken",
+    "damage": 298,
+    "crit": false,
+    "boss_level": 100,
+    "move": "basic attack",
+    "move_type": "Grass",
+    "power": 11,
+    "defense_drops": 0,
+    "weather": "Blizzard",
+    "field": null,
+    "level_changes": "Lumi's Defense Level 3 lower",
+    "note": null,
+    "lumi": {
+     "name": "Kycrow",
+     "team_slot": 2,
+     "rating": 85,
+     "level": 1,
+     "stars": 0,
+     "nature": "Relaxed",
+     "shown": {
+      "atk": 96,
+      "def": 92,
+      "hp": 90,
+      "work": 62
+     },
+     "nature_marks": "HP up, Work down"
+    },
+    "read": "2026-12-28, 11:15 to 11:28 AM Pacific"
+   },
+   {
+    "direction": "taken",
+    "damage": 1676,
+    "crit": false,
+    "boss_level": 160,
+    "move": "basic attack",
+    "move_type": "Grass",
+    "power": 11,
+    "defense_drops": 0,
+    "weather": "Blizzard",
+    "field": null,
+    "level_changes": "Lumi's Defense Level 1 lower",
+    "note": null,
+    "lumi": {
+     "name": "Kycrow",
+     "team_slot": 2,
+     "rating": 85,
+     "level": 1,
+     "stars": 0,
+     "nature": "Relaxed",
+     "shown": {
+      "atk": 96,
+      "def": 92,
+      "hp": 90,
+      "work": 62
+     },
+     "nature_marks": "HP up, Work down"
+    },
+    "read": "2026-12-28, 11:15 to 11:28 AM Pacific"
+   },
+   {
+    "direction": "taken",
+    "damage": 1955,
+    "crit": false,
+    "boss_level": 160,
+    "move": "basic attack",
+    "move_type": "Grass",
+    "power": 11,
+    "defense_drops": 0,
+    "weather": "Blizzard",
+    "field": null,
+    "level_changes": "Lumi's Defense Level 2 lower",
+    "note": null,
+    "lumi": {
+     "name": "Kycrow",
+     "team_slot": 2,
+     "rating": 85,
+     "level": 1,
+     "stars": 0,
+     "nature": "Relaxed",
+     "shown": {
+      "atk": 96,
+      "def": 92,
+      "hp": 90,
+      "work": 62
+     },
+     "nature_marks": "HP up, Work down"
+    },
+    "read": "2026-12-28, 11:15 to 11:28 AM Pacific"
+   },
+   {
+    "direction": "taken",
+    "damage": 9626,
+    "crit": false,
+    "boss_level": 220,
+    "move": "basic attack",
+    "move_type": "Grass",
+    "power": 11,
+    "defense_drops": 0,
+    "weather": "Blizzard",
+    "field": null,
+    "level_changes": "Lumi's Defense Level 1 lower",
+    "note": null,
+    "lumi": {
+     "name": "Kycrow",
+     "team_slot": 2,
+     "rating": 85,
+     "level": 1,
+     "stars": 0,
+     "nature": "Relaxed",
+     "shown": {
+      "atk": 96,
+      "def": 92,
+      "hp": 90,
+      "work": 62
+     },
+     "nature_marks": "HP up, Work down"
+    },
+    "read": "2026-12-28, 11:15 to 11:28 AM Pacific"
+   },
+   {
+    "direction": "taken",
+    "damage": 14440,
+    "crit": true,
+    "boss_level": 220,
+    "move": "basic attack",
+    "move_type": "Grass",
+    "power": 11,
+    "defense_drops": 0,
+    "weather": "Blizzard",
+    "field": null,
+    "level_changes": "Lumi's Defense Level 1 lower",
+    "note": null,
+    "lumi": {
+     "name": "Kycrow",
+     "team_slot": 2,
+     "rating": 85,
+     "level": 1,
+     "stars": 0,
+     "nature": "Relaxed",
+     "shown": {
+      "atk": 96,
+      "def": 92,
+      "hp": 90,
+      "work": 62
+     },
+     "nature_marks": "HP up, Work down"
+    },
+    "read": "2026-12-28, 11:15 to 11:28 AM Pacific"
+   },
+   {
+    "direction": "taken",
+    "damage": 1047,
+    "crit": false,
+    "boss_level": 160,
+    "move": "basic attack",
+    "move_type": "Grass",
+    "power": 11,
+    "defense_drops": 0,
+    "weather": "Blizzard",
+    "field": null,
+    "level_changes": "Lumi's Defense Level 1 lower",
+    "note": null,
+    "lumi": {
+     "name": "Glaivedrake",
+     "team_slot": 3,
+     "rating": 90,
+     "level": 1,
+     "stars": 0,
+     "nature": "Playful",
+     "shown": {
+      "atk": 104,
+      "def": 95,
+      "hp": 95,
+      "work": 66
+     },
+     "nature_marks": "ATK up, Work down"
+    },
+    "read": "2026-12-28, 11:15 to 11:28 AM Pacific"
+   },
+   {
+    "direction": "taken",
+    "damage": 1222,
+    "crit": false,
+    "boss_level": 160,
+    "move": "basic attack",
+    "move_type": "Grass",
+    "power": 11,
+    "defense_drops": 0,
+    "weather": "Blizzard",
+    "field": null,
+    "level_changes": "Lumi's Defense Level 2 lower",
+    "note": null,
+    "lumi": {
+     "name": "Glaivedrake",
+     "team_slot": 3,
+     "rating": 90,
+     "level": 1,
+     "stars": 0,
+     "nature": "Playful",
+     "shown": {
+      "atk": 104,
+      "def": 95,
+      "hp": 95,
+      "work": 66
+     },
+     "nature_marks": "ATK up, Work down"
+    },
+    "read": "2026-12-28, 11:15 to 11:28 AM Pacific"
+   },
+   {
+    "direction": "taken",
+    "damage": 6015,
+    "crit": false,
+    "boss_level": 220,
+    "move": "basic attack",
+    "move_type": "Grass",
+    "power": 11,
+    "defense_drops": 0,
+    "weather": "Blizzard",
+    "field": null,
+    "level_changes": "Lumi's Defense Level 1 lower",
+    "note": null,
+    "lumi": {
+     "name": "Glaivedrake",
+     "team_slot": 3,
+     "rating": 90,
+     "level": 1,
+     "stars": 0,
+     "nature": "Playful",
+     "shown": {
+      "atk": 104,
+      "def": 95,
+      "hp": 95,
+      "work": 66
+     },
+     "nature_marks": "ATK up, Work down"
+    },
+    "read": "2026-12-28, 11:15 to 11:28 AM Pacific"
+   },
+   {
+    "direction": "taken",
+    "damage": 9023,
+    "crit": true,
+    "boss_level": 220,
+    "move": "basic attack",
+    "move_type": "Grass",
+    "power": 11,
+    "defense_drops": 0,
+    "weather": "Blizzard",
+    "field": null,
+    "level_changes": "Lumi's Defense Level 1 lower",
+    "note": null,
+    "lumi": {
+     "name": "Glaivedrake",
+     "team_slot": 3,
+     "rating": 90,
+     "level": 1,
+     "stars": 0,
+     "nature": "Playful",
+     "shown": {
+      "atk": 104,
+      "def": 95,
+      "hp": 95,
+      "work": 66
+     },
+     "nature_marks": "ATK up, Work down"
+    },
+    "read": "2026-12-28, 11:15 to 11:28 AM Pacific"
+   },
+   {
+    "direction": "taken",
+    "damage": 2526,
+    "crit": false,
+    "boss_level": 160,
+    "move": "Pilfer Rush",
+    "move_type": "Grass",
+    "power": 20,
+    "defense_drops": 0,
+    "weather": "Blizzard",
+    "field": null,
+    "level_changes": "Lumi's Defense Level 2 lower",
+    "note": null,
+    "lumi": {
+     "name": "Rimedeer - Variant",
+     "team_slot": 1,
+     "rating": 86,
+     "level": 130,
+     "stars": 1,
+     "nature": "Relaxed",
+     "shown": {
+      "atk": 90,
+      "def": 95,
+      "hp": 96,
+      "work": 63
+     },
+     "nature_marks": "HP up, Work down"
+    },
+    "read": "2026-12-28, 11:15 to 11:28 AM Pacific"
+   },
+   {
+    "direction": "taken",
+    "damage": 18658,
+    "crit": true,
+    "boss_level": 220,
+    "move": "Pilfer Rush",
+    "move_type": "Grass",
+    "power": 20,
+    "defense_drops": 0,
+    "weather": "Blizzard",
+    "field": null,
+    "level_changes": "Lumi's Defense Level 1 lower",
+    "note": null,
+    "lumi": {
+     "name": "Rimedeer - Variant",
+     "team_slot": 1,
+     "rating": 86,
+     "level": 130,
+     "stars": 1,
+     "nature": "Relaxed",
+     "shown": {
+      "atk": 90,
+      "def": 95,
+      "hp": 96,
+      "work": 63
+     },
+     "nature_marks": "HP up, Work down"
+    },
+    "read": "2026-12-28, 11:15 to 11:28 AM Pacific"
+   },
+   {
+    "direction": "taken",
+    "damage": 407,
+    "crit": false,
+    "boss_level": 100,
+    "move": "Pilfer Rush",
+    "move_type": "Grass",
+    "power": 20,
+    "defense_drops": 0,
+    "weather": "Blizzard",
+    "field": null,
+    "level_changes": "Lumi's Defense Level 1 lower",
+    "note": null,
+    "lumi": {
+     "name": "Kycrow",
+     "team_slot": 2,
+     "rating": 85,
+     "level": 1,
+     "stars": 0,
+     "nature": "Relaxed",
+     "shown": {
+      "atk": 96,
+      "def": 92,
+      "hp": 90,
+      "work": 62
+     },
+     "nature_marks": "HP up, Work down"
+    },
+    "read": "2026-12-28, 11:15 to 11:28 AM Pacific"
+   },
+   {
+    "direction": "taken",
+    "damage": 474,
+    "crit": false,
+    "boss_level": 100,
+    "move": "Pilfer Rush",
+    "move_type": "Grass",
+    "power": 20,
+    "defense_drops": 0,
+    "weather": "Blizzard",
+    "field": null,
+    "level_changes": "Lumi's Defense Level 2 lower",
+    "note": null,
+    "lumi": {
+     "name": "Kycrow",
+     "team_slot": 2,
+     "rating": 85,
+     "level": 1,
+     "stars": 0,
+     "nature": "Relaxed",
+     "shown": {
+      "atk": 96,
+      "def": 92,
+      "hp": 90,
+      "work": 62
+     },
+     "nature_marks": "HP up, Work down"
+    },
+    "read": "2026-12-28, 11:15 to 11:28 AM Pacific"
+   },
+   {
+    "direction": "taken",
+    "damage": 3047,
+    "crit": false,
+    "boss_level": 160,
+    "move": "Pilfer Rush",
+    "move_type": "Grass",
+    "power": 20,
+    "defense_drops": 0,
+    "weather": "Blizzard",
+    "field": null,
+    "level_changes": "Lumi's Defense Level 1 lower",
+    "note": null,
+    "lumi": {
+     "name": "Kycrow",
+     "team_slot": 2,
+     "rating": 85,
+     "level": 1,
+     "stars": 0,
+     "nature": "Relaxed",
+     "shown": {
+      "atk": 96,
+      "def": 92,
+      "hp": 90,
+      "work": 62
+     },
+     "nature_marks": "HP up, Work down"
+    },
+    "read": "2026-12-28, 11:15 to 11:28 AM Pacific"
+   },
+   {
+    "direction": "taken",
+    "damage": 10937,
+    "crit": false,
+    "boss_level": 220,
+    "move": "Pilfer Rush",
+    "move_type": "Grass",
+    "power": 20,
+    "defense_drops": 0,
+    "weather": "Blizzard",
+    "field": null,
+    "level_changes": "Lumi's Defense Level 1 lower",
+    "note": null,
+    "lumi": {
+     "name": "Glaivedrake",
+     "team_slot": 3,
+     "rating": 90,
+     "level": 1,
+     "stars": 0,
+     "nature": "Playful",
+     "shown": {
+      "atk": 104,
+      "def": 95,
+      "hp": 95,
+      "work": 66
+     },
+     "nature_marks": "ATK up, Work down"
+    },
+    "read": "2026-12-28, 11:15 to 11:28 AM Pacific"
+   }
+  ],
+  "cabinet": {
+   "read_at": "2026-12-28 11:30 Pacific",
+   "flicker_cabinet": {
+    "atk": 7753,
+    "def": 8379,
+    "hp": 75826,
+    "dmg_dealt_boost_pct": 9.24,
+    "dmg_taken_reduction_pct": 3.74,
+    "season_bonus_pct": 1000,
+    "owned": 58
+   },
+   "season_level": {
+    "level": 313,
+    "atk": 3777,
+    "def": 3771,
+    "hp": 37825
+   }
+  },
+  "picture": null,
+  "source_screen": "Star Wish > Operation Gifts > Boss Challenge",
+  "read_on": "2026-12-28",
+  "score_rule_seen": "(damage - boss healing) / 10 at +0%. Hard: (336,339 - 172,522) / 10 = 16,381. League: (93,740 - 10,000) / 10 = 8,374. Starter: 578,186 - 60,000 would give 51,818, but the game showed 50,002; the boss was defeated there. The boss heals on each basic attack for every stack of Leeched on the Lumi: 1,250 on Starter, 2,500 on Hard, 500 on League.",
+  "rotation": "Next in the Boss List: Lupilfer - Stats, in 1d 20h, then a boss not named yet.",
+  "damage_rule": "Takes damage as if its Defense were 4 times that of the other bosses (floor of 400 x growth instead of 100 x growth), like Lupilfer. Nothing comes off the star bonus: (1 + star bonus), unlike Lupilfer. Deals damage with constant 150 and (1 - 0.1 per star of the Lumi hit). Fits all 8 hits dealt and 34 taken without a crit, and the 15 crits at x1.5, 3 Lumis, levels 100/160/220. The game shows no text for this.",
+  "skill_order_seen": "Used only Pilfer Rush in three fights, each time its SP reached 6 (about 0:54, 0:46, 0:38, 0:30, 0:22, 0:14, 0:06). Dancing Flames was never used, so there is no hit for it."
  }
 ]
