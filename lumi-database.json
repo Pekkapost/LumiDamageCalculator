@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24 (after the update)",
+ "updated": "2026-12-28",
  "skills_file": "skill-database.json",
  "priority": "Only the in-game Gallery, the user's own Lumis and values the user gave. No fan site data.",
  "notes": [
@@ -1426,7 +1426,7 @@
     "work": 63,
     "gallery": {
      "section": "Rare S2 (Variant)",
-     "number": "10"
+     "number": "11"
     },
     "source": "in-game Gallery",
     "rarity_source": "in-game Gallery section",
@@ -3736,7 +3736,7 @@
     "work": 64,
     "gallery": {
      "section": "Rare S2 (Variant)",
-     "number": "7"
+     "number": "8"
     },
     "source": "in-game Gallery",
     "rarity_source": "in-game Gallery section",
@@ -6332,7 +6332,7 @@
     "work": null,
     "gallery": {
      "section": "Rare S2 (Variant)",
-     "number": "12"
+     "number": "13"
     },
     "source": "types and image from the game, name confirmed by user, rest to be filled in by user",
     "rarity_source": "in-game Gallery section",
@@ -9136,6 +9136,83 @@
     "evolves": false
    }
   },
+  "gingerbread-man-variant": {
+   "image": null,
+   "name": "Gingerbread Man - Variant",
+   "types": [
+    "Normal"
+   ],
+   "region": "Event",
+   "collab": null,
+   "event": "Star Wish Festival",
+   "base_stats": {
+    "rating": 83,
+    "atk": 85,
+    "def": 96,
+    "hp": 90,
+    "work": 61
+   },
+   "basic_attack": {
+    "type": "Normal",
+    "atk_regen": 0.7,
+    "power": 10,
+    "atk_interval": 1
+   },
+   "trait": {
+    "name": "Revenge - Variant",
+    "description": "User takes 200% more DMG. When defeated, applies Revenge to target enemy Lumi."
+   },
+   "exclusive_skill": {
+    "name": "Gingerbread Charge",
+    "sp_cost": "2 SP",
+    "type": "Normal",
+    "power": 30,
+    "skill_id": "gingerbread-charge"
+   },
+   "learnable_skills": [
+    {
+     "name": "Earth Spike",
+     "skill_id": "earth-spike"
+    },
+    {
+     "name": "Double-Edge",
+     "skill_id": "double-edge"
+    },
+    {
+     "name": "Broomwind",
+     "skill_id": "broomwind"
+    },
+    {
+     "name": "Earth Retreat",
+     "skill_id": "earth-retreat"
+    },
+    {
+     "name": "Sacrifice",
+     "skill_id": "sacrifice"
+    },
+    {
+     "name": "Vengeance",
+     "skill_id": "vengeance"
+    }
+   ],
+   "extra": {
+    "work": 61,
+    "gallery": null,
+    "gallery_note": "not listed in Gallery > Operation Gifts or Gallery > Rare > Events (current edition), 2026-12-28",
+    "source": "in-game preview opened from Fruflare's Bonus list, 2026-12-28; not owned by the user",
+    "picture_note": "no picture: CA original not downloaded by the game yet",
+    "rarity_source": "its name",
+    "region_source": "Star Wish Festival badge on its card",
+    "stats_source": "in-game preview opened from Fruflare's Bonus list, 2026-12-28",
+    "festival_note": "Screen shows ATK 90: \"During Star Wish Festival: ATK +5\". Stored without the +5."
+   },
+   "rarity": "Variant",
+   "evolution": {
+    "evolves_from": null,
+    "evolves_to": [],
+    "source": "not shown in the game screens read"
+   }
+  },
   "gingerbread-men": {
    "image": "missing-art-2026-12-24/lumis/gingerbread-men_142201.png",
    "name": "Gingerbread Men",
@@ -9217,6 +9294,83 @@
      "Gingerbread Mob"
     ],
     "source": "in-game Gallery, 2026-12-24 after the update"
+   }
+  },
+  "gingerbread-men-variant": {
+   "image": null,
+   "name": "Gingerbread Men - Variant",
+   "types": [
+    "Normal"
+   ],
+   "region": "Event",
+   "collab": null,
+   "event": "Star Wish Festival",
+   "base_stats": {
+    "rating": 86,
+    "atk": 90,
+    "def": 96,
+    "hp": 95,
+    "work": 63
+   },
+   "basic_attack": {
+    "type": "Normal",
+    "atk_regen": 0.7,
+    "power": 10,
+    "atk_interval": 1
+   },
+   "trait": {
+    "name": "Revenge - Variant",
+    "description": "User takes 200% more DMG. When defeated, applies Revenge to target enemy Lumi, then summons Gingerbread Man - Variant."
+   },
+   "exclusive_skill": {
+    "name": "Sweet Smash",
+    "sp_cost": "3 SP",
+    "type": "Normal",
+    "power": 45,
+    "skill_id": "sweet-smash"
+   },
+   "learnable_skills": [
+    {
+     "name": "Earth Spike",
+     "skill_id": "earth-spike"
+    },
+    {
+     "name": "Double-Edge",
+     "skill_id": "double-edge"
+    },
+    {
+     "name": "Broomwind",
+     "skill_id": "broomwind"
+    },
+    {
+     "name": "Earth Retreat",
+     "skill_id": "earth-retreat"
+    },
+    {
+     "name": "Sacrifice",
+     "skill_id": "sacrifice"
+    },
+    {
+     "name": "Vengeance",
+     "skill_id": "vengeance"
+    }
+   ],
+   "extra": {
+    "work": 63,
+    "gallery": null,
+    "gallery_note": "not listed in Gallery > Operation Gifts or Gallery > Rare > Events (current edition), 2026-12-28",
+    "source": "in-game preview opened from Fruflare's Bonus list, 2026-12-28; not owned by the user",
+    "picture_note": "no picture: CA original not downloaded by the game yet",
+    "rarity_source": "its name",
+    "region_source": "Star Wish Festival badge on its card",
+    "stats_source": "in-game preview opened from Fruflare's Bonus list, 2026-12-28",
+    "festival_note": "Screen shows ATK 95: \"During Star Wish Festival: ATK +5\". Stored without the +5."
+   },
+   "rarity": "Variant",
+   "evolution": {
+    "evolves_from": null,
+    "evolves_to": [],
+    "source": "not shown in the game screens read"
    }
   },
   "gingerbread-mob": {
@@ -23425,7 +23579,7 @@
     "work": 62,
     "gallery": {
      "section": "Rare S2 (Variant)",
-     "number": "9"
+     "number": "10"
     },
     "source": "in-game Gallery",
     "rarity_source": "in-game Gallery section",
@@ -23975,7 +24129,7 @@
     "work": 63,
     "gallery": {
      "section": "Rare S2 (Variant)",
-     "number": "11"
+     "number": "12"
     },
     "source": "types and image from the game, name confirmed by user, rest to be filled in by user",
     "rarity_source": "in-game Gallery section",
@@ -24209,7 +24363,7 @@
     "work": 63,
     "gallery": {
      "section": "Rare S2 (Variant)",
-     "number": "8"
+     "number": "9"
     },
     "source": "in-game Gallery",
     "rarity_source": "in-game Gallery section",
@@ -25230,7 +25384,7 @@
    }
   },
   "sythbat-variant": {
-   "image": "lumi-gallery-data/images/events_unconfirmed/Sythbat_Variant_142504.png",
+   "image": "sythbat-variant-CA_142504.png",
    "name": "Sythbat - Variant",
    "types": [
     "Dark",
@@ -25291,14 +25445,17 @@
    ],
    "extra": {
     "work": 65,
-    "gallery": null,
-    "source": "name shown in the game's Lumi name search, not owned by the user; the rest is not recorded",
-    "picture_note": "head and shoulders; name confirmed by the user",
-    "rarity_source": "its name",
-    "region_source": "S2 badge on its card in the game, 2026-12-24",
-    "stats_source": "in-game preview opened from Screamhog's Boss Challenge bonus list, 2026-12-24 after the update",
+    "gallery": {
+     "section": "Rare S2 (Variant)",
+     "number": "7"
+    },
+    "source": "in-game Lumi info and skill screens, owned by the user, 2026-12-28",
+    "picture_note": "256 x 256 original CA_142504 from the game files; matches the Gallery silhouette",
+    "rarity_source": "in-game Gallery section",
+    "region_source": "in-game Gallery section and S2 badge on its card",
+    "stats_source": "in-game info screen of the owned Lumi, 2026-12-28 (ATK 105/105, DEF 96/96, HP 90/90, Work 65/65)",
     "obtained_from": "Season Pass",
-    "obtained_from_source": "the user"
+    "obtained_from_source": "in-game Gallery, 2026-12-28 (Sources: Pass); the user"
    },
    "rarity": "Variant",
    "evolution": {
@@ -26572,7 +26729,7 @@
     "work": null,
     "gallery": {
      "section": "Rare S2 (Variant)",
-     "number": "13"
+     "number": "14"
     },
     "source": "types and image from the game, name confirmed by user, rest to be filled in by user",
     "rarity_source": "in-game Gallery section",

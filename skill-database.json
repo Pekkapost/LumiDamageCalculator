@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24 (after the update)",
+ "updated": "2026-12-28",
  "notes": [
   "null means not recorded yet.",
   "Read from the in-game Gallery, the user's own Lumis, or given by the user. No fan site data.",
@@ -778,7 +778,9 @@
     "Florazard",
     "Geozard",
     "Gingerbread Man",
+    "Gingerbread Man - Variant",
     "Gingerbread Men",
+    "Gingerbread Men - Variant",
     "Gingerbread Mob",
     "Gingerbread Mob - Variant",
     "Hexfox",
@@ -1653,7 +1655,9 @@
     "Florazard",
     "Geozard",
     "Gingerbread Man",
+    "Gingerbread Man - Variant",
     "Gingerbread Men",
+    "Gingerbread Men - Variant",
     "Gingerbread Mob",
     "Gingerbread Mob - Variant",
     "Kiddie Peach",
@@ -1953,7 +1957,9 @@
     "Geozard",
     "Gergnaw",
     "Gingerbread Man",
+    "Gingerbread Man - Variant",
     "Gingerbread Men",
+    "Gingerbread Men - Variant",
     "Gingerbread Mob",
     "Gingerbread Mob - Variant",
     "Ironhorn",
@@ -1992,7 +1998,9 @@
     "Cow Sharkitty",
     "Crowrax",
     "Gingerbread Man",
+    "Gingerbread Man - Variant",
     "Gingerbread Men",
+    "Gingerbread Men - Variant",
     "Gingerbread Mob",
     "Gingerbread Mob - Variant",
     "Gray Sharkitty",
@@ -3068,7 +3076,8 @@
    "deals_damage": true,
    "learned_by": [],
    "exclusive_to": [
-    "Gingerbread Man"
+    "Gingerbread Man",
+    "Gingerbread Man - Variant"
    ],
    "source": "in-game preview opened from the Boss Challenge bonus list, 2026-12-24 (game v2.0.0)",
    "icon": "missing-art-2026-12-24/skill-icons/gingerbread-charge.png"
@@ -5562,7 +5571,9 @@
     "Dancyduck - Variant",
     "Fistune",
     "Gingerbread Man",
+    "Gingerbread Man - Variant",
     "Gingerbread Men",
+    "Gingerbread Men - Variant",
     "Gingerbread Mob",
     "Gingerbread Mob - Variant",
     "Hexdeer",
@@ -6790,7 +6801,8 @@
    "deals_damage": true,
    "learned_by": [],
    "exclusive_to": [
-    "Gingerbread Men"
+    "Gingerbread Men",
+    "Gingerbread Men - Variant"
    ],
    "source": "in-game preview opened from the Boss Challenge bonus list, 2026-12-24 (game v2.0.0)",
    "icon": "missing-art-2026-12-24/skill-icons/sweet-smash.png"
@@ -7532,7 +7544,9 @@
     "Florazard",
     "Geozard",
     "Gingerbread Man",
+    "Gingerbread Man - Variant",
     "Gingerbread Men",
+    "Gingerbread Men - Variant",
     "Gingerbread Mob",
     "Gingerbread Mob - Variant",
     "Gray Sharkitty",

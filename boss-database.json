@@ -4084,7 +4084,13 @@
   "score_bonus": {
    "lumis": [
     {
-     "name": "Gingerbread Mob",
+     "name": "Gifrrel",
+     "bonus": null,
+     "condition": "pictured in the Bonus window; the game shows the size only on owned Lumis, and the user owns none",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Reinhorn - Variant",
      "bonus": "+50%",
      "condition": "badge shown on the Lumi in the team screen",
      "in_lumi_database": true
@@ -4096,49 +4102,25 @@
      "in_lumi_database": true
     },
     {
+     "name": "Gingerbread Men - Variant",
+     "bonus": null,
+     "condition": "pictured in the Bonus window; the game shows the size only on owned Lumis, and the user owns none",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Gingerbread Man - Variant",
+     "bonus": null,
+     "condition": "pictured in the Bonus window; the game shows the size only on owned Lumis, and the user owns none",
+     "in_lumi_database": true
+    },
+    {
      "name": "Reinhorn",
      "bonus": "+50%",
      "condition": "badge shown on the Lumi in the team screen",
      "in_lumi_database": true
     },
     {
-     "name": "Reinhorn - Variant",
-     "bonus": "+50%",
-     "condition": "badge shown on the Lumi in the team screen",
-     "in_lumi_database": true
-    },
-    {
-     "name": "Gingerbread Men",
-     "bonus": "+50%",
-     "condition": "badge shown on the Lumi in the team screen",
-     "in_lumi_database": true
-    },
-    {
-     "name": "Snowbun",
-     "bonus": "+20%",
-     "condition": "badge shown on the Lumi in the team screen",
-     "in_lumi_database": true
-    },
-    {
      "name": "Pinehorn",
-     "bonus": "+20%",
-     "condition": "badge shown on the Lumi in the team screen",
-     "in_lumi_database": true
-    },
-    {
-     "name": "Pinehawk",
-     "bonus": "+20%",
-     "condition": "badge shown on the Lumi in the team screen",
-     "in_lumi_database": true
-    },
-    {
-     "name": "Giftrab",
-     "bonus": "+20%",
-     "condition": "badge shown on the Lumi in the team screen",
-     "in_lumi_database": true
-    },
-    {
-     "name": "Socklette",
      "bonus": "+20%",
      "condition": "badge shown on the Lumi in the team screen",
      "in_lumi_database": true
@@ -4150,22 +4132,53 @@
      "in_lumi_database": true
     },
     {
-     "name": "Gifrrel",
-     "bonus": null,
-     "condition": "pictured in the Bonus window; no badge read on 2026-12-28",
+     "name": "Gingerbread Mob",
+     "bonus": "+50%",
+     "condition": "badge shown on the Lumi in the team screen",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Gingerbread Men",
+     "bonus": "+50%",
+     "condition": "badge shown on the Lumi in the team screen",
      "in_lumi_database": true
     },
     {
      "name": "Gingerbread Man",
      "bonus": null,
-     "condition": "pictured in the Bonus window; no badge read on 2026-12-28",
+     "condition": "pictured in the Bonus window; the game shows the size only on owned Lumis, and the user owns none",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Pinehawk",
+     "bonus": "+20%",
+     "condition": "badge shown on the Lumi in the team screen",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Socklette",
+     "bonus": "+20%",
+     "condition": "badge shown on the Lumi in the team screen",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Giftrab",
+     "bonus": "+20%",
+     "condition": "badge shown on the Lumi in the team screen",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Snowbun",
+     "bonus": "+20%",
+     "condition": "badge shown on the Lumi in the team screen",
      "in_lumi_database": true
     }
    ],
-   "group_rule": "The Bonus window shows 15 pictures: these 13 and two more that look like variants of Gingerbread Men and Gingerbread Man (names and bonuses not read).",
+   "group_rule": "The Bonus window shows these 15 Lumis, in this order. It gives no sizes.",
    "raises": "score",
    "wording": "Deploy the following Lumi for bonus score.",
-   "ends": "tally in 1d 20h, event ends in 13d 20h, read 2026-12-28 about 11:30 AM Pacific"
+   "ends": "tally in 1d 20h, event ends in 13d 20h, read 2026-12-28 about 11:30 AM Pacific",
+   "read": "2026-12-28, about 12:17 to 12:25 PM Pacific"
   },
   "test_hits": [
    {
