@@ -101,7 +101,7 @@ const fresh=f=>({...BLANK,f,s:f.s,q:f.q,ty:f.ty,H:f.H,hp:f.H,fia:f.fia,otter:f.o
 const side=(L,mine,fk)=>{const m=L.map(fresh);return {m,at:0,sp:3,next:0,sw:0,mine,typ:{},train:0,types:new Set(L.flatMap(x=>x.ty)).size,fu:0,fc:1,ring:0,fk:mine?fk:'',turn:0,up:1}};
 // TAP: seconds between your switch and your next tap. A skill stops the clock, so it costs nothing. LAG: seconds you need to see that a new enemy has come in, or that your own Lumi is gone or a Shield is up, and to tap
 let LAG=0;const lagged=(x,f)=>{const was=LAG;LAG=x;try{return f()}finally{LAG=was}},TAP=.5,ready=g=>Math.max(g.since+LAG,g.busy);
-const start=(A,B,fk)=>{const g={t:0,since:-99,busy:0,W:'',F:'',z:[side(A,true,fk),side(B,false)],log:null,over:0,ent:[],ans:FOE.look};enter(g,0,0,1);enter(g,1,0,1);g.z[0].next=A[0].iv;g.z[1].next=B[0].iv*1.5;return g};
+const start=(A,B,fk)=>{const g={t:0,since:-99,busy:0,W:'',F:'',z:[side(A,true,fk),side(B,false)],log:null,over:0,ent:[],prs:0,un:{},ans:FOE.look};enter(g,0,0,1);enter(g,1,0,1);g.z[0].next=A[0].iv;g.z[1].next=B[0].iv*1.5;return g};
 const copy=g=>({...g,log:null,pick:null,go:null,z:g.z.map(z=>({...z,typ:{...z.typ},m:z.m.map(u=>({...u,n1:{...u.n1},n2:{...u.n2}}))}))});
 
 const wx=(g,t)=>(g.W&&WX[g.W].includes(t)?1.2:1)*(g.F&&FL[g.F].includes(t)?1.2:1);
@@ -145,7 +145,7 @@ const flick=(g,z,n)=>{const full=z.mine?30:FOE.charge;z.ring+=n;while(z.ring>=fu
 const say=(g,i,kind,u,x)=>{if(g.log)g.log.push({t:g.t,i,kind,s:u.s,...x})};
 const front=(g,i)=>g.z[i].m[g.z[i].at];
 // v comes in for side i
-const enter=(g,i,j,first,why='')=>{const z=g.z[i],y=g.z[1-i];z.at=j;g.ent=[...g.ent,[i,j,g.t]];const u=z.m[j],v=y.m[y.at];u.ent++;u.own=0;u.tin=g.t;if(!first&&(i||why==='sent off'||why==='faint'))g.since=g.t;Object.assign(u,{ns:0,nb:0,nbs:0,hs:0,wg:0,alt:0,str:0,once:0,sh:0,ins:0,ex:0,chg:0,pol:0,n1:{}});z.next=g.t+u.f.iv/2;
+const enter=(g,i,j,first,why='')=>{const z=g.z[i],y=g.z[1-i];z.at=j;g.ent=[...g.ent,[i,j,g.t]];const u=z.m[j],v=y.m[y.at];u.ent++;u.own=0;if(!i){g.prs=!first&&why!=='faint';g.un={}}u.tin=g.t;if(!first&&(i||why==='sent off'||why==='faint'))g.since=g.t;Object.assign(u,{ns:0,nb:0,nbs:0,hs:0,wg:0,alt:0,str:0,once:0,sh:0,ins:0,ex:0,chg:0,pol:0,n1:{}});z.next=g.t+u.f.iv/2;
  if(z.nxt){for(const k in z.nxt)u[k]=k==='a'||k==='d'?lim(u[k]+z.nxt[k]):cap(u[k]+z.nxt[k]);z.nxt=null}
  say(g,i,first?'start':'enter',u,{why});const q=u.q;if(ENTRY[q]){g.W=ENTRY[q][0]||g.W;g.F=ENTRY[q][1]||g.F}
  if(/^(gray|orange|koi)-sharkitty$/.test(q))u.cat=4;if(q==='lunalarc'){z.sp=Math.min(10,z.sp+1);y.sp=Math.max(0,y.sp-1)}if(q==='socklette')u.sw=cap(u.sw+.5),wetten(u,.5);
@@ -262,15 +262,22 @@ const policy=(g,o)=>{for(let n=0;n<5&&!g.over&&ready(g)<=g.t+1e-6;n++){const z=g
 // ---- how the enemy plays, as read from fights. Each rule is its own entry, so new ones and exceptions are easy to add ----
 const FOE={
  // seen: it uses the cheapest skill it can pay for, at once, and never saves
- pick(g){const u=front(g,1),v=front(g,0);let best=null,b=1e9;for(const k of u.f.k){if(k.low&&share(u)>=.5||k.id==='fall-asleep'&&share(u)>.6||!k.p&&k.heal&&share(u)>.8||k.hc&&share(u)<=k.hc+.1||!can(g,1,u,k))continue;const c=cost(g,1,u,k)-dmg(g,1,u,v,k)*1e-9;if(c<b){b=c;best=k}}return best},
- // rules read from 31 recorded fights. It looks at types only, never at damage, a moment after either side has a new Lumi in front. It leaves:
- // 1. when your basic attack is strong against it, for one that hits yours at least as hard
+ pick(g){const u=front(g,1),v=front(g,0);let best=null,b=1e9;for(const k of u.f.k){if(FOE.saves(u,k)||k.low&&share(u)>=.5||k.id==='fall-asleep'&&share(u)>.6||!k.p&&k.heal&&share(u)>.8||k.hc&&share(u)<=k.hc+.1||!can(g,1,u,k))continue;const c=cost(g,1,u,k)-dmg(g,1,u,v,k)*1e-9;if(c<b){b=c;best=k}}return best},
+ // Rimedeer: Frostspike first, then its learned Ice Shard every time (9 of 9)
+ saves:(u,k)=>u.s==='rimedeer'&&u.f.k.some(x=>x.id==='ice-shard')&&k.id!==(u.n2.frostspike?'ice-shard':'frostspike'),
+ // rules read from 36 recorded fights. It looks at types only, never at damage, a moment after either side has a new Lumi in front. It leaves:
+ // 1. when your basic attack is strong against it, for one that hits yours at least as hard. Fully only against a Lumi you switched in. Against your lead, or one that came in after a faint, it does so
+ //    in 35% of the fights that decide the odds and never in the plan
  // 2. when it came in by its own swap and doesn't resist your basic attack, for one that is strong against yours
  // 3. the same for any other enemy, but only for one that also resists your basic attack
- // The hardest hitter comes in. Equally strong ones: team order in the plan, random in the fights that decide the odds
+ // The hardest hitter comes in, but by rule 1 any living one in 10% of those fights. Equally strong ones: team order in the plan, random in the fights that decide the odds
  answer(g){const v=front(g,0),u=front(g,1),m=g.z[1].m,L=alive(g,1);if(!L.length||FOE.calm(u.s))return -1;const hit=k=>strong(m[k],v),tk=x=>ef(v.f.at,x),now=strong(u,v),own=tk(u),C=now<1.5?L.filter(k=>hit(k)>1.5):[];
-  if(!(own>1.5&&L.some(k=>hit(k)>=now&&!(tk(m[k])>1.5&&hit(k)<=now))||own>.9&&(u.own&&C.length||g.t>=1&&C.some(k=>tk(m[k])<.7))||g.t<1&&C.length&&dice&&dice()<FOE.early))return -1;
-  const top=Math.max(...L.map(hit)),T=L.filter(k=>hit(k)>top-.01);return T[dice&&T.length>1?Math.floor(dice()*T.length):0]},
+  const one=own>1.5&&L.some(k=>hit(k)>=now)&&FOE.pressed(g);
+  if(!(one||own>.9&&(u.own&&C.length||g.t>=1&&C.some(k=>tk(m[k])<.7))||g.t<1&&C.length&&dice&&dice()<FOE.early))return -1;
+  const top=Math.max(...L.map(hit)),T=one&&dice&&dice()<FOE.odd?L:L.filter(k=>hit(k)>top-.01);return T[dice&&T.length>1?Math.floor(dice()*T.length):0]},
+ // drawn once for each of your arrivals and enemy
+ pressed(g){if(g.prs||!dice)return !!g.prs;const j=g.z[1].at;if(!(j in g.un))g.un={...g.un,[j]:dice()<FOE.unpressed};return g.un[j]},
+ unpressed:.35,odd:.1,
  // chances, fitted to the same fights: a counter comes in during the first second, and a Lumi leaves at 25% HP or less
  early:.2,late:.1,
  // seconds until it looks at the matchup at the start and after its own Lumi fainted
@@ -279,10 +286,10 @@ const FOE={
  calm:is('inferaze'),
  // seen 9 times: a Lumi in front puts up Shield once it is below this share of its HP. One charge at the start. Guess: one more for so many SP spent
  shieldAt:.7,charge:30,
- // no Lumi was seen doing both. One that is on neither list uses it in the plan, and in 14 of 22 of the fights that decide the odds, like the ones seen
+ // no Lumi was seen doing both. One that is on neither list uses it in the plan, and in 16 of 24 of the fights that decide the odds, like the ones seen
  noShield:is('inferaze searbird shadowbun radibun clionia luckicopter berripaca florlet zappup'),
- didShield:is('gergnaw shlump muskit spookling pineowl lazferret moolloon tinkdeer cinderbear merridoo solitinja trifox pycrow ennefox'),
- shields:q=>!FOE.noShield(q)&&(FOE.didShield(q)||!dice||dice()<14/22),
+ didShield:is('gergnaw shlump muskit spookling pineowl lazferret moolloon tinkdeer cinderbear merridoo solitinja trifox pycrow ennefox rimedeer flamblades'),
+ shields:q=>!FOE.noShield(q)&&(FOE.didShield(q)||!dice||dice()<16/24),
  // comes back itself when it uses Round Trip right after coming in
  returns:is('searbird'),
  // guess: leaves by itself below half its HP when it has no Shield up
@@ -334,7 +341,7 @@ const plan=(A,B,fk,o,log=true)=>{const g0=start(A,B,fk);g0.did=[];if(log)g0.log=
 // Gives the share of fights with the planned enemy order, how sure each arrival is, the moment it falls below SURE, and the other orders
 const SURE=.75,sameE=(a,b)=>a[0]===b[0]&&a[1]===b[1];
 // the simulated share runs too high, so it is lowered to what came true in the recorded fights: more for a team with a Lumi no fight was recorded against
-const MET=is('berripaca cinderbear clawtower clionia cobouflage florlet garlet gergnaw hotdog hushhare inferallion inferaze jellibae keydent lamphin latteccino lazferret luckicopter lunabelle merridoo meteofly moolloon muskit neboodle pineowl pycrow radibun shadowbun shlump shrielet solitinja spookling stonesloth stormhog sundoll taotao tinkdeer trideer trifox zappup'),
+const MET=is('berripaca cinderbear clawtower clionia cobouflage flamblades florlet garlet gergnaw glaivedrake hotdog hushhare inferallion inferaze jellibae keydent lamphin latteccino lazferret luckicopter lunabelle merridoo meteofly moolloon muskit neboodle pineowl pycrow radibun rimedeer shadowbun shlump shrielet solitinja spookling stonesloth stormhog sundoll taotao tinkdeer trideer trifox zappup'),
  trust=B=>B.length<2?1:B.every(f=>MET(f.s))?.85:.6;
 const odds=(A,B,e,n=300)=>{const P=e.g.ent,foe=E=>E.filter(x=>x[0]===1),want=foe(P),off=[],all=new Map;
  for(let i=1;i<=n;i++){dice=seeded(i*7919);try{let at=0,lost=false;const act=h=>{for(let q=0;q<8&&!h.over&&ready(h)<=h.t+1e-6;q++){const s=e.g.did[at];lost||=!s||h.ent.length>s.n||!h.ent.every((x,j)=>sameE(x,P[j]));if(lost)return policy(h,e.y);
