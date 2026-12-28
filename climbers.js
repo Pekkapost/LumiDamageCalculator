@@ -90,14 +90,11 @@ const none={a:0,d:0,h:0,sa:0,sd:0,sh:0,dm:0,rd:0};
 // weak: enemies on normal stages have stats lower by this factor, and damage lower by its square (seen)
 // what your Season Lumis deal and take in Season, compared with any other. Given by a player. Enemy ones don't get it: exact hits in three recorded fights
 const SEASON=[1.2,.8];
-// how much less HP enemies recover, by mode. Standard: the user's number (28 Dec 2026), not confirmed, since Steadfast shows 60 there too. Season: not known yet, so no cut.
-// Only search() passes it on: the fights recorded up to 27 Dec have full healing
-const HEALCUT={standard:.6,season:0};
-// keep: the part of damage based on Max HP that is left after Steadfast
+// keep: the part of damage based on Max HP that is left after Steadfast. heal: the part of healing left after Wither
 const make=o=>{const x=DB[o.s],I=x[7],lv=Math.max(1,o.lv),b=(o.b||x[2]).map(q=>q/(o.weak||1)),u=unit({lv,asc:lv===10,up:o.up||'',dn:o.dn||'',b,cab:o.mine?o.cab:none}),a=o.a||[x[3][0],x[3][1],I.i,I.e];
  // the page's formula, before it is divided by the target's Defense
  const f={s:o.s,name:x[0],ty:x[1],b,H:u.H,D:u.D,pow:8/3*u.g*u.ga*u.rd*u.rh/(o.weak||1),star:starB(o.s,o.stars)/100,dm:o.mine?1+o.cab.dm/100:1,rd:o.mine?1-o.cab.rd/100:1,ap:a[0],at:a[1],iv:a[2],rg:a[3],k:[o.ex||SK0(o.s),o.k?skill(o.k):null].filter(k=>k&&!k.skip),lk:o.k||'',
-  t:lv>=10?TRC(o.s):null,q:lv>=10?o.s:'',fia:FIA.has(o.s),otter:o.s.startsWith('otter'),date:/^(super-peach|big-bad-goma|little-red-peach)$/.test(o.s),mine:!!o.mine,keep:1-(o.stead||0),heal:1-(o.cut||0),bare:!!o.bare};
+  t:lv>=10?TRC(o.s):null,q:lv>=10?o.s:'',fia:FIA.has(o.s),otter:o.s.startsWith('otter'),date:/^(super-peach|big-bad-goma|little-red-peach)$/.test(o.s),mine:!!o.mine,keep:1-(o.stead||0),heal:1-(o.wither||0),bare:!!o.bare};
  if(o.season){f.dm*=SEASON[0];f.rd*=SEASON[1]}
  f.st={};for(const t of P.T)f.st[t]=f.ty.includes(t)?1.25:1;return f};
 const fresh=f=>({...BLANK,f,s:f.s,q:f.q,ty:f.ty,H:f.H,hp:f.H,fia:f.fia,otter:f.otter,date:f.date,n1:{},n2:{}});
@@ -361,7 +358,7 @@ const odds=(A,B,e,n=300)=>{const P=e.g.ent,foe=E=>E.filter(x=>x[0]===1),want=foe
 // ---- the search ----
 const FLK=['Shield','Inspire','Healing','Exert'];
 // o: {foes: [make options], mine: s => {lv, stars, up, dn}, cab, pool: allowed Lumis, must: Lumis that have to be in, fk: Flicker Skill or '', tick: (share, text) => false to stop}
-const search=async o=>{LAG=o.lag||0;bless=!!o.bless;const sea=s=>!!o.season?.(s),B=o.foes.map(x=>make({...x,cut:HEALCUT[o.season?'season':'standard']})),memo={},M=(s,k)=>memo[s+'|'+k]??=make({s,k,mine:true,cab:o.cab,season:sea(s),...o.mine(s)}),same=(a,b)=>a.replace(/-variant$/,'')===b.replace(/-variant$/,'');
+const search=async o=>{LAG=o.lag||0;bless=!!o.bless;const sea=s=>!!o.season?.(s),B=o.foes.map(make),memo={},M=(s,k)=>memo[s+'|'+k]??=make({s,k,mine:true,cab:o.cab,season:sea(s),...o.mine(s)}),same=(a,b)=>a.replace(/-variant$/,'')===b.replace(/-variant$/,'');
  let last=performance.now();const rest=async(p,x)=>{if(performance.now()-last>40){const go=o.tick(p,x);await new Promise(r=>setTimeout(r));last=performance.now();if(go===false)throw 0}};
  const usable=s=>DB[s][2].every(q=>q>1)&&DB[s][7].i&&DB[s][7].e&&SK0(s),must=o.must.filter(usable),pool=o.pool.filter(s=>usable(s)&&!must.includes(s)),all=[...new Set([...must,...pool])],fk0=o.fk||'Shield',S1=[STY[0],STY[1]];
  // alone first: which learnable skills suit each Lumi, and how far it gets
