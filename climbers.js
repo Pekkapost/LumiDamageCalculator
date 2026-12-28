@@ -333,14 +333,19 @@ const plan=(A,B,fk,o,log=true)=>{const g0=start(A,B,fk);g0.did=[];if(log)g0.log=
 // plays a finished plan again with the enemy's chances and crits. You follow the plan until the field looks different, then play on the plain way.
 // Gives the share of fights with the planned enemy order, how sure each arrival is, the moment it falls below SURE, and the other orders
 const SURE=.75,sameE=(a,b)=>a[0]===b[0]&&a[1]===b[1];
+// the simulated share runs too high, so it is lowered to what came true in the recorded fights: more for a team with a Lumi no fight was recorded against
+const MET=is('berripaca cinderbear clawtower clionia cobouflage florlet garlet gergnaw hotdog hushhare inferallion inferaze jellibae keydent lamphin latteccino lazferret luckicopter lunabelle merridoo meteofly moolloon muskit neboodle pineowl pycrow radibun shadowbun shlump shrielet solitinja spookling stonesloth stormhog sundoll taotao tinkdeer trideer trifox zappup'),
+ trust=B=>B.length<2?1:B.every(f=>MET(f.s))?.85:.6;
 const odds=(A,B,e,n=300)=>{const P=e.g.ent,foe=E=>E.filter(x=>x[0]===1),want=foe(P),off=[],all=new Map;
  for(let i=1;i<=n;i++){dice=seeded(i*7919);try{let at=0,lost=false;const act=h=>{for(let q=0;q<8&&!h.over&&ready(h)<=h.t+1e-6;q++){const s=e.g.did[at];lost||=!s||h.ent.length>s.n||!h.ent.every((x,j)=>sameE(x,P[j]));if(lost)return policy(h,e.y);
     const over=h.t-h.ent.at(-1)[2]-s.dt;if(h.ent.length<s.n||over<-1e-6)return;if(!s.ok(h)){lost=over>3;if(lost)continue;return}at++;s.f(h)}};
    const g=start(A,B,e.fk);g.pick=(h,L)=>{const x=P[h.ent.length];return x&&!x[0]&&L.includes(x[1])&&h.ent.every((q,j)=>sameE(q,P[j]))?x[1]:bestIn(h,L)};play(g,act);
    const got=foe(g.ent);let k=1;while(k<want.length&&k<got.length&&got[k][1]===want[k][1])k++;const key=got.map(x=>x[1]).join('');all.set(key,(all.get(key)||0)+1);
    if(k<want.length||k<got.length){const end=want[k]?.[2]??e.g.t;off.push({k,to:got[k]?.[1],t:Math.min(end,want[k-1][2]+(got[k]?got[k][2]-got[k-1][2]:1e9))})}}finally{dice=null}}
- off.sort((a,b)=>a.t-b.t);const o={p:1-off.length/n,arrive:want.map((_,k)=>1-off.filter(x=>x.k<=k).length/n),orders:[...all].sort((a,b)=>b[1]-a[1]).map(([k,c])=>[[...k].map(Number),c/n])},first=off[Math.floor((1-SURE)*n)];
- if(first){const c={},near=off.filter(x=>x.k===first.k);for(const x of near)c[x.to]=(c[x.to]||0)+1;const to=Object.keys(c).sort((a,b)=>c[b]-c[a])[0];o.from={t:first.t,to:to==='undefined'?null:+to,k:first.k}}
+ off.sort((a,b)=>a.t-b.t);const F=trust(B),N=want.length-1,low=k=>N?F**Math.min(1,k/N):F,o={p:(1-off.length/n)*F,arrive:want.map((_,k)=>(1-off.filter(x=>x.k<=k).length/n)*low(k)),orders:[...all].sort((a,b)=>b[1]-a[1]).map(([k,c])=>[[...k].map(Number),c/n*F])};
+ // the first stage of the fight that ends below SURE, and the moment in it
+ for(let k=1,gone=0;k<=N+1&&!o.from;k++){const near=off.filter(x=>x.k===k),left=(1-(gone+near.length)/n)*low(k);if(left<SURE){const c={};for(const x of near)c[x.to]=(c[x.to]||0)+1;const to=Object.keys(c).sort((a,b)=>c[b]-c[a])[0],at=near.find((x,i)=>(1-(gone+i+1)/n)*low(k)<SURE&&(1-(gone+i)/n)*low(k)>=SURE);
+   o.from={k,t:at?at.t:want[k]?want[k][2]:want[N][2],to:to===undefined?-1:to==='undefined'?null:+to}}gone+=near.length}
  return o};
 
 // ---- the search ----

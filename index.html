@@ -411,12 +411,12 @@ summary::before{transition:background-size .15s ease-out}
 <button type="button" class="go" id="cgo">Find A Team</button>
 <progress id="cpr" max="1" value="0" aria-label="Search progress" hidden></progress>
 <p class="note" id="cmsg" role="status"></p>
-<p class="note" id="cacc" hidden>On 31 recorded fights, this tab was 76% sure of the enemy order on average and right 59% of the time. So the percentages run a bit high, and new enemy teams can do worse.</p>
+<p class="note" id="cacc" hidden>On 31 recorded fights, the most likely enemy order was right in 20. For enemy teams it has no fights of, expect about 45%. The percentages are lowered to match.</p>
 <div class="scroll box" id="ctw" style="max-height:none" tabindex="0" role="region" aria-labelledby="clh" hidden><table class="tmt clt"><thead><tr><th>#</th><th>Team, In This Order</th><th>Result</th><th>How To Play It</th></tr></thead><tbody id="ctb"></tbody></table></div>
 <details><summary>How The Guess Is Made</summary>
 <p>The page plays many fights and keeps the teams that do best. Crits, chances and random hits count as their average, so a real fight can go better or worse.</p>
 <p>Best Odds mostly wins even when played plainly against enemies up to 25% stronger. Fair Odds wins some of those fights. A Hard Fight needs the plan to go almost exactly right.</p>
-<p>Unsure From Here marks the step where the enemy order stays as planned in less than 75% of 300 simulated fights. The check on recorded fights had the enemies' learned skills filled in.</p>
+<p>Unsure From Here marks the step where the chance of the planned enemy order falls below 75%. The check on recorded fights had the enemies' learned skills filled in.</p>
 <p>When enemies switch or use Shield is a guess. Traps, summons, copied skills and a few rare trait effects are not counted.</p>
 </details>
 </section>
@@ -1099,7 +1099,7 @@ $('p5').addEventListener('input',e=>{if(CID.includes(e.target.id)&&!/^ce/.test(e
 // from the first step the enemy's order falls below 75%, a line says so and names what it does most often instead
 const pct=x=>Math.round(x*100)+'%',climbMoves=({g:{log,ent,z},odds:o})=>{const foe=ent.filter(x=>x[0]===1),who=j=>E(DB[z[1].m[j].s][0]);let came=0,warn=o.from;
  const c=[0,0],rows=[],row=(e,h,cls='')=>{const n=hits(c[e.i]);c[e.i]=0;const x=e.i?`<div>${n}<div>${h}</div></div>`:n+(n?' ':'')+h;rows.push(`<li class="${cls}"><b>${e.t.toFixed(1)}s</b><div class="my">${e.i?'':x}</div><div class="foe">${e.i?x:''}</div></li>`)},nm=s=>E(DB[s][0]);let last;
- for(const e of log){const k=e.kind;if(warn&&k!=='start'&&(e.t>warn.t+1e-6||e.t>=warn.t-1e-6&&(!(foe[warn.k]?.[2]<=warn.t+1e-6)||e.i&&k==='enter'))){rows.push(`<li class="all uns"><b>${warn.t.toFixed(1)}s</b><div><b>Unsure From Here</b> <span class="why">${warn.to==null?'The fight may end before this':`${who(warn.to)} may come in${foe[warn.k]?' instead':''}`}</span></div></li>`);warn=0}
+ for(const e of log){const k=e.kind;if(warn&&k!=='start'&&(e.t>warn.t+1e-6||e.t>=warn.t-1e-6&&(!(foe[warn.k]?.[2]<=warn.t+1e-6)||e.i&&k==='enter'))){rows.push(`<li class="all uns"><b>${warn.t.toFixed(1)}s</b><div><b>Unsure From Here</b> <span class="why">${warn.to===-1?'The enemy may do something else':warn.to==null?'The fight may end before this':`${who(warn.to)} may come in${foe[warn.k]?' instead':''}`}</span></div></li>`);warn=0}
   if(k==='basic'){c[e.i]++;continue}
   if(k==='start'){if(!e.i)rows.push(`<li class="in"><b>0.0s</b><div class="my">Start with ${nm(e.s)}</div><div class="foe">${nm(log.find(q=>q.i&&q.kind==='start').s)}</div></li>`)}
   else if(k==='enter')row(e,(e.i?`${nm(e.s)} comes in <span class="sure">${pct(o.arrive[++came])} sure</span>`:e.why||last?.kind==='faint'&&!last.i?`${nm(e.s)} comes in`:`Switch to ${nm(e.s)}`)+(e.why==='left'?` <span class="why">(${e.i?'the other one':'the one before'} left with its skill)</span>`:e.why==='faint'?'':e.why==='fled'?' <span class="why">(the one before left by itself)</span>':e.why==='answer'?' <span class="why">(answers your switch)</span>':e.why?' <span class="why">(forced switch)</span>':''),'in');
