@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30",
+ "updated": "2026-12-31",
  "skills_file": "skill-database.json",
  "priority": "Only the in-game Gallery, the user's own Lumis and values the user gave. No fan site data.",
  "notes": [
@@ -4284,7 +4284,9 @@
     "picture_note": "head and shoulders; name confirmed by the user",
     "rarity_source": "its name",
     "region_source": "S2 badge on its card in the game, 2026-12-24",
-    "stats_source": "in-game preview opened from Screamhog's Boss Challenge bonus list, 2026-12-24 after the update"
+    "stats_source": "in-game preview opened from Screamhog's Boss Challenge bonus list, 2026-12-24 after the update",
+    "obtained_from": "Apex Treasury",
+    "obtained_from_source": "the user"
    },
    "rarity": "Variant",
    "evolution": {
