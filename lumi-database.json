@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28",
+ "updated": "2026-12-30",
  "skills_file": "skill-database.json",
  "priority": "Only the in-game Gallery, the user's own Lumis and values the user gave. No fan site data.",
  "notes": [
@@ -805,7 +805,9 @@
      "number": "56"
     },
     "source": "types and image from the game; everything else read from the user's own copy in the game",
-    "rarity_source": "in-game Gallery section"
+    "rarity_source": "in-game Gallery section",
+    "season_map": "Crabay",
+    "season_map_source": "official Lumi Master Event Calendar for 1/1-1/7, sent by the user"
    },
    "event": null,
    "rarity": "Regular",
@@ -2200,7 +2202,9 @@
      "number": "42"
     },
     "source": "in-game Gallery",
-    "rarity_source": "in-game Gallery section"
+    "rarity_source": "in-game Gallery section",
+    "season_map": "Foxcano",
+    "season_map_source": "official Lumi Master Event Calendar for 1/1-1/7, sent by the user"
    },
    "event": null,
    "rarity": "Regular",
@@ -4358,7 +4362,9 @@
     "source": "in-game Gallery",
     "rarity_source": "in-game Gallery section",
     "obtained_from": "Crabay",
-    "obtained_from_source": "in-game Gallery, 2026-12-24 after the update"
+    "obtained_from_source": "in-game Gallery, 2026-12-24 after the update",
+    "season_map": "Crabay",
+    "season_map_source": "official Lumi Master Event Calendar for 1/1-1/7, sent by the user"
    },
    "event": null,
    "rarity": "Regular",
@@ -4435,7 +4441,9 @@
      "number": "36"
     },
     "source": "in-game Gallery",
-    "rarity_source": "in-game Gallery section"
+    "rarity_source": "in-game Gallery section",
+    "season_map": "Crabay",
+    "season_map_source": "official Lumi Master Event Calendar for 1/1-1/7, sent by the user"
    },
    "event": null,
    "rarity": "Regular",
@@ -6291,7 +6299,9 @@
      "number": "43"
     },
     "source": "types and image from the game; everything else read from the user's own copy in the game",
-    "rarity_source": "in-game Gallery section"
+    "rarity_source": "in-game Gallery section",
+    "season_map": "Foxcano",
+    "season_map_source": "official Lumi Master Event Calendar for 1/1-1/7, sent by the user"
    },
    "event": null,
    "rarity": "Regular",
@@ -6337,7 +6347,9 @@
     "source": "types and image from the game, name confirmed by user, rest to be filled in by user",
     "rarity_source": "in-game Gallery section",
     "obtained_from": "Unlock all Lumi from Foxcano",
-    "obtained_from_source": "in-game Gallery, 2026-12-24 after the update"
+    "obtained_from_source": "in-game Gallery, 2026-12-24 after the update",
+    "season_map": "Foxcano",
+    "season_map_source": "official Lumi Master Event Calendar for 1/1-1/7, sent by the user"
    },
    "event": null,
    "rarity": "Variant",
@@ -7484,7 +7496,9 @@
      "number": "55"
     },
     "source": "types and image from the game; everything else read from the user's own copy in the game",
-    "rarity_source": "in-game Gallery section"
+    "rarity_source": "in-game Gallery section",
+    "season_map": "Crabay",
+    "season_map_source": "official Lumi Master Event Calendar for 1/1-1/7, sent by the user"
    },
    "event": null,
    "rarity": "Regular",
@@ -10997,7 +11011,9 @@
      "number": "46"
     },
     "source": "types and image from the game; everything else read from the user's own copy in the game",
-    "rarity_source": "in-game Gallery section"
+    "rarity_source": "in-game Gallery section",
+    "season_map": "Foxcano",
+    "season_map_source": "official Lumi Master Event Calendar for 1/1-1/7, sent by the user"
    },
    "event": null,
    "rarity": "Regular",
@@ -11230,7 +11246,9 @@
      "number": "39"
     },
     "source": "in-game Gallery",
-    "rarity_source": "in-game Gallery section"
+    "rarity_source": "in-game Gallery section",
+    "season_map": "Foxcano",
+    "season_map_source": "official Lumi Master Event Calendar for 1/1-1/7, sent by the user"
    },
    "event": null,
    "rarity": "Regular",
@@ -12455,7 +12473,9 @@
      "number": "32"
     },
     "source": "in-game Gallery",
-    "rarity_source": "in-game Gallery section"
+    "rarity_source": "in-game Gallery section",
+    "season_map": "Crabay",
+    "season_map_source": "official Lumi Master Event Calendar for 1/1-1/7, sent by the user"
    },
    "event": null,
    "rarity": "Regular",
@@ -15405,6 +15425,45 @@
     "evolves": false
    }
   },
+  "moonbaa-variant": {
+   "image": null,
+   "name": "Moonbaa - Variant",
+   "types": [],
+   "region": null,
+   "collab": null,
+   "base_stats": {
+    "rating": null,
+    "atk": null,
+    "def": null,
+    "hp": null,
+    "work": null
+   },
+   "basic_attack": {
+    "type": null,
+    "atk_regen": null,
+    "power": null,
+    "atk_interval": null
+   },
+   "trait": null,
+   "exclusive_skill": null,
+   "learnable_skills": null,
+   "extra": {
+    "work": null,
+    "gallery": null,
+    "source": "official Lumi Master Event Calendar for 1/1-1/7, sent by the user; only the name and how to get it",
+    "rarity_source": "its name",
+    "obtained_from": "Stellarization",
+    "obtained_from_source": "official Lumi Master Event Calendar for 1/1-1/7, sent by the user (Weekly Stellarization: 3 Rainbow Lumi, 1 Rainbow Moonbaa)",
+    "picture_note": "no picture: game file not collected yet"
+   },
+   "event": null,
+   "rarity": "Variant",
+   "evolution": {
+    "evolves_from": null,
+    "evolves_to": [],
+    "source": "not shown in the calendar"
+   }
+  },
   "motiham": {
    "image": "lumi-gallery-data/images/Motiham_102501.png",
    "name": "Motiham",
@@ -16230,7 +16289,9 @@
      "number": "40"
     },
     "source": "types and image from the game; everything else read from the user's own copy in the game",
-    "rarity_source": "in-game Gallery section"
+    "rarity_source": "in-game Gallery section",
+    "season_map": "Foxcano",
+    "season_map_source": "official Lumi Master Event Calendar for 1/1-1/7, sent by the user"
    },
    "event": null,
    "rarity": "Regular",
@@ -19397,7 +19458,9 @@
     "source": "types and image from the game; everything else read from the user's own copy in the game",
     "rarity_source": "in-game Gallery section",
     "obtained_from": "Foxcano",
-    "obtained_from_source": "in-game Gallery, 2026-12-24 after the update"
+    "obtained_from_source": "in-game Gallery, 2026-12-24 after the update",
+    "season_map": "Foxcano",
+    "season_map_source": "official Lumi Master Event Calendar for 1/1-1/7, sent by the user"
    },
    "event": null,
    "rarity": "Regular",
@@ -19856,7 +19919,9 @@
      "number": "31"
     },
     "source": "in-game Gallery",
-    "rarity_source": "in-game Gallery section"
+    "rarity_source": "in-game Gallery section",
+    "season_map": "Crabay",
+    "season_map_source": "official Lumi Master Event Calendar for 1/1-1/7, sent by the user"
    },
    "event": null,
    "rarity": "Regular",
@@ -24054,7 +24119,9 @@
      "number": "34"
     },
     "source": "in-game Gallery",
-    "rarity_source": "in-game Gallery section"
+    "rarity_source": "in-game Gallery section",
+    "season_map": "Crabay",
+    "season_map_source": "official Lumi Master Event Calendar for 1/1-1/7, sent by the user"
    },
    "event": null,
    "rarity": "Regular",
@@ -24135,7 +24202,9 @@
     "rarity_source": "in-game Gallery section",
     "stats_source": "in-game preview opened from Screamhog's Boss Challenge bonus list, 2026-12-24 after the update",
     "obtained_from": "Unlock all Lumi from Crabay",
-    "obtained_from_source": "in-game Gallery, 2026-12-24 after the update"
+    "obtained_from_source": "in-game Gallery, 2026-12-24 after the update",
+    "season_map": "Crabay",
+    "season_map_source": "official Lumi Master Event Calendar for 1/1-1/7, sent by the user"
    },
    "event": null,
    "rarity": "Variant",
@@ -25608,7 +25677,9 @@
      "number": "33"
     },
     "source": "in-game Gallery",
-    "rarity_source": "in-game Gallery section"
+    "rarity_source": "in-game Gallery section",
+    "season_map": "Crabay",
+    "season_map_source": "official Lumi Master Event Calendar for 1/1-1/7, sent by the user"
    },
    "event": null,
    "rarity": "Regular",
@@ -26457,7 +26528,9 @@
      "number": "45"
     },
     "source": "types and image from the game; everything else read from the user's own copy in the game",
-    "rarity_source": "in-game Gallery section"
+    "rarity_source": "in-game Gallery section",
+    "season_map": "Foxcano",
+    "season_map_source": "official Lumi Master Event Calendar for 1/1-1/7, sent by the user"
    },
    "event": null,
    "rarity": "Regular",
@@ -26690,7 +26763,9 @@
      "number": "41"
     },
     "source": "in-game Gallery",
-    "rarity_source": "in-game Gallery section"
+    "rarity_source": "in-game Gallery section",
+    "season_map": "Foxcano",
+    "season_map_source": "official Lumi Master Event Calendar for 1/1-1/7, sent by the user"
    },
    "event": null,
    "rarity": "Regular",
