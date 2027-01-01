@@ -5917,5 +5917,354 @@
   "rotation": "Next in the Boss List: Lupilfer - Stats, in 1d 20h, then a boss not named yet.",
   "damage_rule": "Takes damage as if its Defense were 4 times that of the other bosses (floor of 400 x growth instead of 100 x growth), like Lupilfer. Nothing comes off the star bonus: (1 + star bonus), unlike Lupilfer. Deals damage with constant 150 and (1 - 0.1 per star of the Lumi hit). Fits all 8 hits dealt and 34 taken without a crit, and the 15 crits at x1.5, 3 Lumis, levels 100/160/220. The game shows no text for this.",
   "skill_order_seen": "Used only Pilfer Rush in three fights, each time its SP reached 6 (about 0:54, 0:46, 0:38, 0:30, 0:22, 0:14, 0:06). Dancing Flames was never used, so there is no hit for it."
+ },
+ {
+  "name": "Gooscle",
+  "mode": "Boss Challenge",
+  "types": [
+   "Ice",
+   "Brawler"
+  ],
+  "levels": [
+   135,
+   175,
+   215
+  ],
+  "passives": [
+   {
+    "name": "Grit",
+    "text": "After taking skill damage, increases User's Attack Level by 1."
+   }
+  ],
+  "rules": "On Starter: Steadfast: Max HP-based DMG taken by Boss is reduced by 75%. Wither: Boss HP recovery is reduced by 75%. Hard and League not read.",
+  "basic_attack": {
+   "type": "Ice",
+   "power": 12,
+   "power_source": "taken from the Lumi Gooscle, by the user's rule that a boss has the same basic attack as its base Lumi; not measured"
+  },
+  "skills": [
+   {
+    "name": "Ice Crush",
+    "type": "Ice",
+    "power": 95,
+    "sp": 6,
+    "text": "Charges into target enemy Lumi. For each Attack Level User gains, this attack gains 10% Life Steal."
+   },
+   {
+    "name": "Dis-Charged",
+    "type": "Brawler",
+    "power": 0,
+    "sp": 0,
+    "text": "Available when User's Attack Level is above 0. Reduces Attack Level to 0 and gains 1 SP per level reduced."
+   },
+   {
+    "name": "Uphill Fight",
+    "type": "Brawler",
+    "power": 60,
+    "sp": 4,
+    "text": "Attacks target enemy Lumi. User gains 20% Power for each Attack Level higher than target enemy Lumi."
+   }
+  ],
+  "score_bonus": {
+   "lumis": [
+    {
+     "name": "Prismfly - Variant",
+     "bonus": "+100%",
+     "condition": "badge shown on the Lumi in the team screen",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Sythbat - Variant",
+     "bonus": null,
+     "condition": "pictured in the Bonus window; size not seen",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Dumbird - Variant",
+     "bonus": "+100%",
+     "condition": "badge shown on the Lumi in the team screen",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Twinklix - Variant",
+     "bonus": "+100%",
+     "condition": "badge shown on the Lumi in the team screen",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Hexfox",
+     "bonus": null,
+     "condition": "pictured in the Bonus window; size not seen",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Trifox",
+     "bonus": null,
+     "condition": "pictured in the Bonus window; size not seen",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Blundird",
+     "bonus": "+100%",
+     "condition": "badge shown on the Lumi in the team screen",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Dumbird",
+     "bonus": "+100%",
+     "condition": "badge shown on the Lumi in the team screen",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Pyrozard",
+     "bonus": "+100%",
+     "condition": "badge shown on the Lumi in the team screen",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Twinklix",
+     "bonus": "+100%",
+     "condition": "badge shown on the Lumi in the team screen",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Neboodle",
+     "bonus": "+100%",
+     "condition": "badge shown on the Lumi in the team screen",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Hotdog",
+     "bonus": "+100%",
+     "condition": "badge shown on the Lumi in the team screen",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Ennefox",
+     "bonus": "+100%",
+     "condition": "badge shown on the Lumi in the team screen",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Searbird",
+     "bonus": "+100%",
+     "condition": "badge shown on the Lumi in the team screen",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Glaivedrake - Variant",
+     "bonus": null,
+     "condition": "pictured in the Bonus window; size not seen",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Clawrret - Variant",
+     "bonus": null,
+     "condition": "pictured in the Bonus window; size not seen",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Komodeon",
+     "bonus": null,
+     "condition": "pictured in the Bonus window; size not seen",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Crowrax",
+     "bonus": null,
+     "condition": "pictured in the Bonus window; size not seen",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Noxcorn",
+     "bonus": "+100%",
+     "condition": "badge shown on the Lumi in the team screen",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Storm Ennefox",
+     "bonus": null,
+     "condition": "pictured in the Bonus window; size not seen",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Lunalarc",
+     "bonus": "+100%",
+     "condition": "badge shown on the Lumi in the team screen",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Glacirin",
+     "bonus": null,
+     "condition": "pictured in the Bonus window; size not seen",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Zhu Que",
+     "bonus": null,
+     "condition": "pictured in the Bonus window; size not seen",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Inferallion",
+     "bonus": "+100%",
+     "condition": "badge shown on the Lumi in the team screen",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Gifrrel",
+     "bonus": null,
+     "condition": "pictured in the Bonus window; size not seen",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Reinhorn - Variant",
+     "bonus": null,
+     "condition": "pictured in the Bonus window; size not seen",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Gingerbread Mob - Variant",
+     "bonus": "+100%",
+     "condition": "badge shown on the Lumi in the team screen",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Gingerbread Men - Variant",
+     "bonus": null,
+     "condition": "pictured in the Bonus window; size not seen",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Gingerbread Man - Variant",
+     "bonus": null,
+     "condition": "pictured in the Bonus window; size not seen",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Reinhorn",
+     "bonus": "+100%",
+     "condition": "badge shown on the Lumi in the team screen",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Pinehorn",
+     "bonus": null,
+     "condition": "pictured in the Bonus window; size not seen",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Berrihorn",
+     "bonus": null,
+     "condition": "pictured in the Bonus window; size not seen",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Gingerbread Mob",
+     "bonus": "+100%",
+     "condition": "badge shown on the Lumi in the team screen",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Gingerbread Men",
+     "bonus": null,
+     "condition": "pictured in the Bonus window; size not seen",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Gingerbread Man",
+     "bonus": null,
+     "condition": "pictured in the Bonus window; size not seen",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Pinehawk",
+     "bonus": null,
+     "condition": "pictured in the Bonus window; size not seen",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Socklette",
+     "bonus": null,
+     "condition": "pictured in the Bonus window; size not seen",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Giftrab",
+     "bonus": null,
+     "condition": "pictured in the Bonus window; size not seen",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Snowbun",
+     "bonus": null,
+     "condition": "pictured in the Bonus window; size not seen",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Koi Sharkitty",
+     "bonus": "+100%",
+     "condition": "badge shown on the Lumi in the team screen",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Gray Sharkitty",
+     "bonus": null,
+     "condition": "pictured in the Bonus window; size not seen",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Cow Sharkitty",
+     "bonus": "+100%",
+     "condition": "badge shown on the Lumi in the team screen",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Black Sharkitty",
+     "bonus": "+100%",
+     "condition": "badge shown on the Lumi in the team screen",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Siamese Sharkitty",
+     "bonus": "+100%",
+     "condition": "badge shown on the Lumi in the team screen",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Orange Sharkitty",
+     "bonus": null,
+     "condition": "pictured in the Bonus window; size not seen",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Calico Sharkitty",
+     "bonus": null,
+     "condition": "pictured in the Bonus window; size not seen",
+     "in_lumi_database": true
+    },
+    {
+     "name": "Pink Sharkitty",
+     "bonus": null,
+     "condition": "pictured in the Bonus window; size not seen",
+     "in_lumi_database": true
+    }
+   ],
+   "raises": "score",
+   "ends": "tally in 13d 7h, read 2027-01-01 12:56 AM Pacific"
+  },
+  "source_screen": "Arena > Boss Challenge",
+  "damage_taken": "Not recorded: no hit from Gooscle has been read. The user chose not to fight it, 2027-01-01.",
+  "rotation": "Next: Piglionaire in 6d 7h.",
+  "stats_shown": null,
+  "test_hits": [],
+  "cabinet": null,
+  "picture": null,
+  "read_on": "2027-01-01",
+  "level_names": [
+   "Starter",
+   "Hard",
+   "League"
+  ]
  }
 ]

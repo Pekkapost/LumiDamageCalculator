@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31",
+ "updated": "2027-01-01",
  "skills_file": "skill-database.json",
  "priority": "Only the in-game Gallery, the user's own Lumis and values the user gave. No fan site data.",
  "notes": [
@@ -9182,9 +9182,11 @@
    "rarity": "Regular",
    "evolution": {
     "evolves_from": null,
-    "evolves_to": [],
-    "source": "the user",
-    "evolves": false
+    "evolves_to": [
+     "Gingerbread Men"
+    ],
+    "level": 15,
+    "source": "in-game Gallery, 2027-01-01"
    }
   },
   "gingerbread-man-variant": {
@@ -9255,7 +9257,10 @@
     "rarity_source": "its name",
     "region_source": "Star Wish Festival badge on its card",
     "stats_source": "in-game preview opened from Fruflare's Bonus list, 2026-12-28",
-    "festival_note": "Screen shows ATK 90: \"During Star Wish Festival: ATK +5\". Stored without the +5."
+    "festival_note": "Screen shows ATK 90: \"During Star Wish Festival: ATK +5\". Stored without the +5.",
+    "obtained_from": "Summon only: comes in when Gingerbread Men - Variant is defeated",
+    "obtained_from_source": "the user, 2027-01-01; no Gallery entry and not in the Lumi name search",
+    "summon_only": true
    },
    "rarity": "Variant",
    "evolution": {
@@ -9340,11 +9345,12 @@
    },
    "rarity": "Regular",
    "evolution": {
-    "evolves_from": null,
+    "evolves_from": "Gingerbread Man",
     "evolves_to": [
      "Gingerbread Mob"
     ],
-    "source": "in-game Gallery, 2026-12-24 after the update"
+    "level": 35,
+    "source": "in-game Gallery, 2027-01-01"
    }
   },
   "gingerbread-men-variant": {
@@ -9415,7 +9421,10 @@
     "rarity_source": "its name",
     "region_source": "Star Wish Festival badge on its card",
     "stats_source": "in-game preview opened from Fruflare's Bonus list, 2026-12-28",
-    "festival_note": "Screen shows ATK 95: \"During Star Wish Festival: ATK +5\". Stored without the +5."
+    "festival_note": "Screen shows ATK 95: \"During Star Wish Festival: ATK +5\". Stored without the +5.",
+    "obtained_from": "Summon only: comes in when Gingerbread Mob - Variant is defeated",
+    "obtained_from_source": "the user, 2027-01-01; no Gallery entry and not in the Lumi name search",
+    "summon_only": true
    },
    "rarity": "Variant",
    "evolution": {
