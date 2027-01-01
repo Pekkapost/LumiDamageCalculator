@@ -4281,12 +4281,12 @@
     "work": 65,
     "gallery": null,
     "source": "name shown in the game's Lumi name search, not owned by the user; the rest is not recorded",
-    "picture_note": "head and shoulders; name confirmed by the user",
     "rarity_source": "its name",
     "region_source": "S2 badge on its card in the game, 2026-12-24",
     "stats_source": "in-game preview opened from Screamhog's Boss Challenge bonus list, 2026-12-24 after the update",
     "obtained_from": "Apex Treasury",
-    "obtained_from_source": "the user"
+    "obtained_from_source": "the user",
+    "picture_source": "CA original from the game files, 2027-01-01 (UTC)"
    },
    "rarity": "Variant",
    "evolution": {
@@ -6325,23 +6325,57 @@
    "region": "S2",
    "collab": null,
    "base_stats": {
-    "rating": null,
-    "atk": null,
-    "def": null,
-    "hp": null,
-    "work": null
+    "rating": 85,
+    "atk": 98,
+    "def": 90,
+    "hp": 90,
+    "work": 62
    },
    "basic_attack": {
-    "type": null,
-    "atk_regen": null,
-    "power": null,
-    "atk_interval": null
+    "type": "Fire",
+    "atk_regen": 0.9,
+    "power": 12,
+    "atk_interval": 1.2
    },
-   "trait": null,
-   "exclusive_skill": null,
-   "learnable_skills": null,
+   "trait": {
+    "name": "Fiery Entrance - Variant",
+    "description": "The first skill used upon entry applies 1 extra stack(s) of Burn to the target, increasing by 1 stack(s) upon each subsequent entry."
+   },
+   "exclusive_skill": {
+    "name": "Rocket Headbutt",
+    "sp_cost": "4 SP",
+    "type": "Fire",
+    "power": 50,
+    "skill_id": "rocket-headbutt"
+   },
+   "learnable_skills": [
+    {
+     "name": "Fire of Wrath",
+     "skill_id": "fire-of-wrath"
+    },
+    {
+     "name": "Cleansing Wind",
+     "skill_id": "cleansing-wind"
+    },
+    {
+     "name": "Broomwind",
+     "skill_id": "broomwind"
+    },
+    {
+     "name": "Round Trip",
+     "skill_id": "round-trip"
+    },
+    {
+     "name": "Clear Skies",
+     "skill_id": "clear-skies"
+    },
+    {
+     "name": "Storm Strike",
+     "skill_id": "storm-strike"
+    }
+   ],
    "extra": {
-    "work": null,
+    "work": 62,
     "gallery": {
      "section": "Rare S2 (Variant)",
      "number": "13"
@@ -6351,7 +6385,8 @@
     "obtained_from": "Unlock all Lumi from Foxcano",
     "obtained_from_source": "in-game Gallery, 2026-12-24 after the update",
     "season_map": "Foxcano",
-    "season_map_source": "official Lumi Master Event Calendar for 1/1-1/7, sent by the user"
+    "season_map_source": "official Lumi Master Event Calendar for 1/1-1/7, sent by the user",
+    "stats_source": "the user's own copy in the game, 2027-01-01 (UTC)"
    },
    "event": null,
    "rarity": "Variant",
@@ -15428,35 +15463,73 @@
    }
   },
   "moonbaa-variant": {
-   "image": null,
+   "image": "update-2027-01-01/pictures/CA_124504.png",
    "name": "Moonbaa - Variant",
-   "types": [],
-   "region": null,
+   "types": [
+    "Dark",
+    "Flying"
+   ],
+   "region": "S2",
    "collab": null,
    "base_stats": {
-    "rating": null,
-    "atk": null,
-    "def": null,
-    "hp": null,
-    "work": null
+    "rating": 87,
+    "atk": 88,
+    "def": 90,
+    "hp": 106,
+    "work": 64
    },
    "basic_attack": {
-    "type": null,
-    "atk_regen": null,
-    "power": null,
-    "atk_interval": null
+    "type": "Dark",
+    "atk_regen": 0.7,
+    "power": 9,
+    "atk_interval": 0.9
    },
-   "trait": null,
-   "exclusive_skill": null,
-   "learnable_skills": null,
+   "trait": {
+    "name": "Dream Dive - Variant",
+    "description": "User becomes immune to Asleep. Using a skill while Asleep applies 1 stack(s) of Poisoned to target enemy Lumi."
+   },
+   "exclusive_skill": {
+    "name": "Dark Star Ray - Variant",
+    "sp_cost": "6 SP",
+    "type": "Dark",
+    "power": 40,
+    "skill_id": "dark-star-ray-variant"
+   },
+   "learnable_skills": [
+    {
+     "name": "Primed",
+     "skill_id": "primed"
+    },
+    {
+     "name": "Cleansing Wind",
+     "skill_id": "cleansing-wind"
+    },
+    {
+     "name": "Round Trip",
+     "skill_id": "round-trip"
+    },
+    {
+     "name": "Shadow Ambush",
+     "skill_id": "shadow-ambush"
+    },
+    {
+     "name": "Tornado",
+     "skill_id": "tornado"
+    },
+    {
+     "name": "Bad Dreams",
+     "skill_id": "bad-dreams"
+    }
+   ],
    "extra": {
-    "work": null,
+    "work": 64,
     "gallery": null,
     "source": "official Lumi Master Event Calendar for 1/1-1/7, sent by the user; only the name and how to get it",
     "rarity_source": "its name",
     "obtained_from": "Stellarization",
     "obtained_from_source": "official Lumi Master Event Calendar for 1/1-1/7, sent by the user (Weekly Stellarization: 3 Rainbow Lumi, 1 Rainbow Moonbaa)",
-    "picture_note": "no picture: game file not collected yet"
+    "stats_source": "the user's own copy in the game, 2027-01-01 (UTC)",
+    "region_source": "S2 badge on its card in the game"
    },
    "event": null,
    "rarity": "Variant",
@@ -21792,23 +21865,57 @@
    "region": "S2",
    "collab": null,
    "base_stats": {
-    "rating": null,
-    "atk": null,
-    "def": null,
-    "hp": null,
-    "work": null
+    "rating": 88,
+    "atk": 108,
+    "def": 90,
+    "hp": 90,
+    "work": 64
    },
    "basic_attack": {
-    "type": null,
-    "atk_regen": null,
-    "power": null,
-    "atk_interval": null
+    "type": "Fire",
+    "atk_regen": 0.7,
+    "power": 10,
+    "atk_interval": 1
    },
-   "trait": null,
-   "exclusive_skill": null,
-   "learnable_skills": null,
+   "trait": {
+    "name": "Fiery Entrance",
+    "description": "The first skill used upon entry applies 2 extra stack(s) of Burn to the target."
+   },
+   "exclusive_skill": {
+    "name": "Spreading Fire",
+    "sp_cost": "5 SP",
+    "type": "Fire",
+    "power": 70,
+    "skill_id": "spreading-fire"
+   },
+   "learnable_skills": [
+    {
+     "name": "Fire of Wrath",
+     "skill_id": "fire-of-wrath"
+    },
+    {
+     "name": "Cleansing Wind",
+     "skill_id": "cleansing-wind"
+    },
+    {
+     "name": "Broomwind",
+     "skill_id": "broomwind"
+    },
+    {
+     "name": "Round Trip",
+     "skill_id": "round-trip"
+    },
+    {
+     "name": "Clear Skies",
+     "skill_id": "clear-skies"
+    },
+    {
+     "name": "Storm Strike",
+     "skill_id": "storm-strike"
+    }
+   ],
    "extra": {
-    "work": null,
+    "work": 64,
     "gallery": {
      "section": "S2",
      "number": "44"
@@ -21816,7 +21923,8 @@
     "source": "types and image from the game, name confirmed by user, rest to be filled in by user",
     "rarity_source": "in-game Gallery section",
     "obtained_from": "Evolved from Dumbird",
-    "obtained_from_source": "in-game Gallery, 2026-12-24 after the update"
+    "obtained_from_source": "in-game Gallery, 2026-12-24 after the update",
+    "stats_source": "the user's own copy in the game, 2027-01-01 (UTC)"
    },
    "event": null,
    "rarity": "Regular",
@@ -24667,12 +24775,12 @@
     "work": 66,
     "gallery": null,
     "source": "name shown in the game's Lumi name search, not owned by the user; the rest is not recorded",
-    "picture_note": "head and shoulders; name confirmed by the user",
     "rarity_source": "official Lumi Master Instagram",
     "obtained_from": "Apex Treasury",
     "region_source": "the user",
     "obtained_from_source": "the user",
-    "stats_source": "in-game preview opened from Screamhog's Boss Challenge bonus list, 2026-12-24 after the update"
+    "stats_source": "in-game preview opened from Screamhog's Boss Challenge bonus list, 2026-12-24 after the update",
+    "picture_source": "CA original from the game files, 2027-01-01 (UTC)"
    },
    "rarity": "Holo",
    "evolution": {
@@ -26787,23 +26895,57 @@
    "region": "S2",
    "collab": null,
    "base_stats": {
-    "rating": null,
-    "atk": null,
-    "def": null,
-    "hp": null,
-    "work": null
+    "rating": 86,
+    "atk": 98,
+    "def": 95,
+    "hp": 88,
+    "work": 63
    },
    "basic_attack": {
-    "type": null,
-    "atk_regen": null,
-    "power": null,
-    "atk_interval": null
+    "type": "Light",
+    "atk_regen": 0.9,
+    "power": 12,
+    "atk_interval": 1.267
    },
-   "trait": null,
-   "exclusive_skill": null,
-   "learnable_skills": null,
+   "trait": {
+    "name": "Twinkle - Variant",
+    "description": "When healed, User gains 1 Attack Level(s)."
+   },
+   "exclusive_skill": {
+    "name": "Twinkling Star",
+    "sp_cost": "4 SP",
+    "type": "Light",
+    "power": 40,
+    "skill_id": "twinkling-star"
+   },
+   "learnable_skills": [
+    {
+     "name": "Sanctify",
+     "skill_id": "sanctify"
+    },
+    {
+     "name": "Charge Up",
+     "skill_id": "charge-up"
+    },
+    {
+     "name": "Electric Orb",
+     "skill_id": "electric-orb"
+    },
+    {
+     "name": "Blinding Light",
+     "skill_id": "blinding-light"
+    },
+    {
+     "name": "Sacrifice",
+     "skill_id": "sacrifice"
+    },
+    {
+     "name": "Uphill Fight",
+     "skill_id": "uphill-fight"
+    }
+   ],
    "extra": {
-    "work": null,
+    "work": 63,
     "gallery": {
      "section": "Rare S2 (Variant)",
      "number": "14"
@@ -26811,7 +26953,8 @@
     "source": "types and image from the game, name confirmed by user, rest to be filled in by user",
     "rarity_source": "in-game Gallery section",
     "obtained_from": "Complete S2 Gold Gallery",
-    "obtained_from_source": "in-game Gallery, 2026-12-24 after the update"
+    "obtained_from_source": "in-game Gallery, 2026-12-24 after the update",
+    "stats_source": "the user's own copy in the game, 2027-01-01 (UTC)"
    },
    "event": null,
    "rarity": "Variant",
@@ -27885,11 +28028,11 @@
     "gallery": null,
     "source": "name shown in the game's Lumi name search, not owned by the user; the rest is not recorded",
     "rarity_source": "game files: its ID has the animated card background that only Aura Lumis have",
-    "picture_note": "head and shoulders; name confirmed by the user",
     "obtained_from": "Apex Treasury",
     "region_source": "the user",
     "obtained_from_source": "the user",
-    "stats_source": "in-game preview opened from Screamhog's Boss Challenge bonus list, 2026-12-24 after the update"
+    "stats_source": "in-game preview opened from Screamhog's Boss Challenge bonus list, 2026-12-24 after the update",
+    "picture_source": "CA original from the game files, 2027-01-01 (UTC)"
    },
    "rarity": "Aura",
    "evolution": {

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28",
+ "updated": "2026-12-31",
  "notes": [
   "null means not recorded yet.",
   "Read from the in-game Gallery, the user's own Lumis, or given by the user. No fan site data.",
@@ -290,13 +290,14 @@
     "Drowcrab",
     "Geniphant",
     "Hushhare",
+    "Melolime",
     "Moonbaa",
+    "Moonbaa - Variant",
     "MOYU",
     "Psykat",
     "Pumplime",
     "Sloweet",
-    "Somina",
-    "Melolime"
+    "Somina"
    ],
    "exclusive_to": [],
    "source": "in-game Gallery",
@@ -683,7 +684,8 @@
     "Peach",
     "Rainbowdeer",
     "Trideer",
-    "Twinklix"
+    "Twinklix",
+    "Twinklix - Variant"
    ],
    "exclusive_to": [],
    "source": "in-game Gallery",
@@ -774,6 +776,7 @@
     "Black Sharkitty",
     "Blundird",
     "Dumbird",
+    "Dumbird - Variant",
     "Ennefox",
     "Florazard",
     "Geozard",
@@ -793,6 +796,7 @@
     "Pycrow",
     "Pyrozard",
     "Rodcrow",
+    "Searbird",
     "Siamese Sharkitty",
     "Socklette",
     "Squeekick",
@@ -1133,6 +1137,7 @@
     "Tubsteed",
     "Tubtrotter",
     "Twinklix",
+    "Twinklix - Variant",
     "Voltazard"
    ],
    "exclusive_to": [],
@@ -1287,6 +1292,7 @@
     "Aerikat",
     "Blundird",
     "Dumbird",
+    "Dumbird - Variant",
     "Gambir",
     "Gambir - Variant",
     "Garlet",
@@ -1303,6 +1309,7 @@
     "Monk Rootie & Steed Holo",
     "Moolloon",
     "Moonbaa",
+    "Moonbaa - Variant",
     "Pincock",
     "Pincock - Variant",
     "Pinehawk",
@@ -1310,6 +1317,7 @@
     "Pokerfowl",
     "Regaffin",
     "Rodcrow",
+    "Searbird",
     "Stellalibra",
     "Travail",
     "Uberbeak",
@@ -1330,6 +1338,9 @@
     "Blazelym",
     "Blundird",
     "Cinderbear",
+    "Dumbird",
+    "Dumbird - Variant",
+    "Fierikat",
     "Firox",
     "Hotdog",
     "Inferaze",
@@ -1338,13 +1349,12 @@
     "Pan Pan",
     "Pan Pan Goma",
     "Pyrolime",
+    "Searbird",
     "Shlump",
+    "Sunbelle",
     "Sundoll",
     "Sunymph",
-    "Volcrab",
-    "Fierikat",
-    "Dumbird",
-    "Sunbelle"
+    "Volcrab"
    ],
    "exclusive_to": [],
    "source": "in-game Gallery",
@@ -2062,7 +2072,8 @@
     "MEGA TOMATO",
     "Princibee",
     "Stormhog",
-    "Twinklix"
+    "Twinklix",
+    "Twinklix - Variant"
    ],
    "exclusive_to": [],
    "source": "in-game Gallery",
@@ -2350,6 +2361,7 @@
     "Blundird",
     "Cinderbear",
     "Dumbird",
+    "Dumbird - Variant",
     "Firox",
     "Hotdog",
     "Inferallion",
@@ -2360,6 +2372,7 @@
     "Muscletiger",
     "Pumplime",
     "Pycrow",
+    "Searbird",
     "STINA",
     "Sujen",
     "Tearwick",
@@ -5154,6 +5167,7 @@
     "Meteofly - Variant",
     "Moolloon",
     "Moonbaa",
+    "Moonbaa - Variant",
     "Nibbat",
     "Pincock",
     "Pincock - Variant",
@@ -5467,7 +5481,8 @@
    "deals_damage": true,
    "learned_by": [],
    "exclusive_to": [
-    "Dumbird"
+    "Dumbird",
+    "Dumbird - Variant"
    ],
    "source": "read from the user's own copy in the game",
    "icon": "lumi-pictures/skill-rocket-headbutt.png"
@@ -5527,6 +5542,7 @@
     "Blundird",
     "Crowrax",
     "Dumbird",
+    "Dumbird - Variant",
     "Giftrab",
     "Gryling",
     "Gryrion",
@@ -5539,6 +5555,7 @@
     "Melolime",
     "Monk Rootie & Steed Holo",
     "Moonbaa",
+    "Moonbaa - Variant",
     "Ohmcrow",
     "Pinehawk",
     "Pineowl",
@@ -5548,6 +5565,7 @@
     "Raztrich - Variant",
     "Regaffin",
     "Rodcrow",
+    "Searbird",
     "Stealbat",
     "Stellalibra",
     "Travail",
@@ -5596,7 +5614,8 @@
     "Stellacorn - Variant",
     "Tailwhipper",
     "Trideer",
-    "Twinklix"
+    "Twinklix",
+    "Twinklix - Variant"
    ],
    "exclusive_to": [],
    "source": "in-game Gallery",
@@ -5643,6 +5662,7 @@
     "Tailwhipper",
     "Trideer",
     "Twinklix",
+    "Twinklix - Variant",
     "Wizpiggy",
     "Wizpiggy - Variant"
    ],
@@ -5868,6 +5888,7 @@
     "Inferallion",
     "Lunalarc",
     "Moonbaa",
+    "Moonbaa - Variant",
     "Nibbat",
     "Sythbat",
     "Sythbat - Variant"
@@ -6636,6 +6657,7 @@
     "Aerikat",
     "Blundird",
     "Dumbird",
+    "Dumbird - Variant",
     "Flufferfly",
     "Flufferfly - Variant",
     "Flufferpillar",
@@ -6652,6 +6674,7 @@
     "Pincock - Variant",
     "Pokerfowl",
     "Regaffin",
+    "Searbird",
     "Uberbeak",
     "Whiscrow"
    ],
@@ -7317,6 +7340,7 @@
     "Monk Rootie & Steed Holo",
     "Moolloon",
     "Moonbaa",
+    "Moonbaa - Variant",
     "Pincock",
     "Pincock - Variant",
     "Pokerfowl",
@@ -7465,7 +7489,8 @@
    "deals_damage": true,
    "learned_by": [],
    "exclusive_to": [
-    "Twinklix"
+    "Twinklix",
+    "Twinklix - Variant"
    ],
    "source": "in-game Gallery",
    "icon": "lumi-gallery-data/images/skills/twinkling-star.png"
@@ -7506,21 +7531,22 @@
    "effect": "Attacks target enemy Lumi. User gains 20% Power for each Attack Level higher than target enemy Lumi.",
    "deals_damage": true,
    "learned_by": [
-    "Zorrat",
-    "Zoricate",
-    "Zoryx",
-    "Strutter",
-    "Gooscle",
     "Branchling",
     "Clobberprawn",
+    "Gooscle",
+    "Imp Lipu",
+    "Komodeon",
     "Otterblade",
     "Otterblue",
+    "Ottermet",
     "Otterpink",
     "Ottersteel",
-    "Ottermet",
+    "Strutter",
     "Twinklix",
-    "Imp Lipu",
-    "Komodeon"
+    "Twinklix - Variant",
+    "Zoricate",
+    "Zorrat",
+    "Zoryx"
    ],
    "exclusive_to": [],
    "source": "in-game Gallery",
@@ -8230,6 +8256,34 @@
    ],
    "source": "in-game preview opened from Screamhog's Boss Challenge bonus list, 2026-12-24 after the update",
    "icon": "missing-art-2026-12-24/skill-icons/sacred-fire.png"
+  },
+  "spreading-fire": {
+   "name": "Spreading Fire",
+   "type": "Fire",
+   "power": 70,
+   "sp_cost": "5 SP",
+   "effect": "Attacks target enemy Lumi. During Storm, spreads its Burn status to the target enemy's other Lumi.",
+   "deals_damage": true,
+   "learned_by": [],
+   "exclusive_to": [
+    "Searbird"
+   ],
+   "source": "read from the user's own copy in the game, 2027-01-01 (UTC)",
+   "icon": "lumi-gallery-data/images/skills/blazing-inferno.png"
+  },
+  "dark-star-ray-variant": {
+   "name": "Dark Star Ray - Variant",
+   "type": "Dark",
+   "power": 40,
+   "sp_cost": "6 SP",
+   "effect": "For each of your Dark-type Lumi, this skill costs 1 less SP. Changes weather to Nightfall, attacks target enemy Lumi, and applies Asleep to all Lumi on the field.",
+   "deals_damage": true,
+   "learned_by": [],
+   "exclusive_to": [
+    "Moonbaa - Variant"
+   ],
+   "source": "read from the user's own copy in the game, 2027-01-01 (UTC)",
+   "icon": "lumi-gallery-data/images/skills/dark-star-ray.png"
   }
  },
  "effect_texts": {
