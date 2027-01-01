@@ -38,8 +38,9 @@ th,td{text-align:right;padding:8px 6px;border-bottom:1px solid var(--line)}th:fi
 [hidden]{display:none!important}
 @media(max-width:640px){.cols,.two{grid-template-columns:minmax(0,1fr)}table{font-size:14px}}
 .stats{font-weight:800;margin:0}
-details{border:2px solid var(--line);border-radius:8px;padding:0 12px}summary{min-height:44px;display:flex;align-items:center;font-weight:800;cursor:pointer}summary::before{content:"";flex:none;width:12px;height:12px;margin-right:8px;background:linear-gradient(currentColor 0 0) center/100% 2px no-repeat,linear-gradient(currentColor 0 0) center/2px 100% no-repeat}details[open] summary::before{background-size:100% 2px,2px 0}details .form{padding-bottom:12px}
+details{border:2px solid var(--line);border-radius:8px;padding:0 12px}summary{min-height:44px;display:flex;align-items:center;font-weight:800;cursor:pointer}summary::before{content:"";flex:none;width:12px;height:12px;margin-right:8px;background:linear-gradient(currentColor 0 0) center/100% 2px no-repeat,linear-gradient(currentColor 0 0) center/2px 100% no-repeat}details[open]>summary::before{background-size:100% 2px,2px 0}details .form{padding-bottom:12px}
 .scroll{overflow-x:auto}.fx th,.fx td{text-align:left;vertical-align:top}.fx td:first-child{font-weight:800}.fx td:nth-child(2){font-weight:800;white-space:nowrap}@media(min-width:641px){.fx :is(th,td):nth-child(2){padding-right:24px}}
+.fx,#fxo{width:100%;max-width:860px}.fx :is(th,td):not(:first-child){text-align:right;white-space:nowrap;font-weight:800;font-variant-numeric:tabular-nums}.fx small{display:block;max-width:64ch;font-size:15px;font-weight:400}.fx .sum{font-size:18px}.fx .sum td{border-bottom:0}.fxs{max-width:none;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;font-size:18px}.fxs b{font-size:24px;font-weight:900}#fxo{margin-top:12px;background:var(--soft)}#fxo td{width:100%}
 .bsb,#hcx{margin-top:16px}@media(min-width:1100px){.tk{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}.tk h2{grid-column:1/-1}#hcx{margin:0}}@media(min-width:900px){.res{position:sticky;top:20px;align-self:start;max-height:calc(100dvh - 40px);overflow-y:auto;scrollbar-width:thin;margin:-4px;padding:4px}.bsb>.form{grid-template-columns:repeat(3,minmax(0,1fr))}}
 button{font:700 16px Nunito,system-ui,sans-serif;color:var(--ink)}
 #reset{min-height:44px;border:2px solid transparent;border-radius:8px;background:var(--bar);cursor:pointer}#reset:hover{border-color:var(--line)}
@@ -90,7 +91,7 @@ dl{display:grid;grid-template-columns:120px minmax(0,1fr);gap:4px 12px;margin:4p
 .fx tr{padding:10px 0;gap:2px 12px}
 table:is(.fx,.db,.tmt,.rkt) tr>td{display:block;padding:0;border:0;text-align:left;min-width:0;white-space:normal}
 :is(.db,.tmt,.rkt) td[data-l]::before{content:attr(data-l);display:block;font-size:13px;font-weight:700;opacity:.8}
-.fx tr{grid-template-columns:minmax(0,1fr) auto}.fx td:nth-child(3){grid-column:1/-1}
+.fx tr{grid-template-columns:minmax(0,1fr) auto}.run tr>td:first-child{grid-column:1/-1}.run tr>td:nth-child(3){text-align:right}.fx .sum td:empty{display:none}.run .sum>td:last-child{grid-column:1/-1;font-size:22px}.fxs span{flex-basis:100%}
 .tmt tr{grid-template-columns:auto minmax(0,1fr)}.tmt td:nth-child(1),.rkt td:nth-child(1){font-size:20px;font-weight:900}.tmt td:nth-child(1)::before,.rkt td:nth-child(1)::before{content:"#"}
 table.tmt tr>td:nth-child(3){grid-area:1/2;text-align:right}.tmt td:nth-child(3) b{font-size:20px;line-height:1.2}.tmt td:nth-child(n+4),.tmt td:nth-child(2){grid-column:1/-1}
 .tmt .mem .lk{min-width:0;min-height:44px}.tmt ol{min-width:0}.tmt li{grid-template-columns:46px minmax(0,1fr) 138px}.tmt li.all{grid-template-columns:46px minmax(0,1fr)}.tmt .all .foe{display:none}.tmt .foe{font-size:14px}.tmt .foe .ic{width:22px;height:22px;margin-right:4px}.tmt .foe .lk{display:flex;font-size:14px;min-height:28px;overflow-wrap:anywhere}.tmt .mem .lk{white-space:normal}.tmt .mem .un{flex:none}.tmt small.bn{flex:none;order:1;margin-left:auto}
@@ -247,8 +248,15 @@ summary::before{transition:background-size .15s ease-out}
 
 <section class="band soft">
 <details><summary>How The Damage Is Worked Out</summary>
-<p>Every factor is multiplied together.</p>
-<div class="scroll"><table class="fx"><thead><tr><th>Factor</th><th>Now</th><th>What It Does</th></tr></thead><tbody id="fx"></tbody></table></div>
+<p class="fxs" id="fxs"></p>
+<p class="note" id="fxc"></p>
+<h3>Step 1: Damage Per Power</h3>
+<p>What one point of move power is worth on this Lumi. Multiply these five numbers.</p>
+<table class="fx"><thead><tr><th>Part</th><th>Number</th></tr></thead><tbody id="fx1"></tbody></table>
+<h3>Step 2: The Move And Its Bonuses</h3>
+<p>Start from Damage Per Power and multiply by each line in turn.</p>
+<table class="fx run"><thead><tr><th>Part</th><th>Multiply By</th><th>Damage So Far</th></tr></thead><tbody id="fx2"></tbody></table>
+<details id="fxo"><summary>No Effect Right Now:&nbsp;<span id="fxn"></span></summary><table class="fx"><tbody id="fx3"></tbody></table></details>
 </details>
 </section>
 </div>
@@ -764,7 +772,6 @@ const est=r=>{const [,s,lv,up,dn,bon,add,p,t,dr,sun,b,bl,,cb,own]=r,x=DB[s],u=un
  return u.base*p*bossF(b,bl)*dropF(dr)*(x[1].includes(t)?1.25:1)*eff(t,BT[b])*starX(b,bon)*(1+(cb||CAB).dm/100)*wxF(t,sun,b)};
 // H and est are not shown: the page check compares them, so a formula change that breaks a recorded hit is caught
 
-const f2=x=>(+x.toPrecision(4)).toString()+'x';
 // the choice made for a skill's condition is kept per skill
 const seN=i=>{const o=SE[i],v=S.k?.[i]??o?.d??0;return Math.min(v,Array.isArray(o?.o)?o.o.length-1:o?.o||0)};
 const seBox=i=>{const o=SE[i];$('skbox').hidden=!o;if(!o){$('skbox').dataset.i='';return}
@@ -814,29 +821,39 @@ function draw(){
   {const q=(X.crit||0)+(Y.crit||0),c=q?Math.min(1,q+.05):0,v=c?`Average with ${Math.round(c*100)}% crit rate: <b>${fmt(all[d]*(1-c)+cv*c)}</b>`:on&&tr.wish?`Star Wish when it enters: <b>${fmt(full(35,false,'Psychic',eff('Psychic',ds),d,false,false,true))}</b>`:'';$('trv').hidden=!v;$('trv').innerHTML=v}
   {const I=x[7],k=SK[I.k],c=/^(\d+) SP$/.exec(k?.[3]||''),isX=+mv===1&&!!I.s&&mid(mv)===I.k,v=fk==='exert'?!isX?'Exert only works on the exclusive skill.':!c||ALLSP[I.k]?'What Exert costs for this skill is not known.':`Exert: costs ${8*c[1]}% of max HP (${fmt(u.H*.08*c[1])}) instead of ${c[1]} SP. Needs 5 basic attacks since its last Exertion Skill.`:fk==='inspire'&&auto?'Inspire does not change basic attacks.':'';$('fkn').hidden=!v;$('fkn').textContent=v}
  const c0=auto?p:core(p,mId,{},1),cI=auto?p:core(p,mId,{},ins),mk=auto?mkA:mkS;
- const rows=[
- ['Constant',K.toPrecision(3),'The same for every Lumi: 8/3 ÷ 4141.'],
- ['Level growth',+u.g.toFixed(3),'0.08 × (level + 10), then 1.1x for every ascension.'],
- ['Attack from base attack',u.ga,'Base attack × nature × level growth, without decimals.'],
- ['Defense shown ÷ defense from base',+u.rd.toFixed(1),'Rises with your Cabinet\'s defense and the Season Level Bonus.'],
- ['HP shown ÷ HP from base',+u.rh.toFixed(1),'The same with HP.'],
- ['Move power',c0,'For skills, Charge Up adds 40, and Frostbite adds 10 per stack to every hit.'],
- ['Attack Level',f2(atkF(aL)),'Each level above 0 adds 20%. Levels below 0 lower it, down to half at -5. Critical hits ignore levels below 0.'],
- ['Polish',f2(pf),'Doubles basic attacks.'],
- ['Inspire',f2(c0?cI/c0:1),'+80% on the next skill, added to the skill\'s own bonus and a trait\'s skill power bonus. The power from Frostbite is not raised.'],
- ['Boss factor',f2(bf),'Level 140 is 1. Higher levels are lower.'],
- ['Defense Level',f2(df(e,ig)),`${e} ${e===1?'drop':'drops'} at the hit${own?', counting what this move adds':''}. Each adds 20%, up to 5. Boosts on the boss cancel drops first. Critical hits and Armor Break ignore boosts.`],
- ['Own type',f2(sE),'1.25x when the move\'s type is one of the Lumi\'s types.'],
- ['Type matchup',f2(ty),'1.6x when strong, 0.625x when resisted. For a boss with two types, both are multiplied.'],
- ...(SE[mId]?[['Skill condition',pl?f2(all[d]/pl):'-',SE[mId].h]]:[]),
- ...(on?[['Trait',p?f2(pl/(u.base*cI*bf*df(e,ig)*atkF(aL)*pf*mk*sE*ty*bon*cb*w*fw)):'-','What the trait adds beyond the rows above, without its crit rate.']]:[]),
- ...(mk!==1?[['Claw Marks and Hoop Curse',f2(mk),'Each Frost Claw Mark adds 3% to skills. On basic attacks, each Umbral Claw Mark adds 5% and each Hoop Curse stack 3%, up to 10 of each.']]:[]),
- ['Star bonus',f2(sx),'10% per star. Holo and Royal Lumis start at 20%, Aura Lumis at 40%.'+(b==='lupilfer'?' Lupilfer - Debuff takes 20 points off this bonus.':'')],
- ['Extra damage',f2(xb),'From Advanced Settings.'],
- ['Cabinet bonus',f2(cb),'Damage Dealt % from the Flicker tab.'],
- ['Weather',f2(w),'1.2x for Fire and Grass in Harsh Sunlight, Ice and Brawler in Snow, Psychic and Dark in Nightfall, Flying and Dragon in Storm, and Water and Electric in Rain. Sundoll also cuts all damage it takes in sun to 0.85x.'],
- ['Field',f2(fw),'1.2x for Grass and Water in Grassy Field, Fairy and Psychic in Star Field, and Electric and Light in Electric Field.']];
- $('fx').innerHTML=rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
+ const asc=Math.min(60,Math.floor((lv-1)/10)+(lv<150&&$('asc').checked&&lv%10===0?1:0)),nt=nat('a',$('nup').value,$('ndn').value),dpp=v=>has?(v<100?+v.toPrecision(3):num(v)):'?',mvn=moves()[+mv]?.[0]||'The move';
+ // step 1 multiplies to u.base, step 2 goes on from there to the estimate
+ const part=[
+ ['Level Growth',+u.g.toFixed(3),`0.08 × (level ${lv} + 10)${asc?`, then 1.1x for each of ${asc} ${asc===1?'ascension':'ascensions'}`:''}.`],
+ ['Attack From Base Attack',fmt(u.ga),`Base Attack ${has?n('ba'):'?'}${nt!==1?` × ${nt} from nature`:''} × Level Growth. Attack from the Cabinet and Season Level is not part of this.`],
+ ['Defense Ratio',has?+u.rd.toFixed(2):'?',`Full Defense ${fmt(u.D)} ÷ the ${fmt(u.gd)} that comes from Base Defense. The Cabinet and Season Level Bonus raise it.`],
+ ['HP Ratio',has?+u.rh.toFixed(2):'?',`Full HP ${fmt(u.H)} ÷ the ${fmt(u.gh)} that comes from Base HP. The Cabinet and Season Level Bonus raise it.`],
+ ['Fixed Number',K.toPrecision(4),'The same for every Lumi and boss.']];
+ // name, factor, explanation, damage after it when the factors alone can't give it
+ const steps=[
+ ['Move Power',c0,auto?'The power of the basic attack.':`The power of ${E(mvn)}${add?', with 40 from Charge Up':''}${fst?', with 10 per Frostbite stack for every hit':''}.`],
+ ['Polish',pf,'Doubles basic attacks.'],
+ ['Inspire',c0?cI/c0:1,'+80% on the next skill. It adds to the skill\'s own bonus and a trait\'s skill power bonus, and does not raise the power from Frostbite.'],
+ ['Same Type Bonus',sE,'1.25x when the move has one of the Lumi\'s own types.'],
+ ['Type Matchup',ty,'1.6x when strong against the boss, 0.625x when resisted. With two boss types, both count.'],
+ ['Your Attack Level',atkF(aL),'Each level above 0 adds 20%. Levels below 0 lower damage, down to half at -5.'],
+ ['Defense Drops On The Boss',df(e,ig),`${e} ${e===1?'drop':'drops'} when the move hits${own?', counting what it adds itself':''}. Each adds 20%, up to 5. The boss's own boosts cancel drops first${ig?', but this move ignores boosts':''}.`],
+ ['Star Bonus',sx,'10% per star. Holo and Royal Lumis start at 20%, Aura Lumis at 40%.'+(b==='lupilfer'?' Lupilfer - Debuff takes 20 points off.':'')],
+ ['Cabinet Damage Bonus',cb,'Damage Dealt % from the Flicker tab.'],
+ ['Extra Damage',xb,'From Advanced Settings.'],
+ ['Weather',w,'1.2x for Fire and Grass in Harsh Sunlight, Ice and Brawler in Snow, Psychic and Dark in Nightfall, Flying and Dragon in Storm, and Water and Electric in Rain. Sundoll also cuts all damage it takes in sun to 0.85x.'],
+ ['Field',fw,'1.2x for Grass and Water in Grassy Field, Fairy and Psychic in Star Field, and Electric and Light in Electric Field.'],
+ ['Claw Marks And Hoop Curse',mk,'Each Frost Claw Mark adds 3% to skills. On basic attacks, each Umbral Claw Mark adds 5% and each Hoop Curse stack 3%. Up to 10 of each.'],
+ ['Boss Level',bf,b==='custom'?'Worked out from the hit you entered.':`Higher level bosses take less. ${fest(b)?'Festival bosses take about a quarter of what others do.':'Level 140 is 1x.'}`],
+ ...(on?[['Trait',p?pl/(u.base*cI*bf*df(e,ig)*atkF(aL)*pf*mk*sE*ty*bon*cb*w*fw):0,'What the trait adds beyond the lines above, without its crit rate.',pl]]:[]),
+ ...(SE[mId]?[['Skill Condition',pl?all[d]/pl:0,SE[mId].h,all[d]]]:[])];
+ const flat=r=>r[0]!=='Move Power'&&Math.abs(r[1]-1)<1e-6,off=steps.filter(flat);let run=u.base;
+ const cell=r=>`<td><b>${r[0]}</b><small>${r[2]}</small></td>`;
+ $('fxs').innerHTML=`<span><b>${dpp(u.base)}</b> Damage Per Power</span><span>× <b>${+c0.toFixed(1)}</b> Move Power</span><span>× <b>${c0?+(all[d]/(u.base*c0)).toPrecision(4):'-'}</b> Bonuses And Boss Level</span><span>= <b>${fmt(all[d])}</b> Damage</span>`;
+ $('fxc').textContent=`${$('rfor').textContent}. Changes with your settings. Numbers are rounded for display.`;
+ $('fx1').innerHTML=part.map(r=>`<tr>${cell(r)}<td>${r[1]}</td></tr>`).join('')+`<tr class="sum"><td><b>Damage Per Power</b></td><td>${dpp(u.base)}</td></tr>`;
+ $('fx2').innerHTML=steps.filter(r=>!flat(r)).map(r=>{run=r[3]??run*r[1];return `<tr>${cell(r)}<td>${r[1]?`× ${+r[1].toPrecision(4)}`:'-'}</td><td>= ${fmt(run)}</td></tr>`}).join('')+`<tr class="sum"><td><b>Estimated Damage</b><small>A critical hit does ${fmt(cv)}: ${X.cx||1.5}x, ignoring Attack Levels below 0 and the boss's Defense boosts.</small></td><td></td><td>${fmt(all[d])}</td></tr>`;
+ $('fxo').hidden=!off.length;$('fxn').textContent=off.length;$('fx3').innerHTML=off.map(r=>`<tr>${cell(r)}</tr>`).join('');
  const q=[];if(!has)q.push('Enter this Lumi\'s base stats under Advanced Settings.');
  
  if(x[6])q.push('Some of its skills are not recorded yet. Use Custom move for those.');
