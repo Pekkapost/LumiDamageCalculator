@@ -1262,7 +1262,7 @@ const G=[
 ['Only a close-up picture','Needs full art.',by(I=>I.c&&I.g!==4)],
 ["Picture from the game's 3D model",'Needs the flat art the other Lumis use.',by(I=>I.z)],
 ['Picture cut from the game card','Needs the clean art the other Lumis use.',by(I=>I.d)],
-['No picture','Not found in the game files.',by(I=>I.p==null)],
+['No picture','Not found in the game files.',ids.filter(s=>DB[s][7].p==null&&!summon(s))],
 ['Stats and skills'],
 ['Only a name and close-up picture','Needs full art, types, stats, skills and, for some, rarity.',by(I=>I.g===4&&I.c),1],
 ['Only a name','Needs types, stats and skills.',by(I=>I.g===4&&!I.c),1],
